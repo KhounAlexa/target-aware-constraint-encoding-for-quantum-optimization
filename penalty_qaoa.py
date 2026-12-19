@@ -352,7 +352,7 @@ def main() -> None:
                                + q.var_names[0],
         }
 
-    out = args.out / "results" / "qaoa_results.json"
+    out = args.out / "results" / "qubo_penalty_qaoa_results.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(results, indent=2, default=lambda o: o.tolist() if hasattr(o, "tolist") else list(o)))
     print(f"Saved results     : {out}")

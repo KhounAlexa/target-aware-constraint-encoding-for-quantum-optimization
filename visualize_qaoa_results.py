@@ -1,4 +1,4 @@
-"""Figures from the saved QAOA results (results/qaoa_results.json).
+"""Figures from the saved QAOA results (results/qubo_penalty_qaoa_results.json).
 
 Produced by `penalty_qaoa.py`; nothing here re-runs a simulation, so every
 number drawn can be checked against the JSON file.
@@ -10,7 +10,7 @@ number drawn can be checked against the JSON file.
 
 Run:
     python visualize_qaoa_results.py
-    python visualize_qaoa_results.py --results results/qaoa_results.json --out figures
+    python visualize_qaoa_results.py --results results/qubo_penalty_qaoa_results.json --out figures
 """
 
 from __future__ import annotations
@@ -146,7 +146,7 @@ def fig_distance_comparison(res: dict, out: Path) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Plot saved QAOA results.")
-    parser.add_argument("--results", type=Path, default=Path("results/qaoa_results.json"))
+    parser.add_argument("--results", type=Path, default=Path("results/qubo_penalty_qaoa_results.json"))
     parser.add_argument("--out", type=Path, default=Path("."))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
