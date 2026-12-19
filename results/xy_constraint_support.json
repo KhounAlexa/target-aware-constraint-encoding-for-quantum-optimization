@@ -1,0 +1,429 @@
+{
+  "E1": {
+    "experiment": "E1",
+    "constraint_type": "One-Hot",
+    "n_qubits": 16,
+    "n_states": 65536,
+    "mixer": {
+      "description": "complete XY graph inside each one-hot row x_{i,1..4} (per destination i); 4 rows x 6 pairs",
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "n_pauli_terms": 48
+    },
+    "valid_states": 24,
+    "optimal_value": 40.0,
+    "optimal_states": [
+      "0001|0010|1000|0100",
+      "1000|0010|0001|0100",
+      "0001|0100|1000|0010",
+      "1000|0100|0001|0010"
+    ],
+    "constraint_preservation": {
+      "feasibility_projector_commutator": 1.0,
+      "all_constraints_preserved": false,
+      "per_constraint": [
+        {
+          "constraint": "x_1,1 + x_1,2 + x_1,3 + x_1,4 == 1",
+          "commutator_max_abs": 0.0,
+          "preserved": true
+        },
+        {
+          "constraint": "x_2,1 + x_2,2 + x_2,3 + x_2,4 == 1",
+          "commutator_max_abs": 0.0,
+          "preserved": true
+        },
+        {
+          "constraint": "x_3,1 + x_3,2 + x_3,3 + x_3,4 == 1",
+          "commutator_max_abs": 0.0,
+          "preserved": true
+        },
+        {
+          "constraint": "x_4,1 + x_4,2 + x_4,3 + x_4,4 == 1",
+          "commutator_max_abs": 0.0,
+          "preserved": true
+        },
+        {
+          "constraint": "x_1,1 + x_2,1 + x_3,1 + x_4,1 == 1",
+          "commutator_max_abs": 1.0,
+          "preserved": false
+        },
+        {
+          "constraint": "x_1,2 + x_2,2 + x_3,2 + x_4,2 == 1",
+          "commutator_max_abs": 1.0,
+          "preserved": false
+        },
+        {
+          "constraint": "x_1,3 + x_2,3 + x_3,3 + x_4,3 == 1",
+          "commutator_max_abs": 1.0,
+          "preserved": false
+        },
+        {
+          "constraint": "x_1,4 + x_2,4 + x_3,4 + x_4,4 == 1",
+          "commutator_max_abs": 1.0,
+          "preserved": false
+        }
+      ]
+    },
+    "transitions": {
+      "valid_valid": 0,
+      "valid_invalid": 288,
+      "invalid_invalid": 392928,
+      "total": 393216,
+      "valid_to_invalid_examples": [
+        [
+          "0010|0100|0001|1000",
+          "0010|0100|1000|1000"
+        ],
+        [
+          "0010|0100|1000|0001",
+          "0010|0100|1000|1000"
+        ],
+        [
+          "0001|0100|0010|1000",
+          "0001|0100|1000|1000"
+        ],
+        [
+          "0001|0100|1000|0010",
+          "0001|0100|1000|1000"
+        ],
+        [
+          "0100|0010|0001|1000",
+          "0100|0010|1000|1000"
+        ],
+        [
+          "0100|0010|1000|0001",
+          "0100|0010|1000|1000"
+        ],
+        [
+          "0001|0010|0100|1000",
+          "0001|0010|1000|1000"
+        ],
+        [
+          "0001|0010|1000|0100",
+          "0001|0010|1000|1000"
+        ],
+        [
+          "0100|0001|0010|1000",
+          "0100|0001|1000|1000"
+        ],
+        [
+          "0100|0001|1000|0010",
+          "0100|0001|1000|1000"
+        ],
+        [
+          "0010|0001|0100|1000",
+          "0010|0001|1000|1000"
+        ],
+        [
+          "0010|0001|1000|0100",
+          "0010|0001|1000|1000"
+        ]
+      ]
+    },
+    "initial_state": {
+      "description": "product of per-row W states  |W_4>^(x4)  (each destination one-hot)",
+      "support_size": 256,
+      "support_valid": 24,
+      "support_invalid": 232
+    },
+    "reachability": {
+      "states_reachable_any_path": 256,
+      "valid_reachable_any_path": 24,
+      "valid_reachable_valid_only_path": 24,
+      "valid_unreachable": [],
+      "optimum_reachable_any_path": true,
+      "optimum_reachable_valid_only_path": true,
+      "optimal_states_reachable": [
+        "0001|0010|1000|0100",
+        "1000|0010|0001|0100",
+        "0001|0100|1000|0010",
+        "1000|0100|0001|0010"
+      ]
+    },
+    "classification": "PARTIAL",
+    "explanation": "optimum reachable, but 288 valid->invalid transitions (constraint not fully preserved); no valid->valid transition exists, so valid states are visited only because they lie in the initial support or via invalid states"
+  },
+  "E2": {
+    "experiment": "E2",
+    "constraint_type": "Cardinality",
+    "n_qubits": 4,
+    "n_states": 16,
+    "mixer": {
+      "description": "complete XY graph over the 4 selection qubits x_1..x_4 (6 pairs)",
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n_pauli_terms": 12
+    },
+    "valid_states": 6,
+    "optimal_value": 22.0,
+    "optimal_states": [
+      "1010"
+    ],
+    "constraint_preservation": {
+      "feasibility_projector_commutator": 0.0,
+      "all_constraints_preserved": true,
+      "per_constraint": [
+        {
+          "constraint": "x_1 + x_2 + x_3 + x_4 == 2",
+          "commutator_max_abs": 0.0,
+          "preserved": true
+        }
+      ]
+    },
+    "transitions": {
+      "valid_valid": 12,
+      "valid_invalid": 0,
+      "invalid_invalid": 12,
+      "total": 24,
+      "valid_to_invalid_examples": []
+    },
+    "initial_state": {
+      "description": "Dicke state |D(4,2)>  (uniform over Hamming weight 2)",
+      "support_size": 6,
+      "support_valid": 6,
+      "support_invalid": 0
+    },
+    "reachability": {
+      "states_reachable_any_path": 6,
+      "valid_reachable_any_path": 6,
+      "valid_reachable_valid_only_path": 6,
+      "valid_unreachable": [],
+      "optimum_reachable_any_path": true,
+      "optimum_reachable_valid_only_path": true,
+      "optimal_states_reachable": [
+        "1010"
+      ]
+    },
+    "classification": "SUPPORTED",
+    "explanation": "the mixer commutes with the feasibility projector (no valid->invalid transition) and every valid solution, including the optimum, is reachable"
+  },
+  "E3": {
+    "experiment": "E3",
+    "constraint_type": "Weighted Inequality",
+    "n_qubits": 4,
+    "n_states": 16,
+    "mixer": {
+      "description": "complete XY graph over the 4 selection qubits x_1..x_4 (6 pairs)",
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n_pauli_terms": 12
+    },
+    "valid_states": 9,
+    "optimal_value": 22.0,
+    "optimal_states": [
+      "1010"
+    ],
+    "constraint_preservation": {
+      "feasibility_projector_commutator": 1.0,
+      "all_constraints_preserved": false,
+      "per_constraint": [
+        {
+          "constraint": "x_1 + 2x_2 + 3x_3 + 2x_4 >= 4",
+          "commutator_max_abs": 2.0,
+          "preserved": false
+        }
+      ]
+    },
+    "transitions": {
+      "valid_valid": 11,
+      "valid_invalid": 6,
+      "invalid_invalid": 7,
+      "total": 24,
+      "valid_to_invalid_examples": [
+        [
+          "1010",
+          "1100"
+        ],
+        [
+          "0110",
+          "1100"
+        ],
+        [
+          "0101",
+          "1100"
+        ],
+        [
+          "1010",
+          "1001"
+        ],
+        [
+          "0101",
+          "1001"
+        ],
+        [
+          "0011",
+          "1001"
+        ]
+      ]
+    },
+    "initial_state": {
+      "description": "Dicke state |D(4,2)>  (uniform over Hamming weight 2)",
+      "support_size": 6,
+      "support_valid": 4,
+      "support_invalid": 2
+    },
+    "reachability": {
+      "states_reachable_any_path": 6,
+      "valid_reachable_any_path": 4,
+      "valid_reachable_valid_only_path": 4,
+      "valid_unreachable": [
+        "1110",
+        "1101",
+        "1011",
+        "0111",
+        "1111"
+      ],
+      "optimum_reachable_any_path": true,
+      "optimum_reachable_valid_only_path": true,
+      "optimal_states_reachable": [
+        "1010"
+      ]
+    },
+    "classification": "PARTIAL",
+    "explanation": "optimum reachable, but 6 valid->invalid transitions (constraint not fully preserved); only 4 of 9 valid states reachable"
+  }
+}
