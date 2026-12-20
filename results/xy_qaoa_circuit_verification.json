@@ -1,0 +1,770 @@
+{
+  "E1": {
+    "experiment": "E1",
+    "constraint_type": "One-Hot",
+    "xy_support_classification": "PARTIAL",
+    "encoding": "XY-QAOA: objective-only cost, product of four W states |W_4>^(x4) = Dicke(4,1) per row, complete XY graph inside each one-hot row x_{i,1..4} (per destination i); 4 rows x 6 pairs, product-formula mixer, p = 1",
+    "initial_state": {
+      "description": "product of four W states |W_4>^(x4) = Dicke(4,1) per row",
+      "support_size": 256,
+      "expected_support_size": 256,
+      "support_equals_verified_initial_support": true,
+      "support_states": "256 states (all 256 row-one-hot states)",
+      "probability_min": 0.003906249999999995,
+      "probability_max": 0.003906250000000007,
+      "max_probability_error_vs_uniform": 6.938893903907228e-18,
+      "probability_outside_sector": 0.0,
+      "probability_on_valid": 0.09375,
+      "probability_on_optimum": 0.015625,
+      "fidelity_with_exact_target": 1.0,
+      "max_amplitude_error_vs_exact_target": 5.551115123125783e-17
+    },
+    "cost_layer": {
+      "n_pauli_terms": 53,
+      "terms_by_order": {
+        "0": 1,
+        "1": 16,
+        "2": 36
+      },
+      "max_z_order": 2,
+      "penalty_terms": 0,
+      "max_energy_error_all_states": 0.0,
+      "max_phase_error_U_C": 1.1102230246251565e-15,
+      "classical_optimum": 40.0
+    },
+    "mixer": {
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "n_pairs": 24,
+      "conserved_quantity": "Hamming weight of every row (4-tuple)",
+      "implementation": "first-order product formula: one XXPlusYY(2*beta) gate per pair, pairs in the order of xy_constraint_support.json",
+      "exact_per_pair": true,
+      "exact_for_full_mixer_graph": false,
+      "unitary_check_block": "one 4-qubit row block (6 pairs); the 16-qubit mixer is the tensor product of four identical row blocks",
+      "max_pair_gate_error_vs_exp": 2.220446049250313e-16,
+      "per_beta": [
+        {
+          "beta": 0.3,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 0.20493044330659002
+        },
+        {
+          "beta": 0.7,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 0.8614307894149023
+        },
+        {
+          "beta": 1.1,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.3591467953798466
+        },
+        {
+          "beta": 0.7853981633974483,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.0000000000000002
+        },
+        {
+          "beta": 1.9,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.9427546017385025
+        },
+        {
+          "beta": 2.6,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.6801169344851368
+        }
+      ],
+      "max_cross_sector_amplitude_all_betas": 0.0,
+      "max_commutator_with_number_operator": 0.0
+    },
+    "full_circuit": {
+      "cases": [
+        {
+          "gamma": 0.05,
+          "beta": 0.3,
+          "probability_outside_sector": 0.0,
+          "probability_on_valid": 0.09165606053093733,
+          "probability_on_optimum": 0.005577715841591871,
+          "expected_objective_on_valid": 54.22352950241483
+        },
+        {
+          "gamma": 0.01,
+          "beta": 1.1,
+          "probability_outside_sector": 0.0,
+          "probability_on_valid": 0.01788789316391884,
+          "probability_on_optimum": 0.0031156312879151863,
+          "expected_objective_on_valid": 49.82560040900469
+        },
+        {
+          "gamma": 0.2,
+          "beta": 2.0,
+          "probability_outside_sector": 0.0,
+          "probability_on_valid": 0.051899563073982816,
+          "probability_on_optimum": 0.004318821957707426,
+          "expected_objective_on_valid": 50.92662787530939
+        },
+        {
+          "gamma": 1.9637953256775056,
+          "beta": 2.818680285825393,
+          "probability_outside_sector": 0.0,
+          "probability_on_valid": 0.08736746425047388,
+          "probability_on_optimum": 0.0029422952173559793,
+          "expected_objective_on_valid": 48.23083242119958
+        },
+        {
+          "gamma": 2.436888465969028,
+          "beta": 0.7075092536100441,
+          "probability_outside_sector": 0.0,
+          "probability_on_valid": 0.06662157789663196,
+          "probability_on_optimum": 0.010412897117535042,
+          "expected_objective_on_valid": 50.02314132529276
+        },
+        {
+          "gamma": 0.9430001955324466,
+          "beta": 2.7443490865749487,
+          "probability_outside_sector": 0.0,
+          "probability_on_valid": 0.08401386492841584,
+          "probability_on_optimum": 0.023016250960545367,
+          "expected_objective_on_valid": 48.665684837588756
+        },
+        {
+          "gamma": 0.016541442142122352,
+          "beta": 2.5799651661104637,
+          "probability_outside_sector": 0.0,
+          "probability_on_valid": 0.08582977436101129,
+          "probability_on_optimum": 0.014558444528502152,
+          "expected_objective_on_valid": 49.36027003719586
+        },
+        {
+          "gamma": 2.5040674617684413,
+          "beta": 1.4700610102117195,
+          "probability_outside_sector": 0.0,
+          "probability_on_valid": 0.08941918911169314,
+          "probability_on_optimum": 0.010548518479330337,
+          "expected_objective_on_valid": 50.001135137170856
+        }
+      ],
+      "max_probability_outside_sector": 0.0,
+      "min_probability_on_valid": 0.01788789316391884,
+      "max_probability_on_valid": 0.09165606053093733
+    },
+    "circuit": {
+      "n_qubits": 16,
+      "p": 1,
+      "parameters": [
+        "\u03b2",
+        "\u03b3"
+      ],
+      "logical_depth": 28,
+      "logical_depth_gates_only": 27,
+      "gates": {
+        "rzz": 36,
+        "cx": 24,
+        "xx_plus_yy": 24,
+        "rz": 16,
+        "cry": 12,
+        "x": 4
+      },
+      "n_two_qubit_gates_logical": 96,
+      "n_three_qubit_gates_logical": 0,
+      "generic_basis_decomposition": {
+        "basis": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "note": "no coupling map, no hardware; NOT a compiled Heron depth",
+        "depth": 150,
+        "gates": {
+          "rz": 556,
+          "sx": 192,
+          "cx": 168,
+          "x": 4
+        },
+        "cx_count": 168
+      },
+      "depth_note": "logical_depth = untranspiled circuit incl. barriers/measure; compiled hardware depth is a later step"
+    },
+    "checks": {
+      "1_initial_state_verified_support_uniform": true,
+      "2_cost_layer_matches_objective": true,
+      "3_mixer_conserves_sector": true,
+      "4_full_circuit_stays_in_sector": true,
+      "5_qubits_and_p1": true,
+      "all_pass": true
+    }
+  },
+  "E2": {
+    "experiment": "E2",
+    "constraint_type": "Cardinality",
+    "xy_support_classification": "SUPPORTED",
+    "encoding": "XY-QAOA: objective-only cost, Dicke state |D(4,2)>, complete XY graph over the 4 selection qubits x_1..x_4 (6 pairs), product-formula mixer, p = 1",
+    "initial_state": {
+      "description": "Dicke state |D(4,2)>",
+      "support_size": 6,
+      "expected_support_size": 6,
+      "support_equals_verified_initial_support": true,
+      "support_states": [
+        "1100",
+        "1010",
+        "0110",
+        "1001",
+        "0101",
+        "0011"
+      ],
+      "probability_min": 0.16666666666666663,
+      "probability_max": 0.16666666666666677,
+      "max_probability_error_vs_uniform": 1.1102230246251565e-16,
+      "probability_outside_sector": 3.0232986055863988e-34,
+      "probability_on_valid": 1.0,
+      "probability_on_optimum": 0.16666666666666666,
+      "fidelity_with_exact_target": 1.0,
+      "max_amplitude_error_vs_exact_target": 1.1102230246251565e-16
+    },
+    "cost_layer": {
+      "n_pauli_terms": 11,
+      "terms_by_order": {
+        "0": 1,
+        "1": 4,
+        "2": 6
+      },
+      "max_z_order": 2,
+      "penalty_terms": 0,
+      "max_energy_error_all_states": 0.0,
+      "max_phase_error_U_C": 3.3306690738754696e-16,
+      "classical_optimum": 22.0
+    },
+    "mixer": {
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n_pairs": 6,
+      "conserved_quantity": "Hamming weight",
+      "implementation": "first-order product formula: one XXPlusYY(2*beta) gate per pair, pairs in the order of xy_constraint_support.json",
+      "exact_per_pair": true,
+      "exact_for_full_mixer_graph": false,
+      "unitary_check_block": "full 4-qubit mixer",
+      "max_pair_gate_error_vs_exp": 2.220446049250313e-16,
+      "per_beta": [
+        {
+          "beta": 0.3,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 0.20493044330659002
+        },
+        {
+          "beta": 0.7,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 0.8614307894149023
+        },
+        {
+          "beta": 1.1,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.3591467953798466
+        },
+        {
+          "beta": 0.7853981633974483,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.0000000000000002
+        },
+        {
+          "beta": 1.9,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.9427546017385025
+        },
+        {
+          "beta": 2.6,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.6801169344851368
+        }
+      ],
+      "max_cross_sector_amplitude_all_betas": 0.0,
+      "max_commutator_with_number_operator": 0.0
+    },
+    "full_circuit": {
+      "cases": [
+        {
+          "gamma": 0.05,
+          "beta": 0.3,
+          "probability_outside_sector": 3.023298605586401e-34,
+          "probability_on_valid": 1.0,
+          "probability_on_optimum": 0.04298174980185434,
+          "expected_objective_on_valid": 34.746212460691126
+        },
+        {
+          "gamma": 0.01,
+          "beta": 1.1,
+          "probability_outside_sector": 3.023298605586402e-34,
+          "probability_on_valid": 1.0000000000000007,
+          "probability_on_optimum": 0.05744516155137045,
+          "expected_objective_on_valid": 31.40578071105546
+        },
+        {
+          "gamma": 0.2,
+          "beta": 2.0,
+          "probability_outside_sector": 3.0232986055863988e-34,
+          "probability_on_valid": 1.0000000000000002,
+          "probability_on_optimum": 0.19967028849756283,
+          "expected_objective_on_valid": 30.952155023458534
+        },
+        {
+          "gamma": 1.9637953256775056,
+          "beta": 2.818680285825393,
+          "probability_outside_sector": 3.0232986055863988e-34,
+          "probability_on_valid": 1.0000000000000007,
+          "probability_on_optimum": 0.04894379545151194,
+          "expected_objective_on_valid": 31.043387940867653
+        },
+        {
+          "gamma": 2.436888465969028,
+          "beta": 0.7075092536100441,
+          "probability_outside_sector": 3.023298605586398e-34,
+          "probability_on_valid": 1.0000000000000009,
+          "probability_on_optimum": 0.26903679731630625,
+          "expected_objective_on_valid": 26.488012540572953
+        },
+        {
+          "gamma": 0.9430001955324466,
+          "beta": 2.7443490865749487,
+          "probability_outside_sector": 3.0232986055863966e-34,
+          "probability_on_valid": 0.9999999999999998,
+          "probability_on_optimum": 0.160929384638934,
+          "expected_objective_on_valid": 29.039650328130946
+        },
+        {
+          "gamma": 0.016541442142122352,
+          "beta": 2.5799651661104637,
+          "probability_outside_sector": 3.0232986055864e-34,
+          "probability_on_valid": 0.9999999999999998,
+          "probability_on_optimum": 0.5295598683812944,
+          "expected_objective_on_valid": 28.090451714034536
+        },
+        {
+          "gamma": 2.5040674617684413,
+          "beta": 1.4700610102117195,
+          "probability_outside_sector": 3.0232986055864e-34,
+          "probability_on_valid": 0.9999999999999998,
+          "probability_on_optimum": 0.18442456626812012,
+          "expected_objective_on_valid": 30.436168124360695
+        }
+      ],
+      "max_probability_outside_sector": 3.023298605586402e-34,
+      "min_probability_on_valid": 0.9999999999999998,
+      "max_probability_on_valid": 1.0000000000000009
+    },
+    "circuit": {
+      "n_qubits": 4,
+      "p": 1,
+      "parameters": [
+        "\u03b2",
+        "\u03b3"
+      ],
+      "logical_depth": 28,
+      "logical_depth_gates_only": 27,
+      "gates": {
+        "cx": 10,
+        "rzz": 6,
+        "xx_plus_yy": 6,
+        "rz": 4,
+        "cry": 3,
+        "x": 2,
+        "ccry": 2
+      },
+      "n_two_qubit_gates_logical": 25,
+      "n_three_qubit_gates_logical": 2,
+      "generic_basis_decomposition": {
+        "basis": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "note": "no coupling map, no hardware; NOT a compiled Heron depth",
+        "depth": 214,
+        "gates": {
+          "rz": 190,
+          "sx": 72,
+          "cx": 56,
+          "x": 2
+        },
+        "cx_count": 56
+      },
+      "depth_note": "logical_depth = untranspiled circuit incl. barriers/measure; compiled hardware depth is a later step"
+    },
+    "checks": {
+      "1_initial_state_verified_support_uniform": true,
+      "2_cost_layer_matches_objective": true,
+      "3_mixer_conserves_sector": true,
+      "4_full_circuit_stays_in_sector": true,
+      "5_qubits_and_p1": true,
+      "all_pass": true
+    }
+  },
+  "E3": {
+    "experiment": "E3",
+    "constraint_type": "Weighted Inequality",
+    "xy_support_classification": "PARTIAL",
+    "encoding": "XY-QAOA: objective-only cost, Dicke state |D(4,2)>, complete XY graph over the 4 selection qubits x_1..x_4 (6 pairs), product-formula mixer, p = 1",
+    "initial_state": {
+      "description": "Dicke state |D(4,2)>",
+      "support_size": 6,
+      "expected_support_size": 6,
+      "support_equals_verified_initial_support": true,
+      "support_states": [
+        "1100",
+        "1010",
+        "0110",
+        "1001",
+        "0101",
+        "0011"
+      ],
+      "probability_min": 0.16666666666666663,
+      "probability_max": 0.16666666666666677,
+      "max_probability_error_vs_uniform": 1.1102230246251565e-16,
+      "probability_outside_sector": 3.0232986055863988e-34,
+      "probability_on_valid": 0.6666666666666667,
+      "probability_on_optimum": 0.16666666666666666,
+      "fidelity_with_exact_target": 1.0,
+      "max_amplitude_error_vs_exact_target": 1.1102230246251565e-16
+    },
+    "cost_layer": {
+      "n_pauli_terms": 16,
+      "terms_by_order": {
+        "0": 1,
+        "1": 4,
+        "2": 6,
+        "3": 4,
+        "4": 1
+      },
+      "max_z_order": 4,
+      "penalty_terms": 0,
+      "max_energy_error_all_states": 0.0,
+      "max_phase_error_U_C": 4.440892098500626e-16,
+      "classical_optimum": 22.0
+    },
+    "mixer": {
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n_pairs": 6,
+      "conserved_quantity": "Hamming weight",
+      "implementation": "first-order product formula: one XXPlusYY(2*beta) gate per pair, pairs in the order of xy_constraint_support.json",
+      "exact_per_pair": true,
+      "exact_for_full_mixer_graph": false,
+      "unitary_check_block": "full 4-qubit mixer",
+      "max_pair_gate_error_vs_exp": 2.220446049250313e-16,
+      "per_beta": [
+        {
+          "beta": 0.3,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 0.20493044330659002
+        },
+        {
+          "beta": 0.7,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 0.8614307894149023
+        },
+        {
+          "beta": 1.1,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.3591467953798466
+        },
+        {
+          "beta": 0.7853981633974483,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.0000000000000002
+        },
+        {
+          "beta": 1.9,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.9427546017385025
+        },
+        {
+          "beta": 2.6,
+          "max_cross_sector_amplitude": 0.0,
+          "commutator_with_number_operator": 0.0,
+          "deviation_from_exact_exp(-i beta H_M)_opnorm": 1.6801169344851368
+        }
+      ],
+      "max_cross_sector_amplitude_all_betas": 0.0,
+      "max_commutator_with_number_operator": 0.0
+    },
+    "full_circuit": {
+      "cases": [
+        {
+          "gamma": 0.05,
+          "beta": 0.3,
+          "probability_outside_sector": 3.023298605586401e-34,
+          "probability_on_valid": 0.6816272536504864,
+          "probability_on_optimum": 0.04298174980185439,
+          "expected_objective_on_valid": 35.31097482998291
+        },
+        {
+          "gamma": 0.01,
+          "beta": 1.1,
+          "probability_outside_sector": 3.0232986055864e-34,
+          "probability_on_valid": 0.5325953751283119,
+          "probability_on_optimum": 0.05744516155137048,
+          "expected_objective_on_valid": 30.4140375359972
+        },
+        {
+          "gamma": 0.2,
+          "beta": 2.0,
+          "probability_outside_sector": 3.0232986055864e-34,
+          "probability_on_valid": 0.7024159063608195,
+          "probability_on_optimum": 0.19967028849756327,
+          "expected_objective_on_valid": 31.382704816850783
+        },
+        {
+          "gamma": 1.9637953256775056,
+          "beta": 2.818680285825393,
+          "probability_outside_sector": 3.0232986055863966e-34,
+          "probability_on_valid": 0.9185577950179936,
+          "probability_on_optimum": 0.04894379545151194,
+          "expected_objective_on_valid": 31.220927746554235
+        },
+        {
+          "gamma": 2.436888465969028,
+          "beta": 0.7075092536100441,
+          "probability_outside_sector": 3.023298605586403e-34,
+          "probability_on_valid": 0.5220273775030185,
+          "probability_on_optimum": 0.2690367973163066,
+          "expected_objective_on_valid": 28.649906580408686
+        },
+        {
+          "gamma": 0.9430001955324466,
+          "beta": 2.7443490865749487,
+          "probability_outside_sector": 3.0232986055864e-34,
+          "probability_on_valid": 0.6996541648151866,
+          "probability_on_optimum": 0.16092938463893414,
+          "expected_objective_on_valid": 29.235458948107954
+        },
+        {
+          "gamma": 0.016541442142122352,
+          "beta": 2.5799651661104637,
+          "probability_outside_sector": 3.023298605586401e-34,
+          "probability_on_valid": 0.9586601852144389,
+          "probability_on_optimum": 0.5295598683812943,
+          "expected_objective_on_valid": 28.25230042402792
+        },
+        {
+          "gamma": 2.5040674617684413,
+          "beta": 1.4700610102117195,
+          "probability_outside_sector": 3.023298605586401e-34,
+          "probability_on_valid": 0.6462451652087114,
+          "probability_on_optimum": 0.1844245662681196,
+          "expected_objective_on_valid": 30.905029353456925
+        }
+      ],
+      "max_probability_outside_sector": 3.023298605586403e-34,
+      "min_probability_on_valid": 0.5220273775030185,
+      "max_probability_on_valid": 0.9586601852144389
+    },
+    "circuit": {
+      "n_qubits": 4,
+      "p": 1,
+      "parameters": [
+        "\u03b2",
+        "\u03b3"
+      ],
+      "logical_depth": 54,
+      "logical_depth_gates_only": 53,
+      "gates": {
+        "cx": 32,
+        "rz": 9,
+        "rzz": 6,
+        "xx_plus_yy": 6,
+        "cry": 3,
+        "x": 2,
+        "ccry": 2
+      },
+      "n_two_qubit_gates_logical": 47,
+      "n_three_qubit_gates_logical": 2,
+      "generic_basis_decomposition": {
+        "basis": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "note": "no coupling map, no hardware; NOT a compiled Heron depth",
+        "depth": 240,
+        "gates": {
+          "rz": 195,
+          "cx": 78,
+          "sx": 72,
+          "x": 2
+        },
+        "cx_count": 78
+      },
+      "depth_note": "logical_depth = untranspiled circuit incl. barriers/measure; compiled hardware depth is a later step"
+    },
+    "checks": {
+      "1_initial_state_verified_support_uniform": true,
+      "2_cost_layer_matches_objective": true,
+      "3_mixer_conserves_sector": true,
+      "4_full_circuit_stays_in_sector": true,
+      "5_qubits_and_p1": true,
+      "all_pass": true
+    }
+  }
+}
