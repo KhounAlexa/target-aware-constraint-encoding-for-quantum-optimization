@@ -1,7 +1,7 @@
 """Presentation figures: one image per experiment per method, built ONLY from saved outputs.
 
-    Title -> Problem (image) -> Qubits + logical gates + logical depth -> Compiled depth
-          -> Optimal solution (measured, image) -> result summary
+    Title -> [Problem image (original problem | classical optimal solution) -> constraint]
+          -> Qubits + logical gates + logical depth + compiled depth -> result summary (measured)
 
 The circuit block is text only (the full-resolution circuit diagrams stay in
 direct_penalty/circuits/ and xy_qaoa/circuits/; the block names the file).
@@ -36,10 +36,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from plot_style import C_1, C_2, C_GRID, C_TEXT, C_TEXT2
-from visualize_problem import _draw_nodes, _draw_route
 from xy_constraint_support import PROBLEMS
 
 ASSETS = Path("assets")
@@ -56,17 +55,17 @@ DPI = 200
 GATE_LABEL = {"rzz": "RZZ", "cx": "CX", "xx_plus_yy": "XX+YY", "cry": "CRY", "ccry": "CCRY",
               "rz": "RZ", "rx": "RX", "h": "H", "x": "X"}
 MULTI_Q = ("rzz", "cx", "xx_plus_yy", "cry", "ccry")
-RULE = {"E1": ("One-hot", "visit every destination exactly once, one per position",
-               r"$\sum_p x_{i,p} = 1$ for each destination $i$,   $\sum_i x_{i,p} = 1$ for each position $p$"),
+RULE = {"E1": ("One-hot", "visit every destination exactly once,\none per position (TSP)",
+               r"$\Sigma_p\, x_{i,p} = 1$  for each destination $i$" "\n" r"$\Sigma_i\, x_{i,p} = 1$  for each position $p$"),
         "E2": ("Cardinality", "deliver to exactly 2 of the 4 destinations", "x₁ + x₂ + x₃ + x₄ = 2"),
-        "E3": ("Weighted inequality", "deliver at least 4 weight units (D1 = 1, D2 = 2, D3 = 3, D4 = 2)",
+        "E3": ("Weighted inequality", "deliver at least 4 weight units\n(D1 = 1, D2 = 2, D3 = 3, D4 = 2)",
                "x₁ + 2·x₂ + 3·x₃ + 2·x₄ ≥ 4")}
 SETTING = "p = 1  ·  ideal simulation: exact-statevector (γ, β) optimisation, Aer without noise, 5 000 shots, seed 42"
 
 # block geometry (figure fractions): (y0, height); uniform 0.03 gap between cards
-B_PROBLEM, B_CIRCUIT, B_SOLUTION, B_SUMMARY = (0.655, 0.235), (0.445, 0.180), (0.185, 0.230), (0.065, 0.090)
+B_PROBLEM, B_CIRCUIT, B_SUMMARY = (0.500, 0.400), (0.233, 0.200), (0.040, 0.127)
 X0, W = 0.04, 0.92
-XL, XT = 0.03, 0.36          # left margin inside a card / text column next to an image
+XL, XT = 0.03, 0.52          # left margin inside a card / text column next to the problem image
 
 
 # ---------------------------------------------------------------------------
@@ -132,6 +131,19 @@ def _fit_image(ax, rect, img) -> None:
     ins.axis("off")
 
 
+def _arrow(ax, x0, x1, y, colour):
+    ax.add_patch(FancyArrowPatch((x0, y), (x1, y), transform=ax.transAxes, arrowstyle="-|>", mutation_scale=22,
+                                 lw=2.2, color=colour, clip_on=False))
+
+
+def _down_arrow(fig, top_geom, bottom_geom, label: str, colour: str, x: float = 0.5) -> None:
+    y0, y1 = top_geom[0], bottom_geom[0] + bottom_geom[1]
+    fig.add_artist(FancyArrowPatch((x, y0 - 0.004), (x, y1 + 0.004), transform=fig.transFigure,
+                                   arrowstyle="-|>", mutation_scale=22, lw=2.2, color=colour))
+    fig.text(x + 0.012, (y0 + y1) / 2, label, fontsize=10, color=colour, fontweight="bold", ha="left",
+             va="center")
+
+
 def _stat(ax, x0, x1, y, key, value, colour=C_TEXT, size=12):
     ax.text(x0, y, key, fontsize=size - 1.5, color=C_TEXT2, ha="left", va="center", transform=ax.transAxes)
     ax.text(x1, y, value, fontsize=size, fontweight="bold", color=colour, ha="right", va="center",
@@ -143,21 +155,23 @@ def _stat(ax, x0, x1, y, key, value, colour=C_TEXT, size=12):
 # ---------------------------------------------------------------------------
 
 
-def block_problem(fig, d: dict, colour: str) -> None:
+def block_problem(fig, d: dict, label: str, colour: str) -> None:
     name, problem = d["name"], d["problem"]
     ctype, rule, formula = RULE[name]
-    ax = _block(fig, B_PROBLEM, "1 · Problem", colour)
-    asset = plt.imread(ASSETS / f"{name}_visualization.png")
-    _fit_image(ax, [XL, 0.04, 0.30, 0.78], asset[:, : asset.shape[1] // 2])
-    ax.text(XT, 0.74, f"{name} · {ctype} constraint", fontsize=15, fontweight="bold", color=C_TEXT, ha="left",
+    ax = _block(fig, B_PROBLEM, "1 · Problem  →  constraint   (classical optimal solution by brute force)", colour)
+    # left: full asset image (original problem | classical optimal solution)
+    _fit_image(ax, [0.015, 0.04, 0.44, 0.80], plt.imread(ASSETS / f"{name}_visualization.png"))
+    _arrow(ax, 0.465, 0.50, 0.44, colour)
+    # right: constraint
+    ax.text(XT, 0.80, f"{name} · {ctype} constraint", fontsize=13.5, fontweight="bold", color=C_TEXT, ha="left",
             va="center", transform=ax.transAxes)
-    ax.text(XT, 0.58, f"Rule: {rule}", fontsize=11.5, color=C_TEXT, ha="left", va="center", transform=ax.transAxes)
-    ax.text(XT, 0.42, formula, fontsize=12.5, fontweight="bold", color=C_TEXT, ha="left", va="center",
-            transform=ax.transAxes)
-    ax.text(XT, 0.24, f"{problem.n_vars} binary variables   ·   {d['n_valid']} valid assignments   ·   "
-            f"classical optimum (brute force): {d['classical']} km", fontsize=11, color=C_TEXT2, ha="left",
-            va="center", transform=ax.transAxes)
-    ax.text(XT, 0.11, "single vehicle, depot + 4 destinations, symmetric distances in km", fontsize=10,
+    ax.text(XT, 0.64, f"Rule: {rule}", fontsize=10.5, color=C_TEXT, ha="left", va="center", transform=ax.transAxes,
+            linespacing=1.3)
+    ax.text(XT, 0.42, formula, fontsize=11.5, fontweight="bold", color=C_TEXT, ha="left", va="center",
+            transform=ax.transAxes, linespacing=1.6)
+    ax.text(XT, 0.20, f"{problem.n_vars} binary variables   ·   {d['n_valid']} valid assignments", fontsize=10,
+            color=C_TEXT2, ha="left", va="center", transform=ax.transAxes)
+    ax.text(XT, 0.08, f"classical optimum (brute force): {d['classical']} km  (shown on the left)", fontsize=10,
             color=C_TEXT2, ha="left", va="center", transform=ax.transAxes)
 
 
@@ -170,12 +184,12 @@ def block_circuit(fig, d: dict, label: str, colour: str) -> None:
     # left column
     ax.text(XL, 0.64, f"{m['qubits']} qubits", fontsize=22, fontweight="bold", color=C_TEXT, ha="left",
             va="center", transform=ax.transAxes)
-    ax.text(XL, 0.42, f"multi-qubit gates ({c['n_multi_qubit_gates']}):   {multi}", fontsize=11.5,
-            fontweight="bold", color=C_TEXT, ha="left", va="center", transform=ax.transAxes)
+    ax.text(XL, 0.42, f"multi-qubit gates ({c['n_multi_qubit_gates']}):   {multi}",
+            fontsize=11.5 if len(multi) < 40 else 10.5, fontweight="bold", color=C_TEXT, ha="left", va="center", transform=ax.transAxes)
     ax.text(XL, 0.27, f"single-qubit gates ({sum(gates.values()) - c['n_multi_qubit_gates']}):   {single}",
             fontsize=11.5, color=C_TEXT, ha="left", va="center", transform=ax.transAxes)
-    ax.text(XL, 0.11, f"{sum(gates.values())} gates in total   ·   logical gates (untranspiled, p = 1), "
-            "not compiled CX/CZ", fontsize=9.5, color=C_TEXT2, ha="left", va="center", transform=ax.transAxes)
+    ax.text(XL, 0.11, f"{sum(gates.values())} gates in total", fontsize=9.5, color=C_TEXT2, ha="left",
+            va="center", transform=ax.transAxes)
     # right column
     x0, x1 = 0.615, 0.97
     ax.plot([0.585, 0.585], [0.08, 0.80], color=C_GRID, lw=1.2, transform=ax.transAxes)
@@ -186,35 +200,10 @@ def block_circuit(fig, d: dict, label: str, colour: str) -> None:
             ha="left", va="center", transform=ax.transAxes)
 
 
-def block_solution(fig, d: dict, label: str, colour: str) -> None:
-    name = d["name"]
-    s = d["methods"][label]["sim"]
-    ax = _block(fig, B_SOLUTION, "3 · Optimal solution (measured by this method)", colour)
-    ins = ax.inset_axes([XL, 0.04, 0.30, 0.80])
-    route = tuple(s["best_route"])
-    _draw_route(ins, route)
-    _draw_nodes(ins, visited=set(route) if name != "E1" else None)
-    ins.set_xlim(-0.25, 1.25)
-    ins.set_ylim(-0.25, 1.25)
-    ins.set_aspect("equal")
-    ins.axis("off")
-    ax.text(XT, 0.74, f"Best measured distance: {s['best_distance']} km", fontsize=15, fontweight="bold",
-            color=C_TEXT, ha="left", va="center", transform=ax.transAxes)
-    ax.text(XT, 0.58, " → ".join(s["best_route_names"]), fontsize=12, color=C_TEXT, ha="left", va="center",
-            transform=ax.transAxes)
-    ax.text(XT, 0.44, f"{s['best_route_shots']} of {s['shots']} shots returned this route", fontsize=11,
-            color=C_TEXT2, ha="left", va="center", transform=ax.transAxes)
-    match = "equal" if s["best_distance"] == d["classical"] else "NOT equal"
-    ax.text(XT, 0.28, f"Classical optimum (brute force): {d['classical']} km   ·   measured best is {match} to it",
-            fontsize=11, color=C_TEXT, ha="left", va="center", transform=ax.transAxes)
-    ax.text(XT, 0.11, "route reconstructed from the best valid bitstring in the stored simulation counts",
-            fontsize=9.5, color=C_TEXT2, ha="left", va="center", transform=ax.transAxes)
-
-
 def block_summary(fig, d: dict, label: str, colour: str) -> None:
     m = d["methods"][label]
     s = m["sim"]
-    ax = _block(fig, B_SUMMARY, "4 · Result summary (5 000 shots)", colour)
+    ax = _block(fig, B_SUMMARY, "3 · Result summary (5 000 shots)", colour)
     tiles = [("Feasible shots", f"{s['feasible_shots']} / {s['shots']}"),
              ("Feasible-shot rate", f"{100 * s['feasible_rate']:.1f} %"),
              ("Optimal shots", f"{s['optimal_shots']} / {s['shots']}"),
@@ -236,14 +225,15 @@ def block_summary(fig, d: dict, label: str, colour: str) -> None:
 
 def pipeline(d: dict, label: str, colour: str, out: Path) -> Path:
     name = d["name"]
-    fig = plt.figure(figsize=(12, 9.6), facecolor="white")
-    fig.text(0.04, 0.965, f"{name} — {label}", fontsize=22, fontweight="bold", color=C_TEXT, ha="left",
+    fig = plt.figure(figsize=(12, 7.5), facecolor="white")
+    fig.text(0.04, 0.960, f"{name} — {label}", fontsize=20, fontweight="bold", color=C_TEXT, ha="left",
              va="center")
-    fig.text(0.04, 0.932, SETTING, fontsize=9.5, color=C_TEXT2, ha="left", va="center")
-    block_problem(fig, d, colour)
+    fig.text(0.04, 0.922, SETTING, fontsize=9, color=C_TEXT2, ha="left", va="center")
+    block_problem(fig, d, label, colour)
     block_circuit(fig, d, label, colour)
-    block_solution(fig, d, label, colour)
     block_summary(fig, d, label, colour)
+    _down_arrow(fig, B_PROBLEM, B_CIRCUIT, f"encode with {label}  →  quantum circuit (p = 1)", colour)
+    _down_arrow(fig, B_CIRCUIT, B_SUMMARY, "run the circuit (ideal simulation, 5 000 shots)  →  measure", colour)
     path = out / f"{name}_{SLUG[label]}_pipeline.png"
     fig.savefig(path, dpi=DPI, facecolor="white")
     plt.close(fig)

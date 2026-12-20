@@ -46,7 +46,8 @@ Each script builds on the previous one and reports its own verification.
 | 8 | `xy_qaoa.py` | XY-QAOA circuit construction: Dicke / W initial state, objective-only cost layer, product-formula XY mixer. No optimisation. | Initial support, cost layer, mixer sector conservation, full-circuit sector conservation |
 | 9 | `xy_qaoa_simulation.py` | Ideal 5 000-shot simulation of the XY-QAOA circuits, comparison with the direct penalty QAOA. | Sampled feasibility matches the exact statevector probabilities |
 | 10 | `findings_flow.py` | One pipeline figure per experiment (`findings/E{n}_flow_ideal.png`): problem → circuit (qubits, logical gates) → logical depth → measured optimal solution, one row per method. Built only from the saved JSON results; nothing is re-run. | — |
-| 11 | `visualize_findings.py` | One presentation figure per experiment **and** method (`findings/E{n}_direct_penalty_pipeline.png`, `findings/E{n}_xy_qaoa_pipeline.png`): problem → qubits + logical gates + logical depth → compiled depth "— (Not yet evaluated)" → measured optimal route → result summary. Built only from the saved JSON results; nothing is re-run. | — |
+| 11 | `visualize_findings.py` | One presentation figure per experiment **and** method (`findings/E{n}_direct_penalty_pipeline.png`, `findings/E{n}_xy_qaoa_pipeline.png`): problem image (original problem | classical optimal solution) + constraint → qubits + logical gates + logical depth + compiled depth "— (Not yet evaluated)" → result summary. Built only from the saved JSON results; nothing is re-run. | — |
+| 12 | `visualize_comparison.py` | Per-experiment 2×2 comparison charts, Direct Penalty vs XY-QAOA (`findings/comparison/E{n}_circuit_resources.png`: active logical qubits, logical depth, multi-qubit gates, logical gate breakdown; `findings/comparison/E{n}_ideal_results.png`: feasible-shot rate, optimal-shot rate, distinct valid solutions, mean valid distance). Direct-penalty distinct/mean values are derived from the stored counts; XY values are verified against the stored counts. | Every plotted value is asserted against the JSON and printed as a table |
 
 Shared modules: `qaoa_optimizer.py` (grid + COBYLA angle optimiser on exact
 statevector expectations, used by steps 7 and 9) and `plot_style.py` (figure style).
@@ -127,6 +128,7 @@ xy_qaoa.py                       XY-QAOA circuit construction + verification
 xy_qaoa_simulation.py            XY-QAOA ideal simulation + comparison
 findings_flow.py                 ideal pipeline flow figures, both methods in one image (from saved results)
 visualize_findings.py            presentation figures, one image per experiment and method (from saved results)
+visualize_comparison.py          2×2 comparison charts per experiment, Direct Penalty vs XY-QAOA (from saved results)
 qaoa_optimizer.py                shared (γ, β) optimiser
 plot_style.py                    shared figure style
 
@@ -145,6 +147,7 @@ xy_qaoa/                         XY-QAOA
 
 findings/                        E{n}_flow_ideal.png — ideal pipeline flow, both methods side by side
                                  E{n}_direct_penalty_pipeline.png, E{n}_xy_qaoa_pipeline.png — one method per image
+  comparison/                    E{n}_circuit_resources.png, E{n}_ideal_results.png — 2×2 comparison charts
 ```
 
 Generated files are grouped by method and then by category: `verification/`
@@ -175,6 +178,7 @@ python xy_qaoa.py                                      # xy_qaoa/circuits/ + xy_
 python xy_qaoa_simulation.py                           # xy_qaoa/simulation/
 python findings_flow.py                                # findings/E{n}_flow_ideal.png (reads the JSONs above)
 python visualize_findings.py                           # findings/E{n}_{direct_penalty,xy_qaoa}_pipeline.png (reads the JSONs above)
+python visualize_comparison.py                         # findings/comparison/E{n}_{circuit_resources,ideal_results}.png + value table
 ```
 
 Output locations can be overridden: `direct_penalty_qaoa.py` takes `--circuits`,
