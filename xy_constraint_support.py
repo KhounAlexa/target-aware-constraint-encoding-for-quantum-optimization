@@ -340,7 +340,7 @@ def draw_e1_summary(r: dict, out_dir: Path) -> Path:
             ax.add_patch(plt.Rectangle((bad_col, 0), 1, N, fill=False, edgecolor=C_VI,
                                        linewidth=2.2, linestyle="--", zorder=5))
 
-    grid(axes[0], before, "valid permutation (optimum)")
+    grid(axes[0], before, f"Optimal Valid Selection ({r['optimal_value']:g} km)")
     axes[0].text(N / 2, -0.35, "every row = 1, every column = 1",
                  ha="center", va="top", fontsize=8.5, color=C_TEXT2)
     grid(axes[1], after, f"after one XY swap in row D{swap_row + 1}",
@@ -349,8 +349,8 @@ def draw_e1_summary(r: dict, out_dir: Path) -> Path:
                  f"row D{swap_row + 1} still one-hot (green)\ncolumn p{target + 1} now has two 1s (red)",
                  ha="center", va="top", fontsize=8.5, color=C_TEXT2)
     # arrow between grids, labelled with the mixer term
-    fig.text(0.355, 0.52, "→", ha="center", va="center", fontsize=26, color=C_TEXT)
-    fig.text(0.355, 0.60, f"(X X + Y Y)/2\non x_{swap_row + 1},{src + 1}, x_{swap_row + 1},{target + 1}",
+    fig.text(0.345, 0.52, "→", ha="center", va="center", fontsize=26, color=C_TEXT)
+    fig.text(0.345, 0.60, f"Move D{swap_row + 1}\nP{src + 1} → P{target + 1}\n(01 → 10)",
              ha="center", va="bottom", fontsize=8, color=C_TEXT2)
 
     # summary box ----------------------------------------------------------
@@ -362,36 +362,35 @@ def draw_e1_summary(r: dict, out_dir: Path) -> Path:
     rows_comm = max(c["commutator_max_abs"] for c in cp["per_constraint"][:N])
     cols_comm = max(c["commutator_max_abs"] for c in cp["per_constraint"][N:])
     lines = [
-        ("Mixer", "XY inside each one-hot row"),
-        ("Initial state", "product of per-row W states"),
-        ("Row one-hot", f"[H_M, C] = {rows_comm:g}  →  {'preserved' if rows_ok else 'NOT preserved'}"),
-        ("Column one-hot", f"[H_M, C] = {cols_comm:g}  →  {'preserved' if cols_ok else 'NOT preserved'}"),
-        ("Valid → valid", f"{t['valid_valid']}"),
-        ("Valid → invalid", f"{t['valid_invalid']}"),
-        ("Valid reachable", f"{rc['valid_reachable_any_path']} / {r['valid_states']}  (all in initial state)"),
-        ("Optimum reachable", "yes" if rc["optimum_reachable_any_path"] else "no"),
-        ("Classification", r["classification"]),
+        ("Mixer", "XY mixer"),
+        ("Row One-Hot", "Preserved" if rows_ok else "Not preserved"),
+        ("Column One-Hot", "Preserved" if cols_ok else "Not preserved"),
+        ("Optimal solution reachable", "Yes" if rc["optimum_reachable_any_path"] else "No"),
+        ("Mixer classification", "Partial support" if r["classification"] == "PARTIAL"
+         else r["classification"].capitalize()),
     ]
-    ax.add_patch(plt.Rectangle((0, 0), 1, 1, transform=ax.transAxes, facecolor="#f7f8fa",
+    ax.add_patch(plt.Rectangle((0, 0.12), 1, 0.78, transform=ax.transAxes, facecolor="#f7f8fa",
                                edgecolor="#d0d4da", linewidth=1.0))
-    ax.text(0.05, 0.93, "Summary", transform=ax.transAxes, fontsize=11, fontweight="bold",
+    ax.text(0.05, 0.86, "Summary", transform=ax.transAxes, fontsize=11, fontweight="bold",
             color=C_TEXT, va="top")
-    y0, dy = 0.82, 0.085
+    y0, dy = 0.74, 0.08
     for k, (label, value) in enumerate(lines):
         y = y0 - k * dy
         ax.text(0.05, y, label, transform=ax.transAxes, fontsize=9, color=C_TEXT2, va="center")
         color = C_TEXT
-        if label == "Column one-hot" or label == "Valid → invalid":
-            color = C_VI
-        if label == "Classification":
+        if label in ("Row One-Hot", "Column One-Hot"):
+            color = C_VI if value == "Not preserved" else C_VV
+        if label == "Mixer classification":
             color = C_OPT
-        ax.text(0.42, y, value, transform=ax.transAxes, fontsize=9, color=color,
-                va="center", fontweight="bold" if label in ("Classification", "Valid → valid", "Valid → invalid") else "normal")
-    ax.text(0.05, 0.08, "Reason: row one-hot preserved,\ncolumn one-hot not preserved",
+        ax.text(0.55, y, value, transform=ax.transAxes, fontsize=9, color=color, va="center",
+                fontweight="bold" if label == "Mixer classification" else "normal")
+    ax.text(0.05, 0.28, "Reason: The XY mixer moves a 1 between positions\n"
+            "within a row, preserving the row constraint but\n"
+            "potentially violating the column constraint.",
             transform=ax.transAxes, fontsize=8.5, color=C_TEXT, va="center", style="italic")
 
     fig.suptitle(f"{name} XY mixer constraint support: {r['constraint_type']} constraint   "
-                 f"[{r['classification']}]", fontsize=13, fontweight="bold", color=C_TEXT, y=0.99)
+                 f"[{r['classification']}]", fontsize=13, fontweight="bold", color=C_TEXT, y=0.88)
     out = out_dir / f"{name}_xy_mixer_graph.png"
     fig.savefig(out, dpi=300, facecolor="white", bbox_inches="tight")
     plt.close(fig)
@@ -450,7 +449,12 @@ def draw_graph(r: dict, out_dir: Path, mixer_label: str = "XY-mixer",
                 ax.scatter(x, y, s=size * 1.55, facecolors="none", edgecolors=C_TEXT,
                            linewidths=0.9, linestyles="--", zorder=4)
 
-    ylab = "Hamming weight (number of selected destinations)"
+    ylab = "Number of Selected Destinations"
+    if r["constraint_type"] == "Cardinality":
+        valid_lab, invalid_lab = "Valid: Exactly 2 Selected", "Invalid: Not Exactly 2 Selected"
+    else:
+        valid_lab, invalid_lab = ("Valid: x1 + 2x2 + 3x3 + 2x4 ≥ 4",
+                                  "Invalid: x1 + 2x2 + 3x3 + 2x4 < 4")
     ax.set_yticks(sorted(layers), [str(L) for L in sorted(layers)])
     ax.set_ylabel(ylab, fontsize=10, color=C_TEXT2)
     ax.set_xticks([])
@@ -473,16 +477,17 @@ def draw_graph(r: dict, out_dir: Path, mixer_label: str = "XY-mixer",
     ax.set_title(sub, fontsize=8.5, color=C_TEXT2, pad=10)
 
     handles = [
-        Line2D([], [], marker="o", color="w", markerfacecolor=C_VALID, markersize=10, label="valid state"),
+        Line2D([], [], marker="o", color="w", markerfacecolor=C_VALID, markersize=10, label=valid_lab),
         Line2D([], [], marker="o", color="w", markerfacecolor="white", markeredgecolor="#9a9a9a",
-               markersize=10, label="invalid state"),
+               markersize=10, label=invalid_lab),
         Line2D([], [], marker="o", color="w", markerfacecolor="white", markeredgecolor=C_OPT,
-               markeredgewidth=2, markersize=12, label="classical optimum"),
+               markeredgewidth=2, markersize=12,
+               label=f"Optimal Selection ({r['optimal_value']:g} km)"),
         Line2D([], [], marker="o", color="w", markerfacecolor="white", markeredgecolor=C_TEXT,
-               markeredgewidth=0.9, linestyle="--", markersize=11, label="in initial state"),
-        Line2D([], [], color=C_VV, lw=2.2, label="valid ↔ valid"),
-        Line2D([], [], color=C_VI, lw=1.6, label="valid ↔ invalid (leak)"),
-        Line2D([], [], color=C_II, lw=1.2, label="invalid ↔ invalid"),
+               markeredgewidth=0.9, linestyle="--", markersize=11, label="Included in Initial State"),
+        Line2D([], [], color=C_VV, lw=2.2, label="Valid → Valid Move"),
+        Line2D([], [], color=C_VI, lw=1.6, label="Valid → Invalid Move"),
+        Line2D([], [], color=C_II, lw=1.2, label="Invalid → Invalid Move"),
     ]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.03), ncol=4,
               frameon=False, fontsize=8.5)

@@ -97,6 +97,7 @@ def analyse(name: str) -> dict:
                                  f"{'one-hot' if name == 'E1' else 'selection'} qubits"},
         "initial_state": {"description": f"|+>^{n}  (uniform over all {dim} states)"},
         "valid_states": int(valid.sum()),
+        "optimal_value": float(opt_val),
         "optimal_states": [state_label(name, b, n) for b in optimal],
         "feasibility_projector_commutator": comm_P_norm,
         "per_constraint": per_constraint,
@@ -117,7 +118,7 @@ def draw_e1_summary(r: dict, out_dir: Path) -> Path:
     extra = (flip_row, flip_col)
 
     fig = plt.figure(figsize=(14, 5.4), facecolor="white")
-    gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.45], wspace=0.3)
+    gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.6], wspace=0.3)
     axes = [fig.add_subplot(gs[0, k]) for k in range(3)]
 
     def grid(ax, ones, title, bad_row=None, bad_col=None):
@@ -152,7 +153,7 @@ def draw_e1_summary(r: dict, out_dir: Path) -> Path:
                                        linewidth=2.2, linestyle="--", zorder=5))
 
     ones_before = {(i, p) for i, p in enumerate(before)}
-    grid(axes[0], ones_before, "valid permutation (optimum)")
+    grid(axes[0], ones_before, f"Optimal Valid Selection ({r['optimal_value']:g} km)")
     axes[0].text(N / 2, -0.35, "every row = 1, every column = 1", ha="center", va="top",
                  fontsize=8.5, color=C_TEXT2)
     grid(axes[1], ones_before | {extra}, f"after one X flip on x_{flip_row + 1},{flip_col + 1}",
@@ -161,9 +162,9 @@ def draw_e1_summary(r: dict, out_dir: Path) -> Path:
                  f"row D{flip_row + 1} now has two 1s and column p{flip_col + 1} has two 1s\n"
                  "a single bit flip can never keep a one-hot row",
                  ha="center", va="top", fontsize=8.5, color=C_TEXT2)
-    fig.text(0.355, 0.52, "→", ha="center", va="center", fontsize=26, color=C_TEXT)
-    fig.text(0.355, 0.60, f"X on x_{flip_row + 1},{flip_col + 1}", ha="center", va="bottom",
-             fontsize=8, color=C_TEXT2)
+    fig.text(0.345, 0.52, "→", ha="center", va="center", fontsize=26, color=C_TEXT)
+    fig.text(0.345, 0.60, f"Flip one bit\nD{flip_row + 1}, P{flip_col + 1}\n(0 → 1)",
+             ha="center", va="bottom", fontsize=8, color=C_TEXT2)
 
     ax = axes[2]
     ax.axis("off")
@@ -173,37 +174,34 @@ def draw_e1_summary(r: dict, out_dir: Path) -> Path:
     rows_comm = max(c["commutator_max_abs"] for c in pc[:N])
     cols_comm = max(c["commutator_max_abs"] for c in pc[N:])
     lines = [
-        ("Mixer", "X on every qubit (penalty QAOA)"),
-        ("Initial state", f"|+>^{n}, all {2 ** n} states"),
-        ("Row one-hot", f"[H_M, C] = {rows_comm:g}  →  {'preserved' if rows_ok else 'NOT preserved'}"),
-        ("Column one-hot", f"[H_M, C] = {cols_comm:g}  →  {'preserved' if cols_ok else 'NOT preserved'}"),
-        ("Valid → valid", f"{t['valid_valid']}"),
-        ("Valid → invalid", f"{t['valid_invalid']}"),
-        ("Valid reachable", f"{rc['valid_reachable_any_path']} / {r['valid_states']}  (all in initial state)"),
-        ("Optimum reachable", "yes" if rc["optimum_reachable_any_path"] else "no"),
-        ("Classification", r["classification"]),
+        ("Mixer", "X mixer"),
+        ("Row One-Hot", "Preserved" if rows_ok else "Not preserved"),
+        ("Column One-Hot", "Preserved" if cols_ok else "Not preserved"),
+        ("Optimal solution reachable", "Yes" if rc["optimum_reachable_any_path"] else "No"),
+        ("Mixer classification", r["classification"].capitalize()),
     ]
-    ax.add_patch(plt.Rectangle((0, 0), 1, 1, transform=ax.transAxes, facecolor="#f7f8fa",
+    ax.add_patch(plt.Rectangle((0, 0.14), 1, 0.76, transform=ax.transAxes, facecolor="#f7f8fa",
                                edgecolor="#d0d4da", linewidth=1.0))
-    ax.text(0.05, 0.93, "Summary", transform=ax.transAxes, fontsize=11, fontweight="bold",
+    ax.text(0.05, 0.86, "Summary", transform=ax.transAxes, fontsize=11, fontweight="bold",
             color=C_TEXT, va="top")
-    y0, dy = 0.84, 0.075
+    y0, dy = 0.74, 0.08
     for k, (label, value) in enumerate(lines):
         y = y0 - k * dy
         ax.text(0.05, y, label, transform=ax.transAxes, fontsize=9, color=C_TEXT2, va="center")
         color = C_TEXT
-        if label in ("Row one-hot", "Column one-hot", "Valid → invalid"):
+        if label in ("Row One-Hot", "Column One-Hot") and value == "Not preserved":
             color = C_VI
-        if label == "Classification":
+        if label == "Mixer classification":
             color = C_OPT
-        ax.text(0.42, y, value, transform=ax.transAxes, fontsize=9, color=color, va="center",
-                fontweight="bold" if label in ("Classification", "Valid → valid", "Valid → invalid") else "normal")
-    ax.text(0.05, 0.10, "Reason: one bit flip changes a row sum and a column sum,\n"
-            "so no one-hot constraint is preserved.\nOnly the penalty term enforces them.",
+        ax.text(0.55, y, value, transform=ax.transAxes, color=color, va="center",
+                fontsize=8.5 if label == "Mixer classification" else 9,
+                fontweight="bold" if label == "Mixer classification" else "normal")
+    ax.text(0.05, 0.30, "Reason: The X mixer can change individual bits,\n"
+            "which may violate both One-Hot constraints.",
             transform=ax.transAxes, fontsize=8.5, color=C_TEXT, va="center", style="italic")
 
     fig.suptitle(f"{name} X mixer (penalty QAOA) constraint support: {r['constraint_type']} constraint   "
-                 f"[{r['classification']}]", fontsize=13, fontweight="bold", color=C_TEXT, y=0.99)
+                 f"[{r['classification']}]", fontsize=13, fontweight="bold", color=C_TEXT, y=0.88)
     out = out_dir / f"{name}_x_mixer_graph.png"
     fig.savefig(out, dpi=300, facecolor="white", bbox_inches="tight")
     plt.close(fig)
