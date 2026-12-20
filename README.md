@@ -45,6 +45,7 @@ Each script builds on the previous one and reports its own verification.
 | 7 | `direct_penalty_qaoa.py` | p = 1 QAOA circuit with the X mixer (Z^k terms via CNOT ladders). Angle optimisation on the exact statevector, then an ideal 5 000-shot simulation. | Cost-layer phases equal exp(−iγE) for every basis state |
 | 8 | `xy_qaoa.py` | XY-QAOA circuit construction: Dicke / W initial state, objective-only cost layer, product-formula XY mixer. No optimisation. | Initial support, cost layer, mixer sector conservation, full-circuit sector conservation |
 | 9 | `xy_qaoa_simulation.py` | Ideal 5 000-shot simulation of the XY-QAOA circuits, comparison with the direct penalty QAOA. | Sampled feasibility matches the exact statevector probabilities |
+| 10 | `findings_flow.py` | One pipeline figure per experiment (`findings/E{n}_flow_ideal.png`): problem → circuit (qubits, logical gates) → logical depth → measured optimal solution, one row per method. Built only from the saved JSON results; nothing is re-run. | — |
 
 Shared modules: `qaoa_optimizer.py` (grid + COBYLA angle optimiser on exact
 statevector expectations, used by steps 7 and 9) and `plot_style.py` (figure style).
@@ -123,6 +124,7 @@ direct_penalty_hamiltonian.py    direct penalty cost Hamiltonians + verification
 direct_penalty_qaoa.py           direct penalty QAOA circuits + ideal simulation
 xy_qaoa.py                       XY-QAOA circuit construction + verification
 xy_qaoa_simulation.py            XY-QAOA ideal simulation + comparison
+findings_flow.py                 ideal pipeline flow figures (from saved results)
 qaoa_optimizer.py                shared (γ, β) optimiser
 plot_style.py                    shared figure style
 
@@ -138,6 +140,8 @@ xy_qaoa/                         XY-QAOA
                                  xy_qaoa_circuit_verification.json
   circuits/                      E{n}_xy_qaoa_circuit.png
   simulation/                    xy_qaoa_results.json, qaoa_*.png result charts
+
+findings/                        E{n}_flow_ideal.png — ideal pipeline flow, both methods side by side
 ```
 
 Generated files are grouped by method and then by category: `verification/`
@@ -166,6 +170,7 @@ python direct_penalty_hamiltonian.py                   # direct_penalty/verifica
 python direct_penalty_qaoa.py                          # direct_penalty/circuits/ + direct_penalty/simulation/
 python xy_qaoa.py                                      # xy_qaoa/circuits/ + xy_qaoa/verification/xy_qaoa_circuit_verification.json
 python xy_qaoa_simulation.py                           # xy_qaoa/simulation/
+python findings_flow.py                                # findings/E{n}_flow_ideal.png (reads the JSONs above)
 ```
 
 Output locations can be overridden: `direct_penalty_qaoa.py` takes `--circuits`,
