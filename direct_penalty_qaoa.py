@@ -15,7 +15,7 @@ Pipeline
            b. phases of U_C |+>^n == exp(-i gamma E(z))  up to a global phase
     4. ideal simulation (Aer, 5000 shots, seed 42) at classically optimised
        (gamma, beta): feasibility judged with the ORIGINAL constraints only
-    5. figures in direct_penalty/  (same style as the QUBO baseline figures)
+    5. figures in direct_penalty/
     6. results/direct_penalty_qaoa_results.json
 
 Depth numbers reported here are LOGICAL (ideal circuit, no transpilation).
@@ -46,15 +46,13 @@ from direct_penalty_hamiltonian import (CostHamiltonian, PROBLEMS, bits, penalty
                                         polynomial_to_hamiltonian)
 from generate_problem import DEPOT, NODES
 from mathematical_encoding import FORMULATIONS, BinaryPolynomial
-from qubo_penalty_qaoa import optimise_angles
+from plot_style import C_1, C_2, C_TEXT, FS_TICK, FS_TITLE, _bar_axes, _label
+from qaoa_optimizer import optimise_angles
 from visualize_problem import _draw_nodes, _draw_route, _style_panel
-from visualize_qaoa_results import C_1, C_2, C_TEXT, FS_TICK, FS_TITLE, _bar_axes, _label
 
 SHOTS = 5000
 SEED = 42
 VERIFICATION_JSON = Path("results/direct_penalty_hamiltonian_verification.json")
-QUBO_RESULTS = [Path("qubo/results/qubo_penalty_qaoa_results.json"),
-                Path("results/qubo_penalty_qaoa_results.json")]
 
 
 # ---------------------------------------------------------------------------
@@ -224,7 +222,7 @@ def simulate(name: str, qc, gamma, beta, energies: np.ndarray) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 5. figures (same style as visualize_qaoa_results.py)
+# 5. figures (shared style of plot_style.py)
 # ---------------------------------------------------------------------------
 
 
@@ -240,28 +238,13 @@ def save_circuit_diagram(name: str, qc: QuantumCircuit, out_dir: Path) -> Path:
     return out
 
 
-def _load_qubo_baseline() -> dict | None:
-    for p in QUBO_RESULTS:
-        if p.exists():
-            return json.loads(p.read_text())
-    return None
-
-
-def fig_feasible_rate(res: dict, qubo: dict | None, out: Path) -> Path:
+def fig_feasible_rate(res: dict, out: Path) -> Path:
     names = list(res)
     shots = res[names[0]]["simulation"]["shots"]
     direct = [100 * res[n]["simulation"]["feasible_rate"] for n in names]
     x = np.arange(len(names))
     fig, ax = plt.subplots(figsize=(7.2, 4.4), facecolor="white")
-    if qubo:
-        w = 0.34
-        base = [100 * qubo[n]["simulation"]["feasible_levels"]["original"] / qubo[n]["simulation"]["shots"]
-                for n in names]
-        b1 = ax.bar(x - w / 2, direct, w, color=C_1, label="Direct penalty QAOA")
-        b2 = ax.bar(x + w / 2, base, w, color=C_2, label="QUBO penalty QAOA (original constraint)")
-        bars = list(b1) + list(b2)
-    else:
-        bars = list(ax.bar(x, direct, 0.5, color=C_1, label="Direct penalty QAOA"))
+    bars = list(ax.bar(x, direct, 0.5, color=C_1, label="Direct penalty QAOA"))
     for b in bars:
         _label(ax, b.get_x() + b.get_width() / 2, b.get_height(), f"{b.get_height():.1f} %")
     ax.set_xticks(x, [f"{n}\n{res[n]['constraint_type']}" for n in names])
@@ -275,27 +258,19 @@ def fig_feasible_rate(res: dict, qubo: dict | None, out: Path) -> Path:
     return path
 
 
-def fig_circuit_resources(res: dict, qubo: dict | None, out: Path) -> Path:
+def fig_circuit_resources(res: dict, out: Path) -> Path:
     names = list(res)
     metrics = [
-        ("Qubits", lambda r: r["hamiltonian"]["n_qubits"], lambda r: r["ising"]["n_qubits"]),
-        ("Multi-qubit gates (RZZ + CX)", lambda r: r["circuit"]["n_multi_qubit_gates"],
-         lambda r: r["circuit"]["gates"].get("rzz", 0) + r["circuit"]["gates"].get("cx", 0)),
-        ("Logical depth", lambda r: r["circuit"]["logical_depth"], lambda r: r["circuit"]["depth"]),
+        ("Qubits", lambda r: r["hamiltonian"]["n_qubits"]),
+        ("Multi-qubit gates (RZZ + CX)", lambda r: r["circuit"]["n_multi_qubit_gates"]),
+        ("Logical depth", lambda r: r["circuit"]["logical_depth"]),
     ]
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.9), facecolor="white")
     x = np.arange(len(names))
-    for ax, (title, get_d, get_q) in zip(axes, metrics):
+    for ax, (title, get_d) in zip(axes, metrics):
         d_vals = [get_d(res[n]) for n in names]
-        if qubo:
-            w = 0.36
-            q_vals = [get_q(qubo[n]) for n in names]
-            bars = list(ax.bar(x - w / 2, d_vals, w, color=C_1, label="Direct penalty"))
-            bars += list(ax.bar(x + w / 2, q_vals, w, color=C_2, label="QUBO penalty"))
-            top = max(d_vals + q_vals)
-        else:
-            bars = list(ax.bar(x, d_vals, 0.55, color=C_1, label="Direct penalty"))
-            top = max(d_vals)
+        bars = list(ax.bar(x, d_vals, 0.55, color=C_1, label="Direct penalty"))
+        top = max(d_vals)
         for b in bars:
             _label(ax, b.get_x() + b.get_width() / 2, b.get_height(), f"{int(b.get_height())}")
         ax.set_xticks(x, names)
@@ -428,14 +403,11 @@ def main() -> None:
                                + problem.var_names[0],
         }
 
-    qubo = _load_qubo_baseline()
     print("Figures")
-    print(f"    {fig_feasible_rate(results, qubo, args.figures)}")
-    print(f"    {fig_circuit_resources(results, qubo, args.figures)}")
+    print(f"    {fig_feasible_rate(results, args.figures)}")
+    print(f"    {fig_circuit_resources(results, args.figures)}")
     print(f"    {fig_best_routes(results, args.figures)}")
     print(f"    {fig_distance_comparison(results, args.figures)}")
-    if qubo is None:
-        print("    (QUBO baseline results not found; comparison figures show direct penalty only)")
 
     args.results.parent.mkdir(parents=True, exist_ok=True)
     args.results.write_text(json.dumps(results, indent=2,

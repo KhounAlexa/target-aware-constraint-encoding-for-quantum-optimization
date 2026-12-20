@@ -1,8 +1,9 @@
 # T-Aware Constraints Encoding for Quantum Optimization
 
 A small, fully reproducible study of how three constraint types of a single-vehicle
-routing problem can be encoded for QAOA, comparing the **penalty (QUBO) approach**
-with the **XY-mixer approach**.
+routing problem can be encoded for QAOA, comparing the **direct penalty approach**
+(constraints added to the cost Hamiltonian, standard X mixer) with the
+**XY-QAOA approach** (constraints built into the initial state and mixer, no penalty).
 
 Everything is derived from one source of truth, `generate_problem.py`, and every
 step is verified against a classical brute-force search before the next step is built.
@@ -38,29 +39,63 @@ Each script builds on the previous one and reports its own verification.
 | 1 | `generate_problem.py` | Defines nodes, distances, decision variables, constraints and objective for E1–E3. Brute-force search over all assignments. | Ground truth for every later step |
 | 2 | `visualize_problem.py` | Problem vs. classical optimum figures (`E{n}_visualization.png`). | — |
 | 3 | `mathematical_encoding.py` | Explicit algebraic objective per experiment (E3 is degree 4 via Möbius inversion). | 0 mismatches against the code objective on every valid assignment |
-| 4 | `qubo_encoding.py` | QUBO with squared-equality penalties. E3 uses 3 slack bits for the inequality and 2 helper variables (Rosenberg quadratization). | Ground energy equals the classical optimum; every infeasible assignment has higher energy |
-| 5 | `visualize_qubo.py` | QUBO interaction graph and Q-matrix heatmap (`E{n}_qubo.png`). | Plotted matrices reproduce the QUBO energy for all 2^n assignments |
-| 6 | `qubo_penalty_qaoa.py` | QUBO → Ising → p = 1 QAOA circuit with the standard X mixer. Angle optimisation on the exact statevector, then an ideal 5 000-shot simulation. | Hamiltonian diagonal equals QUBO energy (max error 0) |
-| 7 | `visualize_qaoa_results.py` | Feasible-shot rate, circuit resources, best measured routes, distance comparison. | — |
-| 8 | `x_mixer_transition_graph.py` | Transition graph of the X mixer used by penalty QAOA, on the original variables. | Transitions read from the mixer operator itself |
-| 9 | `xy_constraint_support.py` | XY-mixer constraint-support verification: commutators, transition classification, reachability from a Dicke / W initial state. No QAOA simulation. | Transitions read from the mixer operator itself |
+| 4 | `x_mixer_transition_graph.py` | Transition graph of the X mixer used by penalty QAOA, on the original variables. | Transitions read from the mixer operator itself |
+| 5 | `xy_constraint_support.py` | XY-mixer constraint-support verification: commutators, transition classification, reachability from a Dicke / W initial state. No QAOA simulation. | Transitions read from the mixer operator itself |
+| 6 | `direct_penalty_hamiltonian.py` | Direct penalty cost Hamiltonian: objective + P · penalty mapped with x_i = (I − Z_i)/2. No QUBO step, no helper or slack qubits; higher-order Z terms are kept (E3 up to Z⁴). | Diagonal equals f + P·pen on every assignment (error 0); ground states are exactly the classical optima |
+| 7 | `direct_penalty_qaoa.py` | p = 1 QAOA circuit with the X mixer (Z^k terms via CNOT ladders). Angle optimisation on the exact statevector, then an ideal 5 000-shot simulation. | Cost-layer phases equal exp(−iγE) for every basis state |
+| 8 | `xy_qaoa.py` | XY-QAOA circuit construction: Dicke / W initial state, objective-only cost layer, product-formula XY mixer. No optimisation. | Initial support, cost layer, mixer sector conservation, full-circuit sector conservation |
+| 9 | `xy_qaoa_simulation.py` | Ideal 5 000-shot simulation of the XY-QAOA circuits, comparison with the direct penalty QAOA. | Sampled feasibility matches the exact statevector probabilities |
+
+Shared modules: `qaoa_optimizer.py` (grid + COBYLA angle optimiser on exact
+statevector expectations, used by steps 7 and 9) and `plot_style.py` (figure style).
 
 ## Results
 
-### Penalty QAOA baseline (QUBO, X mixer, p = 1, 5 000 shots)
+All simulations: p = 1, 5 000 shots, Qiskit Aer without noise, seed 42.
+Feasibility is always judged with the original constraints of `generate_problem.py`.
+Depths are logical (untranspiled); compiled hardware depth is a later step.
+
+### Direct penalty QAOA (X mixer)
 
 | | E1 | E2 | E3 |
 |---|---|---|---|
-| Qubits | 16 | 4 | 9 (4 + 2 helper + 3 slack) |
-| Penalty weight | 429 | 187 | 41 |
-| Feasible shots (original constraint) | 2.3 % | 73.3 % | 79.9 % |
-| Feasible shots (all QUBO rules incl. helper/slack) | 2.3 % | 73.3 % | 6.7 % |
+| Qubits | 16 | 4 | 4 |
+| Penalty weight P | 429 | 187 | 41 |
+| Pauli terms (max Z order) | 101 (2) | 11 (2) | 16 (4) |
+| Logical depth / gates / multi-qubit gates | 33 / 132 / 84 | 9 / 18 / 6 | 35 / 45 / 28 |
+| Feasible shots | 115 (2.3 %) | 3 663 (73.3 %) | 3 511 (70.2 %) |
+| Optimal shots | 27 | 589 | 443 |
 | Best measured distance | 40 km | 22 km | 22 km |
 | Matches classical optimum | yes | yes | yes |
 
-Full record, including bitstring counts: `results/qubo_penalty_qaoa_results.json`.
+Full records: `results/direct_penalty_hamiltonian_verification.json`,
+`results/direct_penalty_qaoa_results.json`.
 
-### Mixer constraint support (original variables, no helper/slack)
+### XY-QAOA (objective-only cost, XY mixer)
+
+| | E1 | E2 | E3 |
+|---|---|---|---|
+| Qubits | 16 | 4 | 4 |
+| Initial state | four W states | Dicke D(4,2) | Dicke D(4,2) |
+| Mixer | row-wise XY, 24 pairs | complete XY, 6 pairs | complete XY, 6 pairs |
+| Constraint support | PARTIAL | SUPPORTED | PARTIAL |
+| Logical depth / gates / multi-qubit gates | 28 / 116 / 96 | 28 / 33 / 27 | 54 / 60 / 49 |
+| Feasible shots | 81 (1.6 %) | 5 000 (100 %) | 3 973 (79.5 %) |
+| Invalid shots | 4 919 | 0 | 1 027 |
+| Optimal shots | 16 | 2 891 | 2 886 |
+| Distinct valid solutions observed | 21 | 6 | 4 |
+| Mean distance of valid shots | 47.7 km | 25.4 km | 25.3 km |
+| Best measured distance | 40 km | 22 km | 22 km |
+| Matches classical optimum | yes | yes | yes |
+
+The XY mixer is implemented as a first-order product formula (one XXPlusYY(2β)
+gate per pair). Each pair gate is exact and conserves the Hamming weight, so the
+circuit never leaves the initial sector, but the product is not equal to
+exp(−iβH_M) for the full mixer graph. The deviation is measured and recorded.
+
+Full records: `results/xy_qaoa_circuit_verification.json`, `results/xy_qaoa_results.json`.
+
+### Mixer constraint support (original variables)
 
 | | E1 | E2 | E3 |
 |---|---|---|---|
@@ -70,30 +105,33 @@ Full record, including bitstring counts: `results/qubo_penalty_qaoa_results.json
 | **XY mixer** valid states reachable | 24 / 24 | 6 / 6 | 4 / 9 |
 | **XY mixer** classification | PARTIAL | SUPPORTED | PARTIAL |
 
-- **E1**: the row-wise XY mixer conserves each one-hot row but every swap breaks a column constraint. Columns would still need a penalty.
-- **E2**: Hamming weight *is* the constraint. The six valid states form a closed component containing the optimum. Fully supported.
-- **E3**: Hamming weight is not the constraint. Swaps leak to invalid states and the five valid states with 3 or 4 destinations are unreachable from the weight-2 Dicke state.
+- **E1**: the row-wise XY mixer conserves each one-hot row but every swap breaks a column constraint. Optimising the objective alone drives weight onto column-violating states, so the feasible rate is low.
+- **E2**: Hamming weight *is* the constraint. Every XY-QAOA shot is valid and the optimum is sampled about five times more often than with the penalty circuit.
+- **E3**: Hamming weight is not the constraint. All invalid XY-QAOA shots are the two weight-2 states that violate the weight inequality; the five valid states with 3 or 4 destinations are unreachable from the weight-2 Dicke state.
 
 Full record: `results/xy_constraint_support.json`.
 
 ## Repository layout
 
 ```
-generate_problem.py            problem definition + brute force (source of truth)
-mathematical_encoding.py       algebraic objectives
-qubo_encoding.py               QUBO encodings + verification
-qubo_penalty_qaoa.py           QUBO → Ising → QAOA circuit → simulation
-visualize_problem.py           problem / optimum figures
-visualize_qubo.py              QUBO structure figures
-visualize_qaoa_results.py      penalty-QAOA result figures
-x_mixer_transition_graph.py    X-mixer transition graphs (penalty baseline)
-xy_constraint_support.py       XY-mixer constraint-support verification + graphs
+generate_problem.py              problem definition + brute force (source of truth)
+mathematical_encoding.py         algebraic objectives
+visualize_problem.py             problem / optimum figures
+x_mixer_transition_graph.py      X-mixer transition graphs (penalty QAOA)
+xy_constraint_support.py         XY-mixer constraint-support verification + graphs
+direct_penalty_hamiltonian.py    direct penalty cost Hamiltonians + verification
+direct_penalty_qaoa.py           direct penalty QAOA circuits + ideal simulation
+xy_qaoa.py                       XY-QAOA circuit construction + verification
+xy_qaoa_simulation.py            XY-QAOA ideal simulation + comparison
+qaoa_optimizer.py                shared (γ, β) optimiser
+plot_style.py                    shared figure style
 
-assets/                        problem and optimal-solution figures
-qubo/                          QUBO structure, circuit diagrams, penalty-QAOA result figures
-visual_of_penalty/             E{n}_x_mixer_graph.png
-visual_of_xy_mixer/            E{n}_xy_mixer_graph.png
-results/                       JSON records of the two verification/simulation runs
+assets/                          problem and optimal-solution figures
+visual_of_penalty/               E{n}_x_mixer_graph.png
+visual_of_xy_mixer/              E{n}_xy_mixer_graph.png
+direct_penalty/                  direct penalty circuit diagrams + result figures
+xy_qaoa/                         XY-QAOA circuit diagrams + result figures
+results/                         JSON records of every verification / simulation run
 ```
 
 ## Running
@@ -104,30 +142,29 @@ Requirements: Python 3.13, numpy, scipy, matplotlib, qiskit 2.x, qiskit-aer, pyl
 pip install numpy scipy matplotlib qiskit qiskit-aer pylatexenc
 ```
 
-Run the steps in order from the repository root. Every figure-producing script
-accepts `--out <folder>`; without it, figures are written to the current directory.
+Run the steps in order from the repository root.
 
 ```bash
 python generate_problem.py
 python visualize_problem.py          --out assets
 python mathematical_encoding.py
-python qubo_encoding.py
-python visualize_qubo.py             --out qubo
-python qubo_penalty_qaoa.py                            # E{n}_qaoa_circuit.png + results/qubo_penalty_qaoa_results.json
-python visualize_qaoa_results.py     --out qubo
 python x_mixer_transition_graph.py   --out visual_of_penalty
 python xy_constraint_support.py      --out visual_of_xy_mixer
+python direct_penalty_hamiltonian.py                   # results/direct_penalty_hamiltonian_verification.json
+python direct_penalty_qaoa.py                          # direct_penalty/ + results/direct_penalty_qaoa_results.json
+python xy_qaoa.py                                      # xy_qaoa/E{n}_xy_qaoa_circuit.png + results/xy_qaoa_circuit_verification.json
+python xy_qaoa_simulation.py                           # xy_qaoa/ result figures + results/xy_qaoa_results.json
 ```
 
-`qubo_penalty_qaoa.py` writes its circuit diagrams and the `results/` JSON relative to
-`--out`, so it is run without `--out` and the diagrams are then moved into `qubo/`.
-It takes about 45 s; all other scripts finish in a few seconds. Simulations use a
+The QAOA scripts accept `--figures <folder>` and `--results <file>`; the other
+figure-producing scripts accept `--out <folder>`. The two simulation scripts take
+about a minute each; all other scripts finish in a few seconds. Simulations use a
 fixed seed, so results are reproducible.
 
 ## Conventions
 
 - Qiskit little-endian ordering: bit k of a basis index is qubit k is variable k.
   Measured bitstrings from Aer are therefore reversed relative to variable order.
-- Circuit diagrams and transition graphs are rendered at 300 DPI.
+- Figures are rendered at 300 DPI (circuit diagrams at 200 DPI).
 - Nothing in `generate_problem.py` or `mathematical_encoding.py` is modified by
   later steps; they are only imported.

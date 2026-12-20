@@ -2,7 +2,7 @@
 
 Runs the circuits constructed and verified in `xy_qaoa.py` (objective-only cost
 layer, Dicke / W initial states, product-formula XY mixer; no penalty, no QUBO)
-on the ideal Aer simulator and compares them with the two penalty baselines.
+on the ideal Aer simulator and compares them with the direct penalty QAOA.
 
 Pipeline
     1. rebuild the verified circuits with `xy_qaoa.py` (initial state, cost
@@ -10,8 +10,8 @@ Pipeline
        results/xy_constraint_support.json); check gate counts / depth against
        results/xy_qaoa_circuit_verification.json
     2. optimise (gamma, beta) on exact statevector expectations of the OBJECTIVE
-       Hamiltonian H_C = f  (same grid + COBYLA routine as the penalty QAOA runs,
-       `optimise_angles` of qubo_penalty_qaoa.py); no penalty is added to the
+       Hamiltonian H_C = f  (same grid + COBYLA routine as the direct penalty QAOA,
+       `optimise_angles` of qaoa_optimizer.py); no penalty is added to the
        optimisation target
     3. sample 5000 shots on AerSimulator (ideal, seed 42) at the optimised angles
     4. evaluate every shot with the ORIGINAL constraints of generate_problem.py:
@@ -19,9 +19,8 @@ Pipeline
        mean distance of valid shots; invalid shots reported explicitly (E1 and E3
        have only PARTIAL support, so invalid shots are expected there)
     5. compare with the direct penalty QAOA (results/direct_penalty_qaoa_results.json)
-       and the QUBO penalty QAOA (qubo/results/qubo_penalty_qaoa_results.json),
-       all with the same original-constraint feasibility rule
-    6. figures in xy_qaoa/  (same style as the penalty QAOA figures) and
+       with the same original-constraint feasibility rule
+    6. figures in xy_qaoa/  (same style as the direct penalty QAOA figures) and
        results/xy_qaoa_results.json  (angles, verification, all bitstring counts)
 
 Depth numbers are LOGICAL (ideal circuit, no transpilation).  Compiled IBM Heron
@@ -49,19 +48,16 @@ from qiskit_aer import AerSimulator
 
 from generate_problem import DEPOT, NODES
 from mathematical_encoding import FORMULATIONS
-from qubo_penalty_qaoa import optimise_angles
+from plot_style import C_1, C_2, C_TEXT, FS_TICK, FS_TITLE, _bar_axes, _label
+from qaoa_optimizer import optimise_angles
 from visualize_problem import _draw_nodes, _draw_route, _style_panel
-from visualize_qaoa_results import C_1, C_2, C_TEXT, FS_TICK, FS_TITLE, _bar_axes, _label
 from xy_constraint_support import PROBLEMS, bits, initial_support
 from xy_qaoa import CONFIG, cost_hamiltonian, mixer_pairs, sector_of, xy_qaoa_circuit
 
 SHOTS = 5000
 SEED = 42
-C_3 = "#00b894"                                   # categorical slot 3 (validated palette)
 VERIFICATION_JSON = Path("results/xy_qaoa_circuit_verification.json")
 DIRECT_RESULTS = Path("results/direct_penalty_qaoa_results.json")
-QUBO_RESULTS = [Path("qubo/results/qubo_penalty_qaoa_results.json"),
-                Path("results/qubo_penalty_qaoa_results.json")]
 MULTI_Q = ("cx", "rzz", "xx_plus_yy", "cry", "ccry")
 
 
@@ -177,7 +173,7 @@ def simulate(name: str, qc, gamma, beta, f_all, valid, in_sector) -> dict:
     return {
         "gamma": g, "beta": b, "expectation": expect,
         "optimisation_target": "objective Hamiltonian H_C = f only (no penalty)",
-        "optimiser": "coarse (γ, β) grid + COBYLA on exact statevector <H_C> (optimise_angles of qubo_penalty_qaoa.py)",
+        "optimiser": "coarse (γ, β) grid + COBYLA on exact statevector <H_C> (optimise_angles of qaoa_optimizer.py)",
         "exact_statevector_at_optimum": exact,
         "shots": SHOTS, "seed": SEED, "simulator": "qiskit_aer AerSimulator, ideal (no noise)",
         "distinct_bitstrings": len(counts),
@@ -201,34 +197,17 @@ def simulate(name: str, qc, gamma, beta, f_all, valid, in_sector) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 5. baselines (same original-constraint feasibility rule)
+# 5. baseline: direct penalty QAOA (same original-constraint feasibility rule)
 # ---------------------------------------------------------------------------
 
 
-def _load(paths) -> dict | None:
-    for p in paths:
-        if p.exists():
-            return json.loads(p.read_text())
-    return None
-
-
-def baseline_row(rec: dict, kind: str) -> dict:
+def baseline_row(rec: dict) -> dict:
     s = rec["simulation"]
     c = rec["circuit"]
-    if kind == "qubo":
-        feasible = s["feasible_levels"]["original"]
-        qubits = rec["ising"]["n_qubits"]
-        depth = c["depth"]
-        multi = c["gates"].get("rzz", 0) + c["gates"].get("cx", 0)
-    else:
-        feasible = s["feasible_shots"]
-        qubits = rec["hamiltonian"]["n_qubits"]
-        depth = c["logical_depth"]
-        multi = c["n_multi_qubit_gates"]
     gates = {k: v for k, v in c["gates"].items() if k not in ("barrier", "measure")}
-    return {"qubits": qubits, "logical_depth": depth, "n_gates": int(sum(gates.values())),
-            "n_multi_qubit_gates": int(multi), "shots": s["shots"],
-            "feasible_shots": feasible, "feasible_rate": feasible / s["shots"],
+    return {"qubits": rec["hamiltonian"]["n_qubits"], "logical_depth": c["logical_depth"],
+            "n_gates": int(sum(gates.values())), "n_multi_qubit_gates": int(c["n_multi_qubit_gates"]),
+            "shots": s["shots"], "feasible_shots": s["feasible_shots"], "feasible_rate": s["feasible_rate"],
             "optimal_shots": s["optimal_shots"], "best_distance": s["best_distance"],
             "classical_optimum": s["classical_optimum"]}
 
@@ -237,7 +216,8 @@ def baseline_row(rec: dict, kind: str) -> dict:
 # 6. figures (same style as the penalty QAOA figures)
 # ---------------------------------------------------------------------------
 
-SERIES = [("XY-QAOA", C_3), ("Direct penalty QAOA", C_1), ("QUBO penalty QAOA", C_2)]
+SERIES = [("XY-QAOA", C_1), ("Direct penalty QAOA", C_2)]
+KEYS = ("xy_qaoa", "direct_penalty_qaoa")
 
 
 def _grouped(ax, names, series, fmt, ylim_top=None):
@@ -260,12 +240,12 @@ def _grouped(ax, names, series, fmt, ylim_top=None):
 def fig_feasible_rate(res, out: Path) -> Path:
     names = list(res)
     series = [(label, colour, [100 * res[n]["comparison"][key]["feasible_rate"] for n in names])
-              for (label, colour), key in zip(SERIES, ("xy_qaoa", "direct_penalty_qaoa", "qubo_penalty_qaoa"))]
-    fig, ax = plt.subplots(figsize=(8.0, 4.6), facecolor="white")
+              for (label, colour), key in zip(SERIES, KEYS)]
+    fig, ax = plt.subplots(figsize=(7.2, 4.4), facecolor="white")
     _grouped(ax, names, series, lambda v: f"{v:.1f} %", ylim_top=122)
     ax.set_xticks(np.arange(len(names)), [f"{n}\n{res[n]['constraint_type']}" for n in names])
     _bar_axes(ax, f"Feasible-shot rate (p = 1, {SHOTS} shots, original constraints)", "share of shots (%)")
-    ax.legend(frameon=False, fontsize=FS_TICK, loc="upper left", ncol=3)
+    ax.legend(frameon=False, fontsize=FS_TICK, loc="upper left")
     fig.tight_layout()
     path = out / "qaoa_feasible_rate.png"
     fig.savefig(path, dpi=300, facecolor="white")
@@ -275,12 +255,11 @@ def fig_feasible_rate(res, out: Path) -> Path:
 
 def fig_circuit_resources(res, out: Path) -> Path:
     names = list(res)
-    keys = ("xy_qaoa", "direct_penalty_qaoa", "qubo_penalty_qaoa")
     metrics = [("Qubits", "qubits"), ("Multi-qubit gates", "n_multi_qubit_gates"), ("Logical depth", "logical_depth")]
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4.0), facecolor="white")
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.9), facecolor="white")
     for ax, (title, field) in zip(axes, metrics):
         series = [(label, colour, [res[n]["comparison"][key][field] for n in names])
-                  for (label, colour), key in zip(SERIES, keys)]
+                  for (label, colour), key in zip(SERIES, KEYS)]
         _grouped(ax, names, series, lambda v: f"{int(v)}")
         ax.yaxis.set_major_locator(MaxNLocator(integer=True))
         _bar_axes(ax, title, "")
@@ -317,16 +296,15 @@ def fig_best_routes(res, out: Path) -> Path:
 
 def fig_distance_comparison(res, out: Path) -> Path:
     names = list(res)
-    keys = ("xy_qaoa", "direct_penalty_qaoa", "qubo_penalty_qaoa")
     series = [("Classical optimum (brute force)", "#9c9c9c",
                [res[n]["simulation"]["classical_optimum"] for n in names])]
     series += [(f"Best measured ({label})", colour, [res[n]["comparison"][key]["best_distance"] for n in names])
-               for (label, colour), key in zip(SERIES, keys)]
-    fig, ax = plt.subplots(figsize=(8.6, 4.6), facecolor="white")
+               for (label, colour), key in zip(SERIES, KEYS)]
+    fig, ax = plt.subplots(figsize=(7.6, 4.5), facecolor="white")
     _grouped(ax, names, series, lambda v: f"{v:g} km")
     ax.set_xticks(np.arange(len(names)), [f"{n}\n{res[n]['constraint_type']}" for n in names])
     _bar_axes(ax, "Classical optimum vs. best measured valid distance", "distance (km)")
-    ax.legend(frameon=False, fontsize=FS_TICK, loc="upper right", ncol=2)
+    ax.legend(frameon=False, fontsize=FS_TICK, loc="upper right")
     fig.tight_layout()
     path = out / "qaoa_distance_comparison.png"
     fig.savefig(path, dpi=300, facecolor="white")
@@ -346,9 +324,8 @@ def main() -> None:
     args.results.parent.mkdir(parents=True, exist_ok=True)
 
     records = json.loads(VERIFICATION_JSON.read_text())
-    direct = _load([DIRECT_RESULTS])
-    qubo = _load(QUBO_RESULTS)
-    assert direct is not None and qubo is not None, "penalty baseline results not found"
+    assert DIRECT_RESULTS.exists(), f"direct penalty baseline not found: {DIRECT_RESULTS}"
+    direct = json.loads(DIRECT_RESULTS.read_text())
 
     results: dict[str, dict] = {}
     for name in ("E1", "E2", "E3"):
@@ -413,8 +390,7 @@ def main() -> None:
                             "feasible_shots": r["feasible_shots"], "feasible_rate": r["feasible_rate"],
                             "optimal_shots": r["optimal_shots"], "best_distance": r["best_distance"],
                             "classical_optimum": r["classical_optimum"]},
-                "direct_penalty_qaoa": {"source": str(DIRECT_RESULTS), **baseline_row(direct[name], "direct")},
-                "qubo_penalty_qaoa": {"source": str(QUBO_RESULTS[0]), **baseline_row(qubo[name], "qubo")},
+                "direct_penalty_qaoa": {"source": str(DIRECT_RESULTS), **baseline_row(direct[name])},
             },
             "bitstring_order": "Qiskit little-endian: rightmost character is qubit 0 = " + problem.var_names[0],
         }
@@ -444,8 +420,7 @@ def main() -> None:
     print(hdr)
     print("-" * len(hdr))
     for name, rr in results.items():
-        for key, label in (("xy_qaoa", "XY-QAOA"), ("direct_penalty_qaoa", "Direct penalty QAOA"),
-                           ("qubo_penalty_qaoa", "QUBO penalty QAOA")):
+        for key, label in (("xy_qaoa", "XY-QAOA"), ("direct_penalty_qaoa", "Direct penalty QAOA")):
             c = rr["comparison"][key]
             print(f"{name:<4} {label:<22} {c['qubits']:>6} {c['logical_depth']:>6} {c['n_multi_qubit_gates']:>7} "
                   f"{c['feasible_shots']:>9} {100 * c['feasible_rate']:>7.2f} {c['optimal_shots']:>8} {c['best_distance']:>8}")

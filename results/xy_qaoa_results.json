@@ -51,7 +51,7 @@
       "beta": 1.9861022659873815,
       "expectation": 22.369394987021018,
       "optimisation_target": "objective Hamiltonian H_C = f only (no penalty)",
-      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qubo_penalty_qaoa.py)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qaoa_optimizer.py)",
       "exact_statevector_at_optimum": {
         "expectation_objective": 22.369394987021018,
         "probability_outside_sector": 0.0,
@@ -955,19 +955,6 @@
         "optimal_shots": 27,
         "best_distance": 40,
         "classical_optimum": 40
-      },
-      "qubo_penalty_qaoa": {
-        "source": "qubo/results/qubo_penalty_qaoa_results.json",
-        "qubits": 16,
-        "logical_depth": 33,
-        "n_gates": 132,
-        "n_multi_qubit_gates": 84,
-        "shots": 5000,
-        "feasible_shots": 115,
-        "feasible_rate": 0.023,
-        "optimal_shots": 27,
-        "best_distance": 40,
-        "classical_optimum": 40
       }
     },
     "bitstring_order": "Qiskit little-endian: rightmost character is qubit 0 = x_1,1"
@@ -1026,7 +1013,7 @@
       "beta": 2.4805038957514016,
       "expectation": 25.43603362416824,
       "optimisation_target": "objective Hamiltonian H_C = f only (no penalty)",
-      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qubo_penalty_qaoa.py)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qaoa_optimizer.py)",
       "exact_statevector_at_optimum": {
         "expectation_objective": 25.43603362416824,
         "probability_outside_sector": 3.0232986055864e-34,
@@ -1204,19 +1191,6 @@
         "optimal_shots": 589,
         "best_distance": 22,
         "classical_optimum": 22
-      },
-      "qubo_penalty_qaoa": {
-        "source": "qubo/results/qubo_penalty_qaoa_results.json",
-        "qubits": 4,
-        "logical_depth": 9,
-        "n_gates": 18,
-        "n_multi_qubit_gates": 6,
-        "shots": 5000,
-        "feasible_shots": 3663,
-        "feasible_rate": 0.7326,
-        "optimal_shots": 589,
-        "best_distance": 22,
-        "classical_optimum": 22
       }
     },
     "bitstring_order": "Qiskit little-endian: rightmost character is qubit 0 = x_1"
@@ -1275,7 +1249,7 @@
       "beta": 2.479005994774541,
       "expectation": 25.436070732788,
       "optimisation_target": "objective Hamiltonian H_C = f only (no penalty)",
-      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qubo_penalty_qaoa.py)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qaoa_optimizer.py)",
       "exact_statevector_at_optimum": {
         "expectation_objective": 25.436070732788,
         "probability_outside_sector": 3.023298605586398e-34,
@@ -1419,19 +1393,6 @@
         "feasible_shots": 3511,
         "feasible_rate": 0.7022,
         "optimal_shots": 443,
-        "best_distance": 22,
-        "classical_optimum": 22
-      },
-      "qubo_penalty_qaoa": {
-        "source": "qubo/results/qubo_penalty_qaoa_results.json",
-        "qubits": 9,
-        "logical_depth": 17,
-        "n_gates": 57,
-        "n_multi_qubit_gates": 30,
-        "shots": 5000,
-        "feasible_shots": 3995,
-        "feasible_rate": 0.799,
-        "optimal_shots": 347,
         "best_distance": 22,
         "classical_optimum": 22
       }
