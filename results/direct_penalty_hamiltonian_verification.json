@@ -1,0 +1,1090 @@
+{
+  "E1": {
+    "experiment": "E1",
+    "constraint_type": "One-Hot",
+    "n_qubits": 16,
+    "variables": [
+      "x_1,1",
+      "x_1,2",
+      "x_1,3",
+      "x_1,4",
+      "x_2,1",
+      "x_2,2",
+      "x_2,3",
+      "x_2,4",
+      "x_3,1",
+      "x_3,2",
+      "x_3,3",
+      "x_3,4",
+      "x_4,1",
+      "x_4,2",
+      "x_4,3",
+      "x_4,4"
+    ],
+    "objective": {
+      "n_terms": 44,
+      "degree": 2,
+      "source": "mathematical_encoding.FORMULATIONS (unchanged)"
+    },
+    "penalty": {
+      "formulas": [
+        "(x_1,1 + x_1,2 + x_1,3 + x_1,4 - 1)^2",
+        "(x_2,1 + x_2,2 + x_2,3 + x_2,4 - 1)^2",
+        "(x_3,1 + x_3,2 + x_3,3 + x_3,4 - 1)^2",
+        "(x_4,1 + x_4,2 + x_4,3 + x_4,4 - 1)^2",
+        "(x_1,1 + x_2,1 + x_3,1 + x_4,1 - 1)^2",
+        "(x_1,2 + x_2,2 + x_3,2 + x_4,2 - 1)^2",
+        "(x_1,3 + x_2,3 + x_3,3 + x_4,3 - 1)^2",
+        "(x_1,4 + x_2,4 + x_3,4 + x_4,4 - 1)^2"
+      ],
+      "n_terms": 65,
+      "degree": 2,
+      "weight_P": 429.0,
+      "weight_rule": "P = (max_x f - min_x f) + 1 over all assignments",
+      "objective_min_all": 0.0,
+      "objective_max_all": 428.0,
+      "minimal_sufficient_weight": 11.5,
+      "minimal_sufficient_rule": "any P > max_{invalid x} (f_opt - f(x)) / pen(x)",
+      "min_penalty_on_invalid": 2.0
+    },
+    "hamiltonian": {
+      "mapping": "x_i = (I - Z_i)/2",
+      "n_pauli_terms": 101,
+      "max_z_order": 2,
+      "identity_coefficient": 6992.5,
+      "terms_by_order": {
+        "0": 1,
+        "1": 16,
+        "2": 84
+      },
+      "pauli_terms": [
+        {
+          "qubits": [],
+          "coefficient": 6992.5
+        },
+        {
+          "qubits": [
+            0
+          ],
+          "coefficient": -867.75
+        },
+        {
+          "qubits": [
+            1
+          ],
+          "coefficient": -869.5
+        },
+        {
+          "qubits": [
+            2
+          ],
+          "coefficient": -869.5
+        },
+        {
+          "qubits": [
+            3
+          ],
+          "coefficient": -867.75
+        },
+        {
+          "qubits": [
+            4
+          ],
+          "coefficient": -875.25
+        },
+        {
+          "qubits": [
+            5
+          ],
+          "coefficient": -874.5
+        },
+        {
+          "qubits": [
+            6
+          ],
+          "coefficient": -874.5
+        },
+        {
+          "qubits": [
+            7
+          ],
+          "coefficient": -875.25
+        },
+        {
+          "qubits": [
+            8
+          ],
+          "coefficient": -869.75
+        },
+        {
+          "qubits": [
+            9
+          ],
+          "coefficient": -876.5
+        },
+        {
+          "qubits": [
+            10
+          ],
+          "coefficient": -876.5
+        },
+        {
+          "qubits": [
+            11
+          ],
+          "coefficient": -869.75
+        },
+        {
+          "qubits": [
+            12
+          ],
+          "coefficient": -869.25
+        },
+        {
+          "qubits": [
+            13
+          ],
+          "coefficient": -868.5
+        },
+        {
+          "qubits": [
+            14
+          ],
+          "coefficient": -868.5
+        },
+        {
+          "qubits": [
+            15
+          ],
+          "coefficient": -869.25
+        },
+        {
+          "qubits": [
+            0,
+            1
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            0,
+            2
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            0,
+            3
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            0,
+            4
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            0,
+            5
+          ],
+          "coefficient": 2.5
+        },
+        {
+          "qubits": [
+            0,
+            8
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            0,
+            9
+          ],
+          "coefficient": 2.25
+        },
+        {
+          "qubits": [
+            0,
+            12
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            0,
+            13
+          ],
+          "coefficient": 1.0
+        },
+        {
+          "qubits": [
+            1,
+            2
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            1,
+            3
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            1,
+            4
+          ],
+          "coefficient": 2.5
+        },
+        {
+          "qubits": [
+            1,
+            5
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            1,
+            6
+          ],
+          "coefficient": 2.5
+        },
+        {
+          "qubits": [
+            1,
+            8
+          ],
+          "coefficient": 2.25
+        },
+        {
+          "qubits": [
+            1,
+            9
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            1,
+            10
+          ],
+          "coefficient": 2.25
+        },
+        {
+          "qubits": [
+            1,
+            12
+          ],
+          "coefficient": 1.0
+        },
+        {
+          "qubits": [
+            1,
+            13
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            1,
+            14
+          ],
+          "coefficient": 1.0
+        },
+        {
+          "qubits": [
+            2,
+            3
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            2,
+            5
+          ],
+          "coefficient": 2.5
+        },
+        {
+          "qubits": [
+            2,
+            6
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            2,
+            7
+          ],
+          "coefficient": 2.5
+        },
+        {
+          "qubits": [
+            2,
+            9
+          ],
+          "coefficient": 2.25
+        },
+        {
+          "qubits": [
+            2,
+            10
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            2,
+            11
+          ],
+          "coefficient": 2.25
+        },
+        {
+          "qubits": [
+            2,
+            13
+          ],
+          "coefficient": 1.0
+        },
+        {
+          "qubits": [
+            2,
+            14
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            2,
+            15
+          ],
+          "coefficient": 1.0
+        },
+        {
+          "qubits": [
+            3,
+            6
+          ],
+          "coefficient": 2.5
+        },
+        {
+          "qubits": [
+            3,
+            7
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            3,
+            10
+          ],
+          "coefficient": 2.25
+        },
+        {
+          "qubits": [
+            3,
+            11
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            3,
+            14
+          ],
+          "coefficient": 1.0
+        },
+        {
+          "qubits": [
+            3,
+            15
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            4,
+            5
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            4,
+            6
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            4,
+            7
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            4,
+            8
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            4,
+            9
+          ],
+          "coefficient": 4.25
+        },
+        {
+          "qubits": [
+            4,
+            12
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            4,
+            13
+          ],
+          "coefficient": 1.5
+        },
+        {
+          "qubits": [
+            5,
+            6
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            5,
+            7
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            5,
+            8
+          ],
+          "coefficient": 4.25
+        },
+        {
+          "qubits": [
+            5,
+            9
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            5,
+            10
+          ],
+          "coefficient": 4.25
+        },
+        {
+          "qubits": [
+            5,
+            12
+          ],
+          "coefficient": 1.5
+        },
+        {
+          "qubits": [
+            5,
+            13
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            5,
+            14
+          ],
+          "coefficient": 1.5
+        },
+        {
+          "qubits": [
+            6,
+            7
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            6,
+            9
+          ],
+          "coefficient": 4.25
+        },
+        {
+          "qubits": [
+            6,
+            10
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            6,
+            11
+          ],
+          "coefficient": 4.25
+        },
+        {
+          "qubits": [
+            6,
+            13
+          ],
+          "coefficient": 1.5
+        },
+        {
+          "qubits": [
+            6,
+            14
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            6,
+            15
+          ],
+          "coefficient": 1.5
+        },
+        {
+          "qubits": [
+            7,
+            10
+          ],
+          "coefficient": 4.25
+        },
+        {
+          "qubits": [
+            7,
+            11
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            7,
+            14
+          ],
+          "coefficient": 1.5
+        },
+        {
+          "qubits": [
+            7,
+            15
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            8,
+            9
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            8,
+            10
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            8,
+            11
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            8,
+            12
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            8,
+            13
+          ],
+          "coefficient": 2.75
+        },
+        {
+          "qubits": [
+            9,
+            10
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            9,
+            11
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            9,
+            12
+          ],
+          "coefficient": 2.75
+        },
+        {
+          "qubits": [
+            9,
+            13
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            9,
+            14
+          ],
+          "coefficient": 2.75
+        },
+        {
+          "qubits": [
+            10,
+            11
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            10,
+            13
+          ],
+          "coefficient": 2.75
+        },
+        {
+          "qubits": [
+            10,
+            14
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            10,
+            15
+          ],
+          "coefficient": 2.75
+        },
+        {
+          "qubits": [
+            11,
+            14
+          ],
+          "coefficient": 2.75
+        },
+        {
+          "qubits": [
+            11,
+            15
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            12,
+            13
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            12,
+            14
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            12,
+            15
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            13,
+            14
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            13,
+            15
+          ],
+          "coefficient": 214.5
+        },
+        {
+          "qubits": [
+            14,
+            15
+          ],
+          "coefficient": 214.5
+        }
+      ]
+    },
+    "verification": {
+      "assignments_checked": 65536,
+      "max_energy_error_direct": 0.0,
+      "max_energy_error_qiskit_matrix": 0.0,
+      "max_difference_direct_vs_qiskit": 0.0,
+      "min_energy": 40.0,
+      "classical_optimum": 40.0,
+      "min_energy_equals_optimum": true,
+      "n_ground_states": 4,
+      "ground_states": [
+        "0001|0010|1000|0100",
+        "1000|0010|0001|0100",
+        "0001|0100|1000|0010",
+        "1000|0100|0001|0010"
+      ],
+      "ground_state_routes": [
+        "Depot -> D1 -> D2 -> D4 -> D3 -> Depot",
+        "Depot -> D1 -> D4 -> D2 -> D3 -> Depot",
+        "Depot -> D3 -> D2 -> D4 -> D1 -> Depot",
+        "Depot -> D3 -> D4 -> D2 -> D1 -> Depot"
+      ],
+      "all_ground_states_valid": true,
+      "ground_states_equal_classical_optima": true,
+      "lowest_invalid_energy": 875.0,
+      "n_valid": 24,
+      "n_invalid": 65512
+    }
+  },
+  "E2": {
+    "experiment": "E2",
+    "constraint_type": "Cardinality",
+    "n_qubits": 4,
+    "variables": [
+      "x_1",
+      "x_2",
+      "x_3",
+      "x_4"
+    ],
+    "objective": {
+      "n_terms": 6,
+      "degree": 2,
+      "source": "mathematical_encoding.FORMULATIONS (unchanged)"
+    },
+    "penalty": {
+      "formulas": [
+        "(x_1 + x_2 + x_3 + x_4 - 2)^2"
+      ],
+      "n_terms": 11,
+      "degree": 2,
+      "weight_P": 187.0,
+      "weight_rule": "P = (max_x f - min_x f) + 1 over all assignments",
+      "objective_min_all": 0.0,
+      "objective_max_all": 186.0,
+      "minimal_sufficient_weight": 22.0,
+      "minimal_sufficient_rule": "any P > max_{invalid x} (f_opt - f(x)) / pen(x)",
+      "min_penalty_on_invalid": 1.0
+    },
+    "hamiltonian": {
+      "mapping": "x_i = (I - Z_i)/2",
+      "n_pauli_terms": 11,
+      "max_z_order": 2,
+      "identity_coefficient": 233.5,
+      "terms_by_order": {
+        "0": 1,
+        "1": 4,
+        "2": 6
+      },
+      "pauli_terms": [
+        {
+          "qubits": [],
+          "coefficient": 233.5
+        },
+        {
+          "qubits": [
+            0
+          ],
+          "coefficient": -20.5
+        },
+        {
+          "qubits": [
+            1
+          ],
+          "coefficient": -28.0
+        },
+        {
+          "qubits": [
+            2
+          ],
+          "coefficient": -22.5
+        },
+        {
+          "qubits": [
+            3
+          ],
+          "coefficient": -22.0
+        },
+        {
+          "qubits": [
+            0,
+            1
+          ],
+          "coefficient": 102.5
+        },
+        {
+          "qubits": [
+            0,
+            2
+          ],
+          "coefficient": 99.0
+        },
+        {
+          "qubits": [
+            0,
+            3
+          ],
+          "coefficient": 99.5
+        },
+        {
+          "qubits": [
+            1,
+            2
+          ],
+          "coefficient": 103.5
+        },
+        {
+          "qubits": [
+            1,
+            3
+          ],
+          "coefficient": 102.5
+        },
+        {
+          "qubits": [
+            2,
+            3
+          ],
+          "coefficient": 100.5
+        }
+      ]
+    },
+    "verification": {
+      "assignments_checked": 16,
+      "max_energy_error_direct": 0.0,
+      "max_energy_error_qiskit_matrix": 0.0,
+      "max_difference_direct_vs_qiskit": 0.0,
+      "min_energy": 22.0,
+      "classical_optimum": 22.0,
+      "min_energy_equals_optimum": true,
+      "n_ground_states": 1,
+      "ground_states": [
+        "1010"
+      ],
+      "ground_state_routes": [
+        "Depot -> D1 -> D3 -> Depot"
+      ],
+      "all_ground_states_valid": true,
+      "ground_states_equal_classical_optima": true,
+      "lowest_invalid_energy": 187.0,
+      "n_valid": 6,
+      "n_invalid": 10
+    }
+  },
+  "E3": {
+    "experiment": "E3",
+    "constraint_type": "Weighted Inequality",
+    "n_qubits": 4,
+    "variables": [
+      "x_1",
+      "x_2",
+      "x_3",
+      "x_4"
+    ],
+    "objective": {
+      "n_terms": 15,
+      "degree": 4,
+      "source": "mathematical_encoding.FORMULATIONS (unchanged)"
+    },
+    "penalty": {
+      "formulas": [
+        "max(0, 4 - (x_1 + 2x_2 + 3x_3 + 2x_4))^2"
+      ],
+      "n_terms": 15,
+      "degree": 3,
+      "weight_P": 41.0,
+      "weight_rule": "P = (max_x f - min_x f) + 1 over all assignments",
+      "objective_min_all": 0.0,
+      "objective_max_all": 40.0,
+      "minimal_sufficient_weight": 12.0,
+      "minimal_sufficient_rule": "any P > max_{invalid x} (f_opt - f(x)) / pen(x)",
+      "min_penalty_on_invalid": 1.0
+    },
+    "hamiltonian": {
+      "mapping": "x_i = (I - Z_i)/2",
+      "n_pauli_terms": 16,
+      "max_z_order": 4,
+      "identity_coefficient": 120.75,
+      "terms_by_order": {
+        "0": 1,
+        "1": 4,
+        "2": 6,
+        "3": 4,
+        "4": 1
+      },
+      "pauli_terms": [
+        {
+          "qubits": [],
+          "coefficient": 120.75
+        },
+        {
+          "qubits": [
+            0
+          ],
+          "coefficient": 34.125
+        },
+        {
+          "qubits": [
+            1
+          ],
+          "coefficient": 57.125
+        },
+        {
+          "qubits": [
+            2
+          ],
+          "coefficient": 84.625
+        },
+        {
+          "qubits": [
+            3
+          ],
+          "coefficient": 63.125
+        },
+        {
+          "qubits": [
+            0,
+            1
+          ],
+          "coefficient": 18.75
+        },
+        {
+          "qubits": [
+            0,
+            2
+          ],
+          "coefficient": 30.5
+        },
+        {
+          "qubits": [
+            0,
+            3
+          ],
+          "coefficient": 18.75
+        },
+        {
+          "qubits": [
+            1,
+            2
+          ],
+          "coefficient": 61.0
+        },
+        {
+          "qubits": [
+            1,
+            3
+          ],
+          "coefficient": 37.5
+        },
+        {
+          "qubits": [
+            2,
+            3
+          ],
+          "coefficient": 61.0
+        },
+        {
+          "qubits": [
+            0,
+            1,
+            2
+          ],
+          "coefficient": 15.125
+        },
+        {
+          "qubits": [
+            0,
+            1,
+            3
+          ],
+          "coefficient": 3.375
+        },
+        {
+          "qubits": [
+            0,
+            2,
+            3
+          ],
+          "coefficient": 15.125
+        },
+        {
+          "qubits": [
+            1,
+            2,
+            3
+          ],
+          "coefficient": 35.375
+        },
+        {
+          "qubits": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "coefficient": -0.25
+        }
+      ]
+    },
+    "verification": {
+      "assignments_checked": 16,
+      "max_energy_error_direct": 0.0,
+      "max_energy_error_qiskit_matrix": 0.0,
+      "max_difference_direct_vs_qiskit": 0.0,
+      "min_energy": 22.0,
+      "classical_optimum": 22.0,
+      "min_energy_equals_optimum": true,
+      "n_ground_states": 1,
+      "ground_states": [
+        "1010"
+      ],
+      "ground_state_routes": [
+        "Depot -> D1 -> D3 -> Depot"
+      ],
+      "all_ground_states_valid": true,
+      "ground_states_equal_classical_optima": true,
+      "lowest_invalid_energy": 51.0,
+      "n_valid": 9,
+      "n_invalid": 7
+    }
+  }
+}

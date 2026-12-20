@@ -40,7 +40,7 @@ Each script builds on the previous one and reports its own verification.
 | 3 | `mathematical_encoding.py` | Explicit algebraic objective per experiment (E3 is degree 4 via Möbius inversion). | 0 mismatches against the code objective on every valid assignment |
 | 4 | `qubo_encoding.py` | QUBO with squared-equality penalties. E3 uses 3 slack bits for the inequality and 2 helper variables (Rosenberg quadratization). | Ground energy equals the classical optimum; every infeasible assignment has higher energy |
 | 5 | `visualize_qubo.py` | QUBO interaction graph and Q-matrix heatmap (`E{n}_qubo.png`). | Plotted matrices reproduce the QUBO energy for all 2^n assignments |
-| 6 | `penalty_qaoa.py` | QUBO → Ising → p = 1 QAOA circuit with the standard X mixer. Angle optimisation on the exact statevector, then an ideal 5 000-shot simulation. | Hamiltonian diagonal equals QUBO energy (max error 0) |
+| 6 | `qubo_penalty_qaoa.py` | QUBO → Ising → p = 1 QAOA circuit with the standard X mixer. Angle optimisation on the exact statevector, then an ideal 5 000-shot simulation. | Hamiltonian diagonal equals QUBO energy (max error 0) |
 | 7 | `visualize_qaoa_results.py` | Feasible-shot rate, circuit resources, best measured routes, distance comparison. | — |
 | 8 | `x_mixer_transition_graph.py` | Transition graph of the X mixer used by penalty QAOA, on the original variables. | Transitions read from the mixer operator itself |
 | 9 | `xy_constraint_support.py` | XY-mixer constraint-support verification: commutators, transition classification, reachability from a Dicke / W initial state. No QAOA simulation. | Transitions read from the mixer operator itself |
@@ -82,7 +82,7 @@ Full record: `results/xy_constraint_support.json`.
 generate_problem.py            problem definition + brute force (source of truth)
 mathematical_encoding.py       algebraic objectives
 qubo_encoding.py               QUBO encodings + verification
-penalty_qaoa.py                QUBO → Ising → QAOA circuit → simulation
+qubo_penalty_qaoa.py           QUBO → Ising → QAOA circuit → simulation
 visualize_problem.py           problem / optimum figures
 visualize_qubo.py              QUBO structure figures
 visualize_qaoa_results.py      penalty-QAOA result figures
@@ -113,13 +113,13 @@ python visualize_problem.py          --out assets
 python mathematical_encoding.py
 python qubo_encoding.py
 python visualize_qubo.py             --out qubo
-python penalty_qaoa.py                                 # E{n}_qaoa_circuit.png + results/qubo_penalty_qaoa_results.json
+python qubo_penalty_qaoa.py                            # E{n}_qaoa_circuit.png + results/qubo_penalty_qaoa_results.json
 python visualize_qaoa_results.py     --out qubo
 python x_mixer_transition_graph.py   --out visual_of_penalty
 python xy_constraint_support.py      --out visual_of_xy_mixer
 ```
 
-`penalty_qaoa.py` writes its circuit diagrams and the `results/` JSON relative to
+`qubo_penalty_qaoa.py` writes its circuit diagrams and the `results/` JSON relative to
 `--out`, so it is run without `--out` and the diagrams are then moved into `qubo/`.
 It takes about 45 s; all other scripts finish in a few seconds. Simulations use a
 fixed seed, so results are reproducible.
