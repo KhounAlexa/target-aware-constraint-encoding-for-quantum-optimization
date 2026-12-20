@@ -68,8 +68,8 @@ Depths are logical (untranspiled); compiled hardware depth is a later step.
 | Best measured distance | 40 km | 22 km | 22 km |
 | Matches classical optimum | yes | yes | yes |
 
-Full records: `results/direct_penalty_hamiltonian_verification.json`,
-`results/direct_penalty_qaoa_results.json`.
+Full records: `direct_penalty/verification/direct_penalty_hamiltonian_verification.json`,
+`direct_penalty/simulation/direct_penalty_qaoa_results.json`.
 
 ### XY-QAOA (objective-only cost, XY mixer)
 
@@ -93,7 +93,7 @@ gate per pair). Each pair gate is exact and conserves the Hamming weight, so the
 circuit never leaves the initial sector, but the product is not equal to
 exp(−iβH_M) for the full mixer graph. The deviation is measured and recorded.
 
-Full records: `results/xy_qaoa_circuit_verification.json`, `results/xy_qaoa_results.json`.
+Full records: `xy_qaoa/verification/xy_qaoa_circuit_verification.json`, `xy_qaoa/simulation/xy_qaoa_results.json`.
 
 ### Mixer constraint support (original variables)
 
@@ -109,7 +109,7 @@ Full records: `results/xy_qaoa_circuit_verification.json`, `results/xy_qaoa_resu
 - **E2**: Hamming weight *is* the constraint. Every XY-QAOA shot is valid and the optimum is sampled about five times more often than with the penalty circuit.
 - **E3**: Hamming weight is not the constraint. All invalid XY-QAOA shots are the two weight-2 states that violate the weight inequality; the five valid states with 3 or 4 destinations are unreachable from the weight-2 Dicke state.
 
-Full record: `results/xy_constraint_support.json`.
+Full record: `xy_qaoa/verification/xy_constraint_support.json`.
 
 ## Repository layout
 
@@ -126,13 +126,24 @@ xy_qaoa_simulation.py            XY-QAOA ideal simulation + comparison
 qaoa_optimizer.py                shared (γ, β) optimiser
 plot_style.py                    shared figure style
 
-assets/                          problem and optimal-solution figures
-visual_of_penalty/               E{n}_x_mixer_graph.png
-visual_of_xy_mixer/              E{n}_xy_mixer_graph.png
-direct_penalty/                  direct penalty circuit diagrams + result figures
-xy_qaoa/                         XY-QAOA circuit diagrams + result figures
-results/                         JSON records of every verification / simulation run
+assets/                          original transportation problem images + classical solutions
+
+direct_penalty/                  Direct Penalty QAOA
+  verification/                  direct_penalty_hamiltonian_verification.json, E{n}_x_mixer_graph.png
+  circuits/                      E{n}_qaoa_circuit.png
+  simulation/                    direct_penalty_qaoa_results.json, qaoa_*.png result charts
+
+xy_qaoa/                         XY-QAOA
+  verification/                  xy_constraint_support.json, E{n}_xy_mixer_graph.png,
+                                 xy_qaoa_circuit_verification.json
+  circuits/                      E{n}_xy_qaoa_circuit.png
+  simulation/                    xy_qaoa_results.json, qaoa_*.png result charts
 ```
+
+Generated files are grouped by method and then by category: `verification/`
+holds Hamiltonian / mixer / circuit verification records and graphs, `circuits/`
+the E1–E3 circuit diagrams, and `simulation/` the ideal-simulation results JSON and
+result charts. Python sources stay at the repository root.
 
 ## Running
 
@@ -142,24 +153,27 @@ Requirements: Python 3.13, numpy, scipy, matplotlib, qiskit 2.x, qiskit-aer, pyl
 pip install numpy scipy matplotlib qiskit qiskit-aer pylatexenc
 ```
 
-Run the steps in order from the repository root.
+Run the steps in order from the repository root. Every script writes to the
+folders above by default.
 
 ```bash
 python generate_problem.py
 python visualize_problem.py          --out assets
 python mathematical_encoding.py
-python x_mixer_transition_graph.py   --out visual_of_penalty
-python xy_constraint_support.py      --out visual_of_xy_mixer
-python direct_penalty_hamiltonian.py                   # results/direct_penalty_hamiltonian_verification.json
-python direct_penalty_qaoa.py                          # direct_penalty/ + results/direct_penalty_qaoa_results.json
-python xy_qaoa.py                                      # xy_qaoa/E{n}_xy_qaoa_circuit.png + results/xy_qaoa_circuit_verification.json
-python xy_qaoa_simulation.py                           # xy_qaoa/ result figures + results/xy_qaoa_results.json
+python x_mixer_transition_graph.py                     # direct_penalty/verification/E{n}_x_mixer_graph.png
+python xy_constraint_support.py                        # xy_qaoa/verification/  (JSON + E{n}_xy_mixer_graph.png)
+python direct_penalty_hamiltonian.py                   # direct_penalty/verification/direct_penalty_hamiltonian_verification.json
+python direct_penalty_qaoa.py                          # direct_penalty/circuits/ + direct_penalty/simulation/
+python xy_qaoa.py                                      # xy_qaoa/circuits/ + xy_qaoa/verification/xy_qaoa_circuit_verification.json
+python xy_qaoa_simulation.py                           # xy_qaoa/simulation/
 ```
 
-The QAOA scripts accept `--figures <folder>` and `--results <file>`; the other
-figure-producing scripts accept `--out <folder>`. The two simulation scripts take
-about a minute each; all other scripts finish in a few seconds. Simulations use a
-fixed seed, so results are reproducible.
+Output locations can be overridden: `direct_penalty_qaoa.py` takes `--circuits`,
+`--figures` and `--results`; `xy_qaoa.py` and `xy_qaoa_simulation.py` take
+`--figures` and `--results`; `direct_penalty_hamiltonian.py` takes `--out <file>`;
+the other figure-producing scripts take `--out <folder>`. The two simulation
+scripts take about a minute each; all other scripts finish in a few seconds.
+Simulations use a fixed seed, so results are reproducible.
 
 ## Conventions
 

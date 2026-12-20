@@ -25,7 +25,7 @@ Verification (every assignment, 65 536 / 16 / 16)
     minimum-energy state must satisfy the original constraints.
 
 Outputs
-    results/direct_penalty_hamiltonian_verification.json
+    direct_penalty/verification/direct_penalty_hamiltonian_verification.json
 
 Run:
     python direct_penalty_hamiltonian.py
@@ -306,7 +306,7 @@ def _pass(r: dict) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Direct penalty cost Hamiltonians (no QUBO).")
-    parser.add_argument("--out", type=Path, default=Path("results/direct_penalty_hamiltonian_verification.json"))
+    parser.add_argument("--out", type=Path, default=Path("direct_penalty/verification/direct_penalty_hamiltonian_verification.json"))
     args = parser.parse_args()
 
     results = {}

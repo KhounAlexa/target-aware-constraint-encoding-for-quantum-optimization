@@ -4,7 +4,7 @@ Pipeline
     1. rebuild the verified direct cost Hamiltonians of `direct_penalty_hamiltonian.py`
        (objective of `mathematical_encoding.py` + P * penalty) and check that the
        Pauli terms equal those recorded in
-       results/direct_penalty_hamiltonian_verification.json
+       direct_penalty/verification/direct_penalty_hamiltonian_verification.json
     2. QAOA circuit, p = 1:  H^n -> U_C(gamma) -> U_M(beta) -> measure
            U_C = exp(-i gamma H)    Z      -> RZ(2 gamma c)
                                     ZZ     -> RZZ(2 gamma c)
@@ -15,8 +15,8 @@ Pipeline
            b. phases of U_C |+>^n == exp(-i gamma E(z))  up to a global phase
     4. ideal simulation (Aer, 5000 shots, seed 42) at classically optimised
        (gamma, beta): feasibility judged with the ORIGINAL constraints only
-    5. figures in direct_penalty/
-    6. results/direct_penalty_qaoa_results.json
+    5. circuit diagrams in direct_penalty/circuits/, result figures in direct_penalty/simulation/
+    6. direct_penalty/simulation/direct_penalty_qaoa_results.json
 
 Depth numbers reported here are LOGICAL (ideal circuit, no transpilation).
 Compiled hardware depth is a later step.
@@ -52,7 +52,7 @@ from visualize_problem import _draw_nodes, _draw_route, _style_panel
 
 SHOTS = 5000
 SEED = 42
-VERIFICATION_JSON = Path("results/direct_penalty_hamiltonian_verification.json")
+VERIFICATION_JSON = Path("direct_penalty/verification/direct_penalty_hamiltonian_verification.json")
 
 
 # ---------------------------------------------------------------------------
@@ -335,9 +335,14 @@ def fig_distance_comparison(res: dict, out: Path) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Direct penalty QAOA (p = 1) for E1-E3.")
-    parser.add_argument("--figures", type=Path, default=Path("direct_penalty"))
-    parser.add_argument("--results", type=Path, default=Path("results/direct_penalty_qaoa_results.json"))
+    parser.add_argument("--circuits", type=Path, default=Path("direct_penalty/circuits"),
+                        help="folder for the E{n}_qaoa_circuit.png diagrams")
+    parser.add_argument("--figures", type=Path, default=Path("direct_penalty/simulation"),
+                        help="folder for the result figures")
+    parser.add_argument("--results", type=Path,
+                        default=Path("direct_penalty/simulation/direct_penalty_qaoa_results.json"))
     args = parser.parse_args()
+    args.circuits.mkdir(parents=True, exist_ok=True)
     args.figures.mkdir(parents=True, exist_ok=True)
     records = json.loads(VERIFICATION_JSON.read_text())
 
@@ -368,7 +373,7 @@ def main() -> None:
         print(f"    min eigenvalue of H           : {v['hamiltonian_min']:g}")
         print(f"    RESULT                        : {'PASS' if v['pass'] else 'FAIL'}")
 
-        out = save_circuit_diagram(name, qc, args.figures)
+        out = save_circuit_diagram(name, qc, args.circuits)
         print(f"Circuit diagram   : {out}")
 
         r = simulate(name, qc, gamma, beta, target)

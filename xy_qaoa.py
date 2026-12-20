@@ -1,7 +1,7 @@
 """XY-QAOA circuits (p = 1) for E1, E2 and E3 — construction and verification only.
 
 Builds on the constraint-support verification of `xy_constraint_support.py`
-(results/xy_constraint_support.json) and uses the objectives of
+(xy_qaoa/verification/xy_constraint_support.json) and uses the objectives of
 `mathematical_encoding.py` unchanged.  No penalty, no QUBO, no extra qubits.
 
 Per experiment (mixer / initial state exactly as verified before)
@@ -45,8 +45,8 @@ Verification (numerical, exact statevectors / unitaries)
     5. qubit count, p = 1, gate counts, LOGICAL depth (no transpilation)
 
 Outputs
-    xy_qaoa/E{1,2,3}_xy_qaoa_circuit.png
-    results/xy_qaoa_circuit_verification.json
+    xy_qaoa/circuits/E{1,2,3}_xy_qaoa_circuit.png
+    xy_qaoa/verification/xy_qaoa_circuit_verification.json
 
 Run:
     python xy_qaoa.py
@@ -74,7 +74,7 @@ from direct_penalty_qaoa import _apply_z_term
 from mathematical_encoding import FORMULATIONS
 from xy_constraint_support import N, PROBLEMS, bits, build_mixer, initial_support, state_label
 
-SUPPORT_JSON = Path("results/xy_constraint_support.json")
+SUPPORT_JSON = Path("xy_qaoa/verification/xy_constraint_support.json")
 BETAS = [0.3, 0.7, 1.1, np.pi / 4, 1.9, 2.6]
 
 CONFIG = {
@@ -373,8 +373,9 @@ def save_circuit_diagram(name: str, qc: QuantumCircuit, out: Path) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="XY-QAOA circuit construction + verification (E1-E3).")
-    parser.add_argument("--figures", type=Path, default=Path("xy_qaoa"))
-    parser.add_argument("--results", type=Path, default=Path("results/xy_qaoa_circuit_verification.json"))
+    parser.add_argument("--figures", type=Path, default=Path("xy_qaoa/circuits"))
+    parser.add_argument("--results", type=Path,
+                        default=Path("xy_qaoa/verification/xy_qaoa_circuit_verification.json"))
     args = parser.parse_args()
     args.figures.mkdir(parents=True, exist_ok=True)
     args.results.parent.mkdir(parents=True, exist_ok=True)

@@ -25,7 +25,7 @@ For each experiment
        UNSUPPORTED  optimum not reachable from the initial state
 
 Outputs
-    results/xy_constraint_support.json
+    xy_qaoa/verification/xy_constraint_support.json
     E1_xy_mixer_graph.png  (conceptual row-swap diagram + summary box; the full
                             256-state graph is too dense to present)
     E2_xy_mixer_graph.png, E3_xy_mixer_graph.png  (full transition graphs)
@@ -498,7 +498,7 @@ def draw_graph(r: dict, out_dir: Path, mixer_label: str = "XY-mixer",
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="XY-QAOA constraint support verification.")
-    parser.add_argument("--out", type=Path, default=Path("."))
+    parser.add_argument("--out", type=Path, default=Path("xy_qaoa/verification"))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -538,7 +538,7 @@ def main() -> None:
         print()
         results[name] = {k: v for k, v in r.items() if not k.startswith("_")}
 
-    out = args.out / "results" / "xy_constraint_support.json"
+    out = args.out / "xy_constraint_support.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(results, indent=2))
     print(f"Saved results     : {out}")

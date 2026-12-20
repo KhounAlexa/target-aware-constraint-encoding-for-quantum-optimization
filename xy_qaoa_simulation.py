@@ -7,8 +7,8 @@ on the ideal Aer simulator and compares them with the direct penalty QAOA.
 Pipeline
     1. rebuild the verified circuits with `xy_qaoa.py` (initial state, cost
        Hamiltonian of `mathematical_encoding.py`, XY mixer pairs of
-       results/xy_constraint_support.json); check gate counts / depth against
-       results/xy_qaoa_circuit_verification.json
+       xy_qaoa/verification/xy_constraint_support.json); check gate counts / depth against
+       xy_qaoa/verification/xy_qaoa_circuit_verification.json
     2. optimise (gamma, beta) on exact statevector expectations of the OBJECTIVE
        Hamiltonian H_C = f  (same grid + COBYLA routine as the direct penalty QAOA,
        `optimise_angles` of qaoa_optimizer.py); no penalty is added to the
@@ -18,10 +18,11 @@ Pipeline
        feasible / optimal shots, best valid distance, distinct valid solutions,
        mean distance of valid shots; invalid shots reported explicitly (E1 and E3
        have only PARTIAL support, so invalid shots are expected there)
-    5. compare with the direct penalty QAOA (results/direct_penalty_qaoa_results.json)
+    5. compare with the direct penalty QAOA
+       (direct_penalty/simulation/direct_penalty_qaoa_results.json)
        with the same original-constraint feasibility rule
-    6. figures in xy_qaoa/  (same style as the direct penalty QAOA figures) and
-       results/xy_qaoa_results.json  (angles, verification, all bitstring counts)
+    6. figures in xy_qaoa/simulation/  (same style as the direct penalty QAOA figures) and
+       xy_qaoa/simulation/xy_qaoa_results.json  (angles, verification, all bitstring counts)
 
 Depth numbers are LOGICAL (ideal circuit, no transpilation).  Compiled IBM Heron
 depth is a later step.
@@ -56,8 +57,8 @@ from xy_qaoa import CONFIG, cost_hamiltonian, mixer_pairs, sector_of, xy_qaoa_ci
 
 SHOTS = 5000
 SEED = 42
-VERIFICATION_JSON = Path("results/xy_qaoa_circuit_verification.json")
-DIRECT_RESULTS = Path("results/direct_penalty_qaoa_results.json")
+VERIFICATION_JSON = Path("xy_qaoa/verification/xy_qaoa_circuit_verification.json")
+DIRECT_RESULTS = Path("direct_penalty/simulation/direct_penalty_qaoa_results.json")
 MULTI_Q = ("cx", "rzz", "xx_plus_yy", "cry", "ccry")
 
 
@@ -317,8 +318,8 @@ def fig_distance_comparison(res, out: Path) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="XY-QAOA ideal simulation (p = 1) for E1-E3.")
-    parser.add_argument("--figures", type=Path, default=Path("xy_qaoa"))
-    parser.add_argument("--results", type=Path, default=Path("results/xy_qaoa_results.json"))
+    parser.add_argument("--figures", type=Path, default=Path("xy_qaoa/simulation"))
+    parser.add_argument("--results", type=Path, default=Path("xy_qaoa/simulation/xy_qaoa_results.json"))
     args = parser.parse_args()
     args.figures.mkdir(parents=True, exist_ok=True)
     args.results.parent.mkdir(parents=True, exist_ok=True)

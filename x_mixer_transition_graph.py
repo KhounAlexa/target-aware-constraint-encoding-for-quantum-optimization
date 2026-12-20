@@ -212,8 +212,9 @@ def draw_e1_summary(r: dict, out_dir: Path) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="X-mixer (penalty QAOA) transition graphs.")
-    parser.add_argument("--out", type=Path, default=Path("."))
+    parser.add_argument("--out", type=Path, default=Path("direct_penalty/verification"))
     args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
     for name in ("E1", "E2", "E3"):
         r = analyse(name)
         t = r["transitions"]

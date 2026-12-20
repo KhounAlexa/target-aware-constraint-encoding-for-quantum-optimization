@@ -30,7 +30,7 @@
       "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
     },
     "verification": {
-      "source": "results/xy_qaoa_circuit_verification.json",
+      "source": "xy_qaoa/verification/xy_qaoa_circuit_verification.json",
       "checks": {
         "1_initial_state_verified_support_uniform": true,
         "2_cost_layer_matches_objective": true,
@@ -944,7 +944,7 @@
         "classical_optimum": 40
       },
       "direct_penalty_qaoa": {
-        "source": "results/direct_penalty_qaoa_results.json",
+        "source": "direct_penalty/simulation/direct_penalty_qaoa_results.json",
         "qubits": 16,
         "logical_depth": 33,
         "n_gates": 132,
@@ -992,7 +992,7 @@
       "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
     },
     "verification": {
-      "source": "results/xy_qaoa_circuit_verification.json",
+      "source": "xy_qaoa/verification/xy_qaoa_circuit_verification.json",
       "checks": {
         "1_initial_state_verified_support_uniform": true,
         "2_cost_layer_matches_objective": true,
@@ -1180,7 +1180,7 @@
         "classical_optimum": 22
       },
       "direct_penalty_qaoa": {
-        "source": "results/direct_penalty_qaoa_results.json",
+        "source": "direct_penalty/simulation/direct_penalty_qaoa_results.json",
         "qubits": 4,
         "logical_depth": 9,
         "n_gates": 18,
@@ -1228,7 +1228,7 @@
       "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
     },
     "verification": {
-      "source": "results/xy_qaoa_circuit_verification.json",
+      "source": "xy_qaoa/verification/xy_qaoa_circuit_verification.json",
       "checks": {
         "1_initial_state_verified_support_uniform": true,
         "2_cost_layer_matches_objective": true,
@@ -1384,7 +1384,7 @@
         "classical_optimum": 22
       },
       "direct_penalty_qaoa": {
-        "source": "results/direct_penalty_qaoa_results.json",
+        "source": "direct_penalty/simulation/direct_penalty_qaoa_results.json",
         "qubits": 4,
         "logical_depth": 35,
         "n_gates": 45,

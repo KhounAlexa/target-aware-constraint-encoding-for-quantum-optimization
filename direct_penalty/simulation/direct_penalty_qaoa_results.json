@@ -23,7 +23,7 @@
         "1": 16,
         "2": 84
       },
-      "source": "results/direct_penalty_hamiltonian_verification.json"
+      "source": "direct_penalty/verification/direct_penalty_hamiltonian_verification.json"
     },
     "circuit": {
       "p": 1,
@@ -2345,7 +2345,7 @@
         "1": 4,
         "2": 6
       },
-      "source": "results/direct_penalty_hamiltonian_verification.json"
+      "source": "direct_penalty/verification/direct_penalty_hamiltonian_verification.json"
     },
     "circuit": {
       "p": 1,
@@ -2449,7 +2449,7 @@
         "3": 4,
         "4": 1
       },
-      "source": "results/direct_penalty_hamiltonian_verification.json"
+      "source": "direct_penalty/verification/direct_penalty_hamiltonian_verification.json"
     },
     "circuit": {
       "p": 1,
