@@ -1,0 +1,1441 @@
+{
+  "E1": {
+    "experiment": "E1",
+    "constraint_type": "One-Hot",
+    "xy_support_classification": "PARTIAL",
+    "encoding": "XY-QAOA: objective-only cost, product of four W states |W_4>^(x4) = Dicke(4,1) per row, complete XY graph inside each one-hot row x_{i,1..4} (per destination i); 4 rows x 6 pairs, product-formula mixer, p = 1",
+    "circuit": {
+      "n_qubits": 16,
+      "p": 1,
+      "mixer": "XY (product formula, one XXPlusYY(2\u03b2) per pair)",
+      "n_mixer_pairs": 24,
+      "initial_state": "product of four W states |W_4>^(x4) = Dicke(4,1) per row",
+      "logical_depth": 28,
+      "logical_depth_gates_only": 27,
+      "gates": {
+        "rzz": 36,
+        "cx": 24,
+        "xx_plus_yy": 24,
+        "rz": 16,
+        "cry": 12,
+        "x": 4
+      },
+      "multi_qubit_gates": {
+        "rzz": 36,
+        "cx": 24,
+        "xx_plus_yy": 24,
+        "cry": 12
+      },
+      "n_multi_qubit_gates": 96,
+      "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
+    },
+    "verification": {
+      "source": "results/xy_qaoa_circuit_verification.json",
+      "checks": {
+        "1_initial_state_verified_support_uniform": true,
+        "2_cost_layer_matches_objective": true,
+        "3_mixer_conserves_sector": true,
+        "4_full_circuit_stays_in_sector": true,
+        "5_qubits_and_p1": true,
+        "all_pass": true
+      },
+      "initial_state_fidelity": 1.0,
+      "cost_layer_max_energy_error": 0.0,
+      "cost_layer_max_phase_error": 1.1102230246251565e-15,
+      "mixer_max_cross_sector_amplitude": 0.0,
+      "mixer_exact_for_full_graph": false,
+      "full_circuit_max_probability_outside_sector": 0.0
+    },
+    "simulation": {
+      "gamma": 0.01915478165089576,
+      "beta": 1.9861022659873815,
+      "expectation": 22.369394987021018,
+      "optimisation_target": "objective Hamiltonian H_C = f only (no penalty)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qubo_penalty_qaoa.py)",
+      "exact_statevector_at_optimum": {
+        "expectation_objective": 22.369394987021018,
+        "probability_outside_sector": 0.0,
+        "probability_valid": 0.014076874670444522,
+        "probability_optimal": 0.002614024319008106,
+        "probability_invalid": 0.9859231253295563,
+        "expected_objective_on_invalid": 21.991009801031915,
+        "max_probability_error_aer_decomposition": 6.106226635438361e-16
+      },
+      "shots": 5000,
+      "seed": 42,
+      "simulator": "qiskit_aer AerSimulator, ideal (no noise)",
+      "distinct_bitstrings": 182,
+      "feasibility_rule": "original constraints of generate_problem.py",
+      "feasible_shots": 81,
+      "feasible_rate": 0.0162,
+      "invalid_shots": 4919,
+      "invalid_rate": 0.9838,
+      "invalid_shots_inside_mixer_sector": 4919,
+      "invalid_shots_outside_mixer_sector": 0,
+      "optimal_shots": 16,
+      "optimal_rate": 0.0032,
+      "mean_objective_all_shots": 22.0314,
+      "mean_distance_valid_shots": 47.72839506172839,
+      "distinct_valid_solutions": 21,
+      "valid_solutions": [
+        {
+          "x": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "distance": 40,
+          "shots": 6,
+          "route": [
+            "Depot",
+            "D1",
+            "D4",
+            "D2",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "distance": 40,
+          "shots": 5,
+          "route": [
+            "Depot",
+            "D1",
+            "D2",
+            "D4",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "distance": 40,
+          "shots": 5,
+          "route": [
+            "Depot",
+            "D3",
+            "D4",
+            "D2",
+            "D1",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "distance": 42,
+          "shots": 6,
+          "route": [
+            "Depot",
+            "D2",
+            "D4",
+            "D1",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "distance": 42,
+          "shots": 6,
+          "route": [
+            "Depot",
+            "D3",
+            "D1",
+            "D4",
+            "D2",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distance": 42,
+          "shots": 6,
+          "route": [
+            "Depot",
+            "D4",
+            "D2",
+            "D1",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "distance": 42,
+          "shots": 3,
+          "route": [
+            "Depot",
+            "D3",
+            "D1",
+            "D2",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "distance": 48,
+          "shots": 6,
+          "route": [
+            "Depot",
+            "D2",
+            "D1",
+            "D4",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distance": 48,
+          "shots": 5,
+          "route": [
+            "Depot",
+            "D4",
+            "D1",
+            "D2",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "distance": 48,
+          "shots": 1,
+          "route": [
+            "Depot",
+            "D3",
+            "D4",
+            "D1",
+            "D2",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "distance": 52,
+          "shots": 7,
+          "route": [
+            "Depot",
+            "D1",
+            "D3",
+            "D4",
+            "D2",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distance": 52,
+          "shots": 4,
+          "route": [
+            "Depot",
+            "D4",
+            "D2",
+            "D3",
+            "D1",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "distance": 52,
+          "shots": 3,
+          "route": [
+            "Depot",
+            "D1",
+            "D3",
+            "D2",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "distance": 52,
+          "shots": 3,
+          "route": [
+            "Depot",
+            "D2",
+            "D4",
+            "D3",
+            "D1",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "distance": 58,
+          "shots": 3,
+          "route": [
+            "Depot",
+            "D2",
+            "D3",
+            "D4",
+            "D1",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "distance": 58,
+          "shots": 2,
+          "route": [
+            "Depot",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distance": 58,
+          "shots": 2,
+          "route": [
+            "Depot",
+            "D4",
+            "D3",
+            "D2",
+            "D1",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "distance": 58,
+          "shots": 1,
+          "route": [
+            "Depot",
+            "D1",
+            "D4",
+            "D3",
+            "D2",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distance": 60,
+          "shots": 3,
+          "route": [
+            "Depot",
+            "D4",
+            "D1",
+            "D3",
+            "D2",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distance": 60,
+          "shots": 2,
+          "route": [
+            "Depot",
+            "D4",
+            "D3",
+            "D1",
+            "D2",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "distance": 60,
+          "shots": 2,
+          "route": [
+            "Depot",
+            "D2",
+            "D3",
+            "D1",
+            "D4",
+            "Depot"
+          ]
+        }
+      ],
+      "best_distance": 40,
+      "best_x": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "best_route": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "best_route_names": [
+        "Depot",
+        "D1",
+        "D4",
+        "D2",
+        "D3",
+        "Depot"
+      ],
+      "best_route_shots": 16,
+      "classical_optimum": 40,
+      "counts": {
+        "0010001010000010": 1,
+        "0001001010001000": 2,
+        "0010100010000010": 1,
+        "0100001000100010": 2,
+        "1000010000100001": 2,
+        "1000001010001000": 2,
+        "1000001001000010": 1,
+        "0010000110001000": 1,
+        "0010100001001000": 2,
+        "1000100010000001": 1,
+        "0010001000101000": 1,
+        "0010010001000010": 3,
+        "0001001010000010": 1,
+        "1000010010001000": 2,
+        "0010010010001000": 3,
+        "1000000100011000": 1,
+        "0010010010000001": 1,
+        "0001100000011000": 2,
+        "1000100001000010": 4,
+        "0010100000101000": 1,
+        "1000010010000010": 3,
+        "0010010000100100": 3,
+        "1000001001001000": 2,
+        "1000000100101000": 1,
+        "0010001010000100": 5,
+        "0001001000100010": 1,
+        "0010100001000001": 6,
+        "0001100001000001": 9,
+        "1000100000011000": 2,
+        "0100001000100100": 10,
+        "0100001001000001": 5,
+        "0001100010001000": 2,
+        "1000000100010100": 4,
+        "0100000100011000": 7,
+        "1000100000010001": 1,
+        "0100100010000010": 6,
+        "0001010010001000": 2,
+        "0100001001001000": 24,
+        "0100001010000010": 7,
+        "0001001000101000": 1,
+        "0100000100010001": 15,
+        "0100100001000010": 17,
+        "1000010000011000": 8,
+        "0001000100010100": 12,
+        "0001100010000001": 2,
+        "0100100000101000": 7,
+        "0001000101000100": 42,
+        "1000000101000100": 52,
+        "0100000110000100": 49,
+        "0100000101001000": 52,
+        "1000010001000010": 7,
+        "1000010000100010": 1,
+        "1000100000100100": 3,
+        "1000010010000100": 12,
+        "0001100001000010": 5,
+        "0100000101000100": 275,
+        "0010001010001000": 1,
+        "1000001001000001": 3,
+        "0100100010001000": 6,
+        "0100100010000100": 23,
+        "0001000110000100": 7,
+        "0100010000011000": 55,
+        "0100100000100010": 6,
+        "0001100000101000": 3,
+        "0010100001000100": 14,
+        "1000100000010100": 16,
+        "0100100000100001": 5,
+        "0001000101000001": 7,
+        "0010010000011000": 3,
+        "0001100001000100": 41,
+        "0010100000100100": 6,
+        "0001010010000001": 7,
+        "0100001001000100": 57,
+        "0010000110000100": 1,
+        "0010100000010100": 6,
+        "1000000100010001": 4,
+        "0100010010001000": 17,
+        "0001010001000100": 243,
+        "0010010000010100": 8,
+        "0001010000010100": 36,
+        "0100010010000010": 11,
+        "0001001010000100": 2,
+        "0001000110000010": 1,
+        "1000001010000010": 1,
+        "0001010001000001": 25,
+        "0100010001000100": 1432,
+        "0100100001000100": 181,
+        "0100010010000100": 138,
+        "0010010001000100": 70,
+        "1000010000100100": 12,
+        "0100100010000001": 5,
+        "0100010001001000": 185,
+        "0010100010000100": 5,
+        "0010010010000100": 11,
+        "0001000101001000": 3,
+        "0010000101000100": 12,
+        "0001100000100001": 2,
+        "0010100001000010": 5,
+        "1000010000101000": 3,
+        "0001100001001000": 8,
+        "0001001001000100": 5,
+        "1000010000010001": 6,
+        "0100010000100001": 6,
+        "0100010000101000": 14,
+        "0001100000010010": 1,
+        "0100000101000010": 11,
+        "1000100000101000": 2,
+        "0100000100010100": 29,
+        "1000001001000100": 10,
+        "1000001000100100": 2,
+        "0001010000011000": 4,
+        "0100001010000001": 7,
+        "0010001001000100": 9,
+        "0001010001000010": 17,
+        "1000010001000100": 130,
+        "0001001000100100": 2,
+        "0100010000010100": 239,
+        "0100010010000001": 32,
+        "0100010001000010": 81,
+        "1000010001000001": 32,
+        "0100001010001000": 4,
+        "0100000101000001": 42,
+        "0100100000010100": 57,
+        "0001100000010100": 16,
+        "0100000100100100": 9,
+        "0001000100010001": 4,
+        "0100100000100100": 37,
+        "0100000110000001": 10,
+        "0100010000100100": 51,
+        "1000010000010100": 42,
+        "0001010001001000": 41,
+        "1000001000011000": 1,
+        "0010010001000001": 10,
+        "0001010010000100": 32,
+        "0001010000010001": 1,
+        "0100100001001000": 31,
+        "0001100010000100": 12,
+        "1000100010000100": 6,
+        "0100010000100010": 11,
+        "1000100001001000": 6,
+        "1000001000010100": 2,
+        "1000100001000100": 29,
+        "0100100000010001": 6,
+        "1000000101001000": 12,
+        "0010010000100010": 1,
+        "1000000101000001": 5,
+        "0100010001000001": 255,
+        "0100100001000001": 37,
+        "0010000101001000": 5,
+        "1000010010000001": 3,
+        "0100000110000010": 6,
+        "0100001000101000": 3,
+        "0100100000011000": 10,
+        "0100010000010001": 28,
+        "1000000101000010": 3,
+        "0010010001001000": 17,
+        "1000001010000001": 2,
+        "1000001010000100": 2,
+        "0010010000010001": 3,
+        "0010000100100100": 1,
+        "0001100000100100": 6,
+        "0001010000101000": 4,
+        "0100001000010001": 1,
+        "0010010000101000": 1,
+        "1000100001000001": 10,
+        "1000010001001000": 17,
+        "1000001000101000": 2,
+        "0100001000011000": 3,
+        "0100001000010100": 6,
+        "1000100000100010": 1,
+        "0001010000100100": 10,
+        "0010100000011000": 4,
+        "0100001001000010": 9,
+        "0001001010000001": 1,
+        "0100001010000100": 22,
+        "0001000100011000": 2,
+        "0100100000010010": 6,
+        "0001010010000010": 3,
+        "0001001001001000": 2,
+        "1000000110000100": 7,
+        "0100000110001000": 4,
+        "0100010000010010": 6
+      }
+    },
+    "comparison": {
+      "feasibility_rule": "original constraints of generate_problem.py for all methods",
+      "xy_qaoa": {
+        "qubits": 16,
+        "logical_depth": 28,
+        "n_gates": 116,
+        "n_multi_qubit_gates": 96,
+        "shots": 5000,
+        "feasible_shots": 81,
+        "feasible_rate": 0.0162,
+        "optimal_shots": 16,
+        "best_distance": 40,
+        "classical_optimum": 40
+      },
+      "direct_penalty_qaoa": {
+        "source": "results/direct_penalty_qaoa_results.json",
+        "qubits": 16,
+        "logical_depth": 33,
+        "n_gates": 132,
+        "n_multi_qubit_gates": 84,
+        "shots": 5000,
+        "feasible_shots": 115,
+        "feasible_rate": 0.023,
+        "optimal_shots": 27,
+        "best_distance": 40,
+        "classical_optimum": 40
+      },
+      "qubo_penalty_qaoa": {
+        "source": "qubo/results/qubo_penalty_qaoa_results.json",
+        "qubits": 16,
+        "logical_depth": 33,
+        "n_gates": 132,
+        "n_multi_qubit_gates": 84,
+        "shots": 5000,
+        "feasible_shots": 115,
+        "feasible_rate": 0.023,
+        "optimal_shots": 27,
+        "best_distance": 40,
+        "classical_optimum": 40
+      }
+    },
+    "bitstring_order": "Qiskit little-endian: rightmost character is qubit 0 = x_1,1"
+  },
+  "E2": {
+    "experiment": "E2",
+    "constraint_type": "Cardinality",
+    "xy_support_classification": "SUPPORTED",
+    "encoding": "XY-QAOA: objective-only cost, Dicke state |D(4,2)>, complete XY graph over the 4 selection qubits x_1..x_4 (6 pairs), product-formula mixer, p = 1",
+    "circuit": {
+      "n_qubits": 4,
+      "p": 1,
+      "mixer": "XY (product formula, one XXPlusYY(2\u03b2) per pair)",
+      "n_mixer_pairs": 6,
+      "initial_state": "Dicke state |D(4,2)>",
+      "logical_depth": 28,
+      "logical_depth_gates_only": 27,
+      "gates": {
+        "cx": 10,
+        "rzz": 6,
+        "xx_plus_yy": 6,
+        "rz": 4,
+        "cry": 3,
+        "x": 2,
+        "ccry": 2
+      },
+      "multi_qubit_gates": {
+        "cx": 10,
+        "rzz": 6,
+        "xx_plus_yy": 6,
+        "cry": 3,
+        "ccry": 2
+      },
+      "n_multi_qubit_gates": 27,
+      "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
+    },
+    "verification": {
+      "source": "results/xy_qaoa_circuit_verification.json",
+      "checks": {
+        "1_initial_state_verified_support_uniform": true,
+        "2_cost_layer_matches_objective": true,
+        "3_mixer_conserves_sector": true,
+        "4_full_circuit_stays_in_sector": true,
+        "5_qubits_and_p1": true,
+        "all_pass": true
+      },
+      "initial_state_fidelity": 1.0,
+      "cost_layer_max_energy_error": 0.0,
+      "cost_layer_max_phase_error": 3.3306690738754696e-16,
+      "mixer_max_cross_sector_amplitude": 0.0,
+      "mixer_exact_for_full_graph": false,
+      "full_circuit_max_probability_outside_sector": 3.023298605586402e-34
+    },
+    "simulation": {
+      "gamma": 0.09146200181137494,
+      "beta": 2.4805038957514016,
+      "expectation": 25.43603362416824,
+      "optimisation_target": "objective Hamiltonian H_C = f only (no penalty)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qubo_penalty_qaoa.py)",
+      "exact_statevector_at_optimum": {
+        "expectation_objective": 25.43603362416824,
+        "probability_outside_sector": 3.0232986055864e-34,
+        "probability_valid": 1.0,
+        "probability_optimal": 0.5758061173155348,
+        "probability_invalid": 3.0232986055864e-34,
+        "expected_objective_on_invalid": null,
+        "max_probability_error_aer_decomposition": 1.3877787807814457e-16
+      },
+      "shots": 5000,
+      "seed": 42,
+      "simulator": "qiskit_aer AerSimulator, ideal (no noise)",
+      "distinct_bitstrings": 6,
+      "feasibility_rule": "original constraints of generate_problem.py",
+      "feasible_shots": 5000,
+      "feasible_rate": 1.0,
+      "invalid_shots": 0,
+      "invalid_rate": 0.0,
+      "invalid_shots_inside_mixer_sector": 0,
+      "invalid_shots_outside_mixer_sector": 0,
+      "optimal_shots": 2891,
+      "optimal_rate": 0.5782,
+      "mean_objective_all_shots": 25.3652,
+      "mean_distance_valid_shots": 25.3652,
+      "distinct_valid_solutions": 6,
+      "valid_solutions": [
+        {
+          "x": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "distance": 22,
+          "shots": 2891,
+          "route": [
+            "Depot",
+            "D1",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "distance": 24,
+          "shots": 871,
+          "route": [
+            "Depot",
+            "D1",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "distance": 28,
+          "shots": 359,
+          "route": [
+            "Depot",
+            "D3",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "distance": 36,
+          "shots": 574,
+          "route": [
+            "Depot",
+            "D2",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "distance": 36,
+          "shots": 149,
+          "route": [
+            "Depot",
+            "D1",
+            "D2",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "distance": 40,
+          "shots": 156,
+          "route": [
+            "Depot",
+            "D2",
+            "D3",
+            "Depot"
+          ]
+        }
+      ],
+      "best_distance": 22,
+      "best_x": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "best_route": [
+        1,
+        3
+      ],
+      "best_route_names": [
+        "Depot",
+        "D1",
+        "D3",
+        "Depot"
+      ],
+      "best_route_shots": 2891,
+      "classical_optimum": 22,
+      "counts": {
+        "0110": 156,
+        "0011": 149,
+        "0101": 2891,
+        "1010": 574,
+        "1100": 359,
+        "1001": 871
+      }
+    },
+    "comparison": {
+      "feasibility_rule": "original constraints of generate_problem.py for all methods",
+      "xy_qaoa": {
+        "qubits": 4,
+        "logical_depth": 28,
+        "n_gates": 33,
+        "n_multi_qubit_gates": 27,
+        "shots": 5000,
+        "feasible_shots": 5000,
+        "feasible_rate": 1.0,
+        "optimal_shots": 2891,
+        "best_distance": 22,
+        "classical_optimum": 22
+      },
+      "direct_penalty_qaoa": {
+        "source": "results/direct_penalty_qaoa_results.json",
+        "qubits": 4,
+        "logical_depth": 9,
+        "n_gates": 18,
+        "n_multi_qubit_gates": 6,
+        "shots": 5000,
+        "feasible_shots": 3663,
+        "feasible_rate": 0.7326,
+        "optimal_shots": 589,
+        "best_distance": 22,
+        "classical_optimum": 22
+      },
+      "qubo_penalty_qaoa": {
+        "source": "qubo/results/qubo_penalty_qaoa_results.json",
+        "qubits": 4,
+        "logical_depth": 9,
+        "n_gates": 18,
+        "n_multi_qubit_gates": 6,
+        "shots": 5000,
+        "feasible_shots": 3663,
+        "feasible_rate": 0.7326,
+        "optimal_shots": 589,
+        "best_distance": 22,
+        "classical_optimum": 22
+      }
+    },
+    "bitstring_order": "Qiskit little-endian: rightmost character is qubit 0 = x_1"
+  },
+  "E3": {
+    "experiment": "E3",
+    "constraint_type": "Weighted Inequality",
+    "xy_support_classification": "PARTIAL",
+    "encoding": "XY-QAOA: objective-only cost, Dicke state |D(4,2)>, complete XY graph over the 4 selection qubits x_1..x_4 (6 pairs), product-formula mixer, p = 1",
+    "circuit": {
+      "n_qubits": 4,
+      "p": 1,
+      "mixer": "XY (product formula, one XXPlusYY(2\u03b2) per pair)",
+      "n_mixer_pairs": 6,
+      "initial_state": "Dicke state |D(4,2)>",
+      "logical_depth": 54,
+      "logical_depth_gates_only": 53,
+      "gates": {
+        "cx": 32,
+        "rz": 9,
+        "rzz": 6,
+        "xx_plus_yy": 6,
+        "cry": 3,
+        "x": 2,
+        "ccry": 2
+      },
+      "multi_qubit_gates": {
+        "cx": 32,
+        "rzz": 6,
+        "xx_plus_yy": 6,
+        "cry": 3,
+        "ccry": 2
+      },
+      "n_multi_qubit_gates": 49,
+      "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
+    },
+    "verification": {
+      "source": "results/xy_qaoa_circuit_verification.json",
+      "checks": {
+        "1_initial_state_verified_support_uniform": true,
+        "2_cost_layer_matches_objective": true,
+        "3_mixer_conserves_sector": true,
+        "4_full_circuit_stays_in_sector": true,
+        "5_qubits_and_p1": true,
+        "all_pass": true
+      },
+      "initial_state_fidelity": 1.0,
+      "cost_layer_max_energy_error": 0.0,
+      "cost_layer_max_phase_error": 4.440892098500626e-16,
+      "mixer_max_cross_sector_amplitude": 0.0,
+      "mixer_exact_for_full_graph": false,
+      "full_circuit_max_probability_outside_sector": 3.023298605586403e-34
+    },
+    "simulation": {
+      "gamma": 0.0915549148809676,
+      "beta": 2.479005994774541,
+      "expectation": 25.436070732788,
+      "optimisation_target": "objective Hamiltonian H_C = f only (no penalty)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_C> (optimise_angles of qubo_penalty_qaoa.py)",
+      "exact_statevector_at_optimum": {
+        "expectation_objective": 25.436070732788,
+        "probability_outside_sector": 3.023298605586398e-34,
+        "probability_valid": 0.8000909939926214,
+        "probability_optimal": 0.5749628567057748,
+        "probability_invalid": 0.19990900600737888,
+        "expected_objective_on_invalid": 25.93138634374494,
+        "max_probability_error_aer_decomposition": 3.3306690738754696e-16
+      },
+      "shots": 5000,
+      "seed": 42,
+      "simulator": "qiskit_aer AerSimulator, ideal (no noise)",
+      "distinct_bitstrings": 6,
+      "feasibility_rule": "original constraints of generate_problem.py",
+      "feasible_shots": 3973,
+      "feasible_rate": 0.7946,
+      "invalid_shots": 1027,
+      "invalid_rate": 0.2054,
+      "invalid_shots_inside_mixer_sector": 1027,
+      "invalid_shots_outside_mixer_sector": 0,
+      "optimal_shots": 2886,
+      "optimal_rate": 0.5772,
+      "mean_objective_all_shots": 25.3632,
+      "mean_distance_valid_shots": 25.262522023659702,
+      "distinct_valid_solutions": 4,
+      "valid_solutions": [
+        {
+          "x": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "distance": 22,
+          "shots": 2886,
+          "route": [
+            "Depot",
+            "D1",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "distance": 28,
+          "shots": 361,
+          "route": [
+            "Depot",
+            "D3",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "distance": 36,
+          "shots": 568,
+          "route": [
+            "Depot",
+            "D2",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "distance": 40,
+          "shots": 158,
+          "route": [
+            "Depot",
+            "D2",
+            "D3",
+            "Depot"
+          ]
+        }
+      ],
+      "best_distance": 22,
+      "best_x": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "best_route": [
+        1,
+        3
+      ],
+      "best_route_names": [
+        "Depot",
+        "D1",
+        "D3",
+        "Depot"
+      ],
+      "best_route_shots": 2886,
+      "classical_optimum": 22,
+      "counts": {
+        "0110": 158,
+        "0011": 150,
+        "0101": 2886,
+        "1010": 568,
+        "1100": 361,
+        "1001": 877
+      }
+    },
+    "comparison": {
+      "feasibility_rule": "original constraints of generate_problem.py for all methods",
+      "xy_qaoa": {
+        "qubits": 4,
+        "logical_depth": 54,
+        "n_gates": 60,
+        "n_multi_qubit_gates": 49,
+        "shots": 5000,
+        "feasible_shots": 3973,
+        "feasible_rate": 0.7946,
+        "optimal_shots": 2886,
+        "best_distance": 22,
+        "classical_optimum": 22
+      },
+      "direct_penalty_qaoa": {
+        "source": "results/direct_penalty_qaoa_results.json",
+        "qubits": 4,
+        "logical_depth": 35,
+        "n_gates": 45,
+        "n_multi_qubit_gates": 28,
+        "shots": 5000,
+        "feasible_shots": 3511,
+        "feasible_rate": 0.7022,
+        "optimal_shots": 443,
+        "best_distance": 22,
+        "classical_optimum": 22
+      },
+      "qubo_penalty_qaoa": {
+        "source": "qubo/results/qubo_penalty_qaoa_results.json",
+        "qubits": 9,
+        "logical_depth": 17,
+        "n_gates": 57,
+        "n_multi_qubit_gates": 30,
+        "shots": 5000,
+        "feasible_shots": 3995,
+        "feasible_rate": 0.799,
+        "optimal_shots": 347,
+        "best_distance": 22,
+        "classical_optimum": 22
+      }
+    },
+    "bitstring_order": "Qiskit little-endian: rightmost character is qubit 0 = x_1"
+  }
+}
