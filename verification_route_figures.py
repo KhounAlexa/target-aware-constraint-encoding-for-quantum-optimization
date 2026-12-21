@@ -26,16 +26,18 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle
+from matplotlib.patches import Circle, FancyArrowPatch
 
-from generate_problem import DEPOT, NODES, WEIGHT
+from generate_problem import DEPOT, DISTANCE, NODES, WEIGHT
 from mixer_example_figures import CLASS_TEXT, CONSTRAINT_TEXT, EXAMPLES, REASON
-from visualize_problem import POS, R_DEST, _draw_nodes, _draw_route
+from visualize_problem import (C_ROUTE, POS, R_DEST, _curvature, _draw_nodes, _draw_route,
+                               _edge_label)
 from x_mixer_transition_graph import analyse
 from xy_constraint_support import C_OPT, C_TEXT, C_TEXT2, C_VI, C_VV, N, PROBLEMS, verify
 
 OUT_DIR = Path("findings/verification")
-C_FADE = "#a9d8b3"      # faded route legs in the "after move" panel
+C_FADE = "#a9d8b3"      # light green: extra selection that is not a route leg (E2 X)
+C_VI_LIGHT = "#e8a09c"  # light red: would-be legs through an invalid move (E3 XY)
 METHOD = {"X": "Penalty QAOA (X mixer)", "XY": "XY-QAOA (XY mixer)"}
 E1_REASON = {
     "X": "Reason: The X mixer can change individual bits,\nwhich may violate both One-Hot constraints.",
@@ -97,8 +99,9 @@ def _assignment_line(ax, node: int, text: str) -> None:
     (so no distance is written on it)."""
     (xa, ya), (xb, yb) = POS[DEPOT], POS[node]
     ax.plot([xa, xb], [ya, yb], color=C_VI, lw=1.8, ls=(0, (5, 3)), zorder=2.5)
-    ax.text(xa + 0.55 * (xb - xa), ya + 0.55 * (yb - ya), text, ha="center", va="center",
-            fontsize=7.5, fontweight="bold", color=C_VI, zorder=6,
+    # label beside the line (lower-left of its midpoint), so the dashes stay visible
+    ax.text(xa + 0.5 * (xb - xa) - 0.03, ya + 0.5 * (yb - ya) - 0.10, text, ha="right",
+            va="center", fontsize=7.5, fontweight="bold", color=C_VI, zorder=6, linespacing=1.25,
             bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none"))
 
 
@@ -193,10 +196,10 @@ def draw_e1(mixer: str) -> Path:
 
     ax = axes[1]
     _draw_nodes(ax)
-    _faded_route(ax, route)
+    _draw_route(ax, route)                                  # valid route kept exactly as on the left
     if mixer == "X":                                        # bit set: D4 at p1 AND still at p2
         _ring(ax, dest, C_VI)
-        _assignment_line(ax, dest, f"{NODES[dest]} also assigned to p{target}")
+        _assignment_line(ax, dest, f"{NODES[dest]} also\nassigned to p{target}")
         tag_dest = f"p{target} · p{src}"
         title = f"after one X flip: {NODES[dest]} at p{target} (0 → 1)"
         caption = (f"{NODES[dest]} now at p{target} and p{src} · "
@@ -205,7 +208,7 @@ def draw_e1(mixer: str) -> Path:
         move = f"Flip one bit\n{NODES[dest]}, P{target}\n(0 → 1)"
     else:                                                   # 1 moved within row D4: p2 -> p1
         _ring(ax, dest, C_VI)
-        _assignment_line(ax, dest, f"{NODES[dest]} now assigned to p{target}")
+        _assignment_line(ax, dest, f"{NODES[dest]} now\nassigned to p{target}")
         tag_dest = f"p{target}"
         title = f"after one XY swap: {NODES[dest]} P{src} → P{target}"
         caption = (f"row {NODES[dest]} still one-hot · p{target} now holds "
@@ -282,14 +285,28 @@ def draw_selection(name: str, mixer: str) -> Path:
     if mixer == "X":
         (changed,) = ex["changed"]
         dest, added = changed + 1, after[changed] == 1
-        _faded_route(ax, route_b)
         if name == "E2":
-            note = f"{NODES[dest]} also selected\n— Invalid ({sum(after)} selected)"
+            # the optimal route stays exactly as on the left; the newly selected destination
+            # is attached by a light-green dashed line (not a route leg, so no distance)
+            _draw_route(ax, route_b)
+            (xa, ya), (xb, yb) = POS[DEPOT], POS[dest]
+            ax.plot([xa, xb], [ya, yb], color=C_FADE, lw=2.4, ls=(0, (5, 3)), zorder=2.5)
+            note = f"{NODES[dest]} also selected\n— Invalid\n({sum(after)} selected)"
             tail = "not exactly 2 any more: one bit flip always changes the count"
+            place = dict(dx=0.02, dy=-0.5)               # under the new node, clear of the dashed line
         else:
+            # only the leg to the remaining selected destination is drawn (optimal-route
+            # colour); the legs that touched the removed destination are not shown
+            for keep in visited_a:
+                (xa, ya), (xb, yb) = POS[DEPOT], POS[keep]
+                ax.plot([xa, xb], [ya, yb], color=C_ROUTE, lw=3.2, zorder=2.2,
+                        solid_capstyle="round")
+                _edge_label(ax, (xa + xb) / 2, (ya + yb) / 2, f"{DISTANCE[DEPOT][keep]} km",
+                            C_ROUTE, bold=True)
+            place = {}
             note = f"{NODES[dest]} removed\n— Invalid (weight {weight_after} < 4)"
             tail = "one bit flip can drop the weighted sum below 4"
-        _highlight(ax, dest, note, C_VI)
+        _highlight(ax, dest, note, C_VI, **place)
         red = {dest}
         verb = "select" if added else "deselect"
         title = f"after one X flip: {verb} {NODES[dest]} ({int(not added)} → {int(added)})"
@@ -305,11 +322,30 @@ def draw_selection(name: str, mixer: str) -> Path:
             colour, red = C_VV, set()
             place = dict(dx=-0.5, dy=0.235)              # above the top edge, off the new legs
         else:
-            _faded_route(ax, route_b)
-            note = f"{NODES[src]} replaced by {NODES[dst]}\n— Invalid (weight {weight_after} < 4)"
+            # kept destination: solid optimal-route leg; moved-to destination: light-green
+            # dashed line (not a route leg, so no distance); legs via the removed one not shown
+            for keep in visited_a - {dst}:
+                (xa, ya), (xb, yb) = POS[DEPOT], POS[keep]
+                ax.plot([xa, xb], [ya, yb], color=C_ROUTE, lw=3.2, zorder=2.2,
+                        solid_capstyle="round")
+                _edge_label(ax, (xa + xb) / 2, (ya + yb) / 2, f"{DISTANCE[DEPOT][keep]} km",
+                            C_ROUTE, bold=True)
+            # would-be tour through the new destination: kept -> dst -> depot, dashed
+            for a_, b_ in ((max(visited_a - {dst}), dst), (dst, DEPOT)):
+                (xa, ya), (xb, yb) = POS[a_], POS[b_]
+                rad = _curvature(a_, b_)
+                if rad is None:
+                    ax.plot([xa, xb], [ya, yb], color=C_VI_LIGHT, lw=2.4, ls=(0, (5, 3)),
+                            zorder=2.5)
+                else:
+                    ax.add_patch(FancyArrowPatch((xa, ya), (xb, yb), arrowstyle="-",
+                                                 connectionstyle=f"arc3,rad={rad}",
+                                                 color=C_VI_LIGHT, lw=2.4, ls=(0, (5, 3)),
+                                                 zorder=2.5))
+            note = f"{NODES[src]} replaced by {NODES[dst]}\n— Invalid\n(weight {weight_after} < 4)"
             tail = "2 still selected, but the lighter destination drops the sum below 4"
             colour, red = C_VI, {dst}
-            place = {}
+            place = dict(dx=-0.53, dy=0.0)               # midway between the bottom nodes (ring included)
         _highlight(ax, dst, note, colour, **place)
         title = f"after one XY move: replace {NODES[src]} with {NODES[dst]}"
         move = f"Move 1\n{NODES[src]} → {NODES[dst]}\n(10 → 01)"
