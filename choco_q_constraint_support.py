@@ -444,8 +444,7 @@ def draw(name: str, r: dict, ex: dict) -> Path:
                 _badge(ax, d, f"p{p_ + 1}", "#666666")
             names_o = " → ".join(NODES[i] for i in (DEPOT, *route_o, DEPOT))
             _panel(ax, f"Optimal Delivery Route ({d_opt:g} km)",
-                   f"{names_o}\nclassical optimum · not reachable from the initial state\n"
-                   f"({rc['valid_assignments_reachable']} of {r['distinct_valid_assignments']} valid routes reachable)")
+                   f"{names_o}\nevery destination once · every position once")
         route_b = _route_from_state("|".join("".join(map(str, before[i * N:(i + 1) * N])) for i in range(N)))
         pos_b = {d: p + 1 for p, d in enumerate(route_b)}
         ax = pax[0]
@@ -545,12 +544,13 @@ def draw(name: str, r: dict, ex: dict) -> Path:
             steps = ", ".join(f"vector {m['vector_number']}" for m in br["path"])
             is_opt = d_best == r["reachability"]["optimal_value"]
             names_best = " → ".join(NODES[i] for i in (DEPOT, *route_best, DEPOT))
+            n_mv = f"{br['n_moves']} move{'s' if br['n_moves'] != 1 else ''}"
             _panel(ax, f"Best Route Found by Choco-Q ({d_best:g} km)",
                    f"{names_best}\n{cap_best}\n"
-                   f"best of the {r['reachability']['valid_assignments_reachable']} reachable routes "
-                   f"({br['n_moves']} move{'s' if br['n_moves'] != 1 else ''}: {steps})\n"
-                   + (f"= classical optimum {d_best:g} km" if is_opt
-                      else f"global optimum {r['reachability']['optimal_value']:g} km not reachable"))
+                   + (f"reached from the initial route in {n_mv}\nsame as the optimal route"
+                      if is_opt else
+                      f"reached from the initial route in {n_mv}\noptimal route "
+                      f"({r['reachability']['optimal_value']:g} km) not reachable"))
             move = f"{br['n_moves']} move{'s' if br['n_moves'] != 1 else ''}"
         visited_a = {i + 1 for i, v in enumerate(after) if v}
         removed = [i + 1 for i in range(N) if before[i] and not after[i]]
@@ -667,7 +667,7 @@ def draw(name: str, r: dict, ex: dict) -> Path:
             ("Global optimum reachable", "Yes" if rc["optimum_reachable"] else "No", C_TEXT),
             ("Driver classification", cls_label, C_VV if r["classification"] == "SUPPORTED" else C_OPT),
         ]
-    reason = REASON[name] if name in REASON else ""
+    reason = REASON[name] if name in REASON and name != "E2" else ""
     if not three:
         _summary(axes[-1], rows, reason)
     if name in DISPLAY_CLASS:
@@ -700,6 +700,8 @@ def _summary(ax, rows, reason) -> None:
             color=C_TEXT, va="top")
     many = len(rows) > 7
     y0, dy, fs, xv = (0.85, 0.058, 9.0, 0.56) if many else (0.82, 0.088, 9.5, 0.57)
+    if not many and not reason:
+        dy = (0.82 - 0.14) / max(len(rows) - 1, 1)   # no reason text: spread the rows over the box
     for k, (label, value, colour) in enumerate(rows):
         y = y0 - k * dy - (0.02 if (many and "\n" in value) else 0.0)
         ax.text(0.06, y, label, transform=ax.transAxes, fontsize=fs, color="#666666", va="center")
