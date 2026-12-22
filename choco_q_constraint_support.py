@@ -463,7 +463,7 @@ def draw(name: str, r: dict, ex: dict) -> Path:
                    f"{names_best}  ·  {d_best:g} km  ·  valid\n"
                    f"best of the {r['reachability']['valid_assignments_reachable']} reachable routes "
                    f"({br['n_moves']} moves: {steps})\nglobal optimum {r['reachability']['optimal_value']:g} km not reachable")
-            move = f"{br['n_moves']} driver moves"
+            move = f"{br['n_moves']} moves"
         elif ok_a:
             d_after, route_a = problem.evaluate(after)
             route_a = _route_from_state("|".join("".join(map(str, after[i * N:(i + 1) * N])) for i in range(N)))
