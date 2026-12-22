@@ -50,6 +50,8 @@ from mathematical_encoding import FORMULATIONS
 from mixer_example_figures import CLASS_TEXT, CONSTRAINT_TEXT
 
 CLASS_LABEL = {**CLASS_TEXT, "UNSUPPORTED": "Unsupported"}
+# figure label (the stored classification in the JSON follows the project rule and is unchanged)
+DISPLAY_CLASS = {"E1": "Constraint-preserving,\nlimited reachability"}
 from verification_route_figures import (C_FADE, C_VI_LIGHT, _badge, _figure, _highlight,
                                         _move_arrow, _panel, _ring, _route_from_state,
                                         _summary)
@@ -302,23 +304,36 @@ def analyse(name: str, cq) -> dict:
 # ---------------------------------------------------------------------------------------
 # 5. before / after example from the optimum (first applicable driver term)
 # ---------------------------------------------------------------------------------------
-def example_move(r: dict, problem) -> dict:
+# which state the before/after example starts from: the authors' initial feasible state
+# (get_feasible_solution) or the classical optimum
+EXAMPLE_START = {"E1": "initial"}
+
+
+def example_move(r: dict, problem, start: str = "optimum") -> dict:
     n_orig, bitmat = r["_n_orig"], r["_bitmat"]
-    opt_x = tuple(r["reachability"]["optimal_assignments"][0])
-    # the optimum with slack bits chosen so that the authors' equality holds (if any)
-    cands = [b for b in range(len(bitmat)) if tuple(bitmat[b, :n_orig]) == opt_x]
-    A = np.asarray(r["lin_constr_mtx"])
-    eq = [b for b in cands if np.all(bitmat[b] @ A[:, :-1].T == A[:, -1])] if len(A) else cands
-    b0 = eq[0] if eq else cands[0]
+    if start == "initial":
+        # the authors' actual initial state (all bits, slack included) as produced by the model
+        init = tuple(int(x) for x in r["initial_state"]["bits"])
+        b0 = next(b for b in range(len(bitmat)) if tuple(int(x) for x in bitmat[b]) == init)
+    else:
+        opt_x = tuple(r["reachability"]["optimal_assignments"][0])
+        # the optimum with slack bits chosen so that the authors' equality holds (if any)
+        cands = [b for b in range(len(bitmat)) if tuple(bitmat[b, :n_orig]) == opt_x]
+        A = np.asarray(r["lin_constr_mtx"])
+        eq = [b for b in cands if np.all(bitmat[b] @ A[:, :-1].T == A[:, -1])] if len(A) else cands
+        b0 = eq[0] if eq else cands[0]
     for k, (v, qubits, pattern) in enumerate(r["_terms"]):
         if all(bitmat[b0, q] == p for q, p in zip(qubits, pattern)) or \
            all(bitmat[b0, q] == 1 - p for q, p in zip(qubits, pattern)):
             b1 = b0 ^ sum(1 << q for q in qubits)
             before, after = tuple(int(x) for x in bitmat[b0]), tuple(int(x) for x in bitmat[b1])
-            return {"term_index": k, "vector": v.tolist(), "qubits": qubits,
-                    "before": before, "after": after,
+            bv, av = problem.is_feasible(before[:n_orig]), problem.is_feasible(after[:n_orig])
+            return {"start": start, "term_index": k, "vector_number": k + 1, "vector": v.tolist(),
+                    "qubits": qubits, "before": before, "after": after,
                     "before_assignment": before[:n_orig], "after_assignment": after[:n_orig],
-                    "after_valid": bool(problem.is_feasible(after[:n_orig]))}
+                    "before_valid": bool(bv), "after_valid": bool(av),
+                    "before_value": float(problem.evaluate(before[:n_orig])[0]) if bv else None,
+                    "after_value": float(problem.evaluate(after[:n_orig])[0]) if av else None}
     return {}
 
 
@@ -369,8 +384,12 @@ def draw(name: str, r: dict, ex: dict) -> Path:
         for d, p in pos_b.items():
             _badge(ax, d, f"p{p}", "#666666")
         names = " → ".join(NODES[i] for i in (DEPOT, *route_b, DEPOT))
-        _panel(ax, f"Optimal Delivery Route ({d_before:g} km)",
-               f"{names}\nevery destination once · every position once")
+        if ex.get("start") == "initial":
+            _panel(ax, f"Initial Feasible Route ({d_before:g} km)",
+                   f"{names}\ninitial state from get_feasible_solution()")
+        else:
+            _panel(ax, f"Optimal Delivery Route ({d_before:g} km)",
+                   f"{names}\nevery destination once · every position once")
         ax = axes[1]
         _draw_nodes(ax)
         changed = [i // N + 1 for i in ex["qubits"]]
@@ -385,7 +404,7 @@ def draw(name: str, r: dict, ex: dict) -> Path:
                 _badge(ax, d, f"p{p}", C_VV if d in changed else "#666666")
             for d in changed:
                 _ring(ax, d, C_VV)
-            title = f"after one driver move: {' ↔ '.join(NODES[d] for d in changed)} swap positions"
+            title = f"after one driver move (vector {ex['vector_number']}): {' ↔ '.join(NODES[d] for d in changed)} swap positions"
             names_a = " → ".join(NODES[i] for i in (DEPOT, *route_a, DEPOT))
             cap = f"{names_a}  ·  {d_after:g} km  ·  valid\nthe move exchanges two positions: every row and column stays one-hot"
         else:
@@ -455,6 +474,13 @@ def draw(name: str, r: dict, ex: dict) -> Path:
     rc, t = r["reachability"], r["transitions_original_constraints"]
     preserved = t["valid_invalid"] == 0
     n_terms, n_sl = r["driver"]["n_terms"], r["n_slack_variables"]
+    comps = r.get("feasible_components", {})
+    sizes = [c["valid_assignments"] for c in comps.get("components", [])]
+    comp_text = (f"{len(sizes)} groups of {sizes[0]}" if sizes and len(set(sizes)) == 1
+                 else " + ".join(map(str, sizes)))
+    init_comp = [c for c in comps.get("components", []) if c["contains_initial_state"]]
+    best_reach = init_comp[0]["best_value"] if init_comp else None
+    cls_label = DISPLAY_CLASS.get(name, CLASS_LABEL[r["classification"]].replace("-", "-\n"))
     rows = [
         ("Experiment", f"{name} ({r['constraint_type']})", C_TEXT),
         ("Driver", f"Choco-Q, {n_terms} terms" + (f", {n_sl} slack qubits" if n_sl else ""), C_TEXT),
@@ -462,13 +488,25 @@ def draw(name: str, r: dict, ex: dict) -> Path:
         ("Constraint preserved", "Preserved" if preserved else "Not preserved", C_VV if preserved else C_VI),
         ("Valid solutions reachable", f"{rc['valid_assignments_reachable']} / {r['distinct_valid_assignments']}", C_TEXT),
         ("Optimal solution reachable", "Yes" if rc["optimum_reachable"] else "No", C_TEXT),
-        ("Driver classification", CLASS_LABEL[r["classification"]].replace("-", "-\n"),
-         C_VV if r["classification"] == "SUPPORTED" else C_OPT),
+        ("Driver classification", cls_label, C_VV if r["classification"] == "SUPPORTED" else C_OPT),
     ]
+    if name == "E1":
+        rows = [
+            ("Experiment", f"{name} ({r['constraint_type']})", C_TEXT),
+            ("Null-space basis vectors", f"{n_terms}", C_TEXT),
+            ("Constraint preservation", "Preserved" if preserved else "Not preserved", C_VV if preserved else C_VI),
+            ("Valid routes", f"{r['distinct_valid_assignments']}", C_TEXT),
+            ("Reachable from initial state", f"{rc['valid_assignments_reachable']} / {r['distinct_valid_assignments']}", C_TEXT),
+            ("Connected components", comp_text, C_TEXT),
+            ("Best reachable distance", f"{best_reach:g} km", C_TEXT),
+            ("Classical optimum", f"{rc['optimal_value']:g} km", C_TEXT),
+            ("Global optimum reachable", "Yes" if rc["optimum_reachable"] else "No", C_TEXT),
+            ("Driver classification", cls_label, C_VV if r["classification"] == "SUPPORTED" else C_OPT),
+        ]
     reason = REASON[name] if name in REASON else ""
-    _summary7(axes[2], rows, reason)
+    _summary(axes[2], rows, reason)
     fig.suptitle(f"Choco-Q (commuting driver) constraint support: {r['constraint_type']} constraint   "
-                 f"[{r['classification']}]", fontsize=13, fontweight="bold", color=C_TEXT, y=0.98)
+                 f"[{cls_label.replace(chr(10), ' ')}]", fontsize=13, fontweight="bold", color=C_TEXT, y=0.98)
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     out = FIG_DIR / f"{name}_chocoq_driver_route.png"
     fig.savefig(out, dpi=300, facecolor="white", bbox_inches="tight")
@@ -478,26 +516,27 @@ def draw(name: str, r: dict, ex: dict) -> Path:
 
 REASON = {
     "E2": "Reason: every driver term is a null-space vector of the\nconstraint (A·v = 0, entries ±1). It swaps one selected\nand one unselected destination, so the count stays 2.",
-    "E1": "Reason: each term swaps D1 with the destination at p1\n(entries ±1, rows and columns stay one-hot), but no\nterm swaps two other destinations: the 24 valid routes\nsplit into 6 groups of 4 and the authors' initial state\nlies in a group without the 40 km optimum.",
+    "E1": "Reason: each term only swaps D1 with the destination at\np1, so the 24 valid routes split into 6 groups of 4.\n\"Unreachable\" means unreachable from the authors' actual\ninitial state using the current driver.",
     "E3": "Reason: the inequality gets 4 unary slack qubits; the\nnull-space basis has entries −2 / −3, which the code\nmaps to +1, so the implemented terms break A·x = b.",
 }
 
 
-def _summary7(ax, rows, reason) -> None:
-    """Summary box with seven rows (one more than the mixer figures)."""
+def _summary(ax, rows, reason) -> None:
+    """Summary box; row spacing adapts to the number of rows (7 for E2/E3, 10 for E1)."""
     ax.axis("off")
     ax.add_patch(plt.Rectangle((0, 0.02), 1, 0.96, transform=ax.transAxes, facecolor="#f7f8fa",
                                edgecolor="#d0d4da", linewidth=1.0))
     ax.text(0.06, 0.93, "Summary", transform=ax.transAxes, fontsize=12, fontweight="bold",
             color=C_TEXT, va="top")
-    y0, dy = 0.82, 0.088
+    many = len(rows) > 7
+    y0, dy, fs, xv = (0.85, 0.058, 9.0, 0.56) if many else (0.82, 0.088, 9.5, 0.57)
     for k, (label, value, colour) in enumerate(rows):
-        y = y0 - k * dy
-        ax.text(0.06, y, label, transform=ax.transAxes, fontsize=9.5, color="#666666", va="center")
-        ax.text(0.57, y, value, transform=ax.transAxes, color=colour, va="center", fontsize=9.5,
-                linespacing=1.25, fontweight="bold" if label == "Driver classification" else "normal")
-    ax.text(0.06, 0.12, reason, transform=ax.transAxes, fontsize=9, color=C_TEXT, va="center",
-            style="italic", linespacing=1.3)
+        y = y0 - k * dy - (0.02 if (many and "\n" in value) else 0.0)
+        ax.text(0.06, y, label, transform=ax.transAxes, fontsize=fs, color="#666666", va="center")
+        ax.text(xv, y, value, transform=ax.transAxes, color=colour, va="center", fontsize=fs,
+                linespacing=1.2, fontweight="bold" if label == "Driver classification" else "normal")
+    ax.text(0.06, 0.13 if many else 0.12, reason, transform=ax.transAxes, fontsize=8.6 if many else 9,
+            color=C_TEXT, va="center", style="italic", linespacing=1.3)
 
 
 def main(argv) -> None:
@@ -506,11 +545,13 @@ def main(argv) -> None:
     store = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
     for name in names:
         r = analyse(name, cq)
-        ex = example_move(r, PROBLEMS[name])
+        ex = example_move(r, PROBLEMS[name], EXAMPLE_START.get(name, "optimum"))
         fig = draw(name, r, ex) if ex else None
         public = {k: v for k, v in r.items() if not k.startswith("_")}
         public["example"] = {k: (list(v) if isinstance(v, tuple) else v) for k, v in ex.items()}
         public["figure"] = str(fig)
+        if name in DISPLAY_CLASS:
+            public["figure_classification_label"] = DISPLAY_CLASS[name].replace("\n", " ")
         store[name] = public
         t, rc, d = r["transitions_original_constraints"], r["reachability"], r["driver"]
         print(f"\n=== {name} ({r['constraint_type']}) — Choco-Q driver ===")

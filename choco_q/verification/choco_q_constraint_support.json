@@ -881,7 +881,9 @@
     },
     "classification": "UNSUPPORTED",
     "example": {
-      "term_index": 5,
+      "start": "initial",
+      "term_index": 8,
+      "vector_number": 9,
       "vector": [
         1.0,
         0.0,
@@ -891,20 +893,20 @@
         0.0,
         0.0,
         0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
         -1.0,
         0.0,
         0.0,
-        1.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        1.0
       ],
       "qubits": [
         0,
         3,
-        8,
-        11
+        12,
+        15
       ],
       "before": [
         0,
@@ -915,12 +917,12 @@
         0,
         1,
         0,
-        1,
-        0,
-        0,
-        0,
         0,
         1,
+        0,
+        0,
+        1,
+        0,
         0,
         0
       ],
@@ -934,13 +936,13 @@
         1,
         0,
         0,
-        0,
-        0,
         1,
         0,
-        1,
         0,
-        0
+        0,
+        0,
+        0,
+        1
       ],
       "before_assignment": [
         0,
@@ -951,12 +953,12 @@
         0,
         1,
         0,
-        1,
-        0,
-        0,
-        0,
         0,
         1,
+        0,
+        0,
+        1,
+        0,
         0,
         0
       ],
@@ -970,16 +972,20 @@
         1,
         0,
         0,
-        0,
-        0,
         1,
         0,
-        1,
         0,
-        0
+        0,
+        0,
+        0,
+        1
       ],
-      "after_valid": true
+      "before_valid": true,
+      "after_valid": true,
+      "before_value": 58.0,
+      "after_value": 52.0
     },
-    "figure": "findings/verification/E1_chocoq_driver_route.png"
+    "figure": "findings/verification/E1_chocoq_driver_route.png",
+    "figure_classification_label": "Constraint-preserving, limited reachability"
   }
 }
