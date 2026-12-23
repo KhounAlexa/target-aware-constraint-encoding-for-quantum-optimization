@@ -1694,6 +1694,6 @@
       "after_value": 28.0
     },
     "figure": "findings/verification/E3_chocoq_driver_route.png",
-    "figure_classification_label": "Partial support, inequality not preserved"
+    "figure_classification_label": "Partial support \u2014 inequality not preserved"
   }
 }
