@@ -3,8 +3,8 @@ from the saved ideal-simulation JSONs.  Nothing is re-run.
 
 Figures written to findings/comparison/:
 
-    circuit_resources_all.png    E1 · E2 · E3 in one 2x2 figure: qubits (declared, with the
-                                 active part marked) · logical depth (untranspiled)
+    circuit_resources_all.png    E1 · E2 · E3 in one 2x2 figure: qubits (Choco-Q split into
+                                 data + slack + ancilla) · logical depth (untranspiled)
                                  · multi-qubit gates · total gates (logical)
     E{n}_ideal_results.png       per experiment: feasible-shot rate · optimal-shot rate
                                  · distinct valid solutions · mean distance of valid shots
@@ -115,6 +115,8 @@ def load(name: str) -> dict:
 
     def rec(block, qubits, sim, distinct, mean, src, active=None):
         c = block["circuit"]
+        if active is not None:
+            assert qubits == c["n_original_variables"] + c["n_slack_qubits"] + c["n_ancillas_declared"]
         assert c["n_multi_qubit_gates"] == sum(c["multi_qubit_gates"].values())
         assert all(k in MULTI_Q for k in c["multi_qubit_gates"])
         assert all(k in GATE_LABEL for k in c["gates"]), f"unknown gate in {block['experiment']}: {list(c['gates'])}"
@@ -128,8 +130,11 @@ def load(name: str) -> dict:
     return {"name": name, "constraint": dp["constraint_type"], "shots": shots, "classical": classical,
             DP: rec(dp, dp["hamiltonian"]["n_qubits"], dp["simulation"], dp_distinct, dp_mean, "derived from counts"),
             XY: rec(xy, xy["circuit"]["n_qubits"], xy["simulation"], *checked[XY], "stored, verified"),
-            CQ: rec(cq, cq["circuit"]["n_qubits_declared"], cq["simulation"], *checked[CQ], "stored, verified",
-                    active=cq["circuit"]["n_qubits_active"])}
+            CQ: {**rec(cq, cq["circuit"]["n_qubits_declared"], cq["simulation"], *checked[CQ], "stored, verified",
+                       active=cq["circuit"]["n_qubits_active"]),
+                 "qubit_parts": {"data": cq["circuit"]["n_original_variables"], "slack": cq["circuit"]["n_slack_qubits"],
+                                 "ancilla": cq["circuit"]["n_ancillas_declared"],
+                                 "ancilla_used": cq["circuit"]["n_ancillas_active"]}}}
 
 
 # ---------------------------------------------------------------------------
@@ -170,6 +175,40 @@ def _grouped(ax, names, series, fmt, active=None) -> None:
     ax.set_ylim(0, max(max(v) for _, _, v in series) * 1.25)
 
 
+C_SLACK = "#8fdcc9"                                   # lighter tint of the Choco-Q colour for slack qubits
+
+
+def _qubit_panel(ax, names, data) -> None:
+    """Qubits per method.  Direct Penalty / XY-QAOA: one solid bar.  Choco-Q: stacked parts
+    data (solid) + slack (light tint) + ancilla (hatched), labelled e.g. '16 data + 2 anc'."""
+    x = np.arange(len(names))
+    k = len(SERIES)
+    w = 0.8 / k
+    for s, (label, colour) in enumerate(SERIES):
+        off = (s - (k - 1) / 2) * w
+        for xi, d in enumerate(data):
+            r = d[label]
+            if label != CQ:
+                ax.bar(x[xi] + off, r["qubits"], w * 0.92, color=colour)
+                _label(ax, x[xi] + off, r["qubits"], f"{r['qubits']}")
+                continue
+            q = r["qubit_parts"]
+            base = 0
+            ax.bar(x[xi] + off, q["data"], w * 0.92, color=colour)
+            base += q["data"]
+            if q["slack"]:
+                ax.bar(x[xi] + off, q["slack"], w * 0.92, bottom=base, color=C_SLACK)
+                base += q["slack"]
+            ax.bar(x[xi] + off, q["ancilla"], w * 0.92, bottom=base, facecolor="white", edgecolor=colour, hatch="////", lw=0.8)
+            base += q["ancilla"]
+            assert base == r["qubits"]
+            parts = (f"{q['slack']} slack + " if q["slack"] else "") + f"{q['ancilla']} anc"
+            _label(ax, x[xi] + off, base, f"{base}\n{parts}")
+    ax.set_xticks(x, names)
+    ax.set_xlim(-0.55, len(names) - 0.2)                 # room for the last breakdown label
+    ax.set_ylim(0, max(d[label]["qubits"] for d in data for label, _ in SERIES) * 1.4)
+
+
 def fig_circuit_resources_all(data: list[dict], out: Path) -> Path:
     """All experiments in one figure, four resource metrics: each panel groups E1 / E2 / E3 with the three methods."""
     names = [f"{d['name']}\n{d['constraint'].replace(' ', chr(10))}" for d in data]
@@ -177,21 +216,25 @@ def fig_circuit_resources_all(data: list[dict], out: Path) -> Path:
     axes = axes.ravel()
     fig.suptitle("E1 · E2 · E3  —  circuit resources (p = 1, logical circuits, untranspiled)",
                  fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.985)
-    panels = [("Qubits (declared; hatched part = declared but not used by any gate)", lambda r: r["qubits"]),
+    panels = [("Qubits (Choco-Q: data + slack + ancilla)", None),
               ("Logical depth (untranspiled)", lambda r: r["depth"]),
               ("Multi-qubit gates (logical)", lambda r: r["multi"]),
               ("Total gates (logical)", lambda r: sum(r["gates"].values()))]
     for i, (ax, (title, get)) in enumerate(zip(axes, panels)):
-        active = [[d[label]["qubits_active"] for d in data] for label, _ in SERIES] if i == 0 else None
-        _grouped(ax, names, [(label, colour, [get(d[label]) for d in data]) for label, colour in SERIES],
-                 lambda v: f"{int(v)}", active=active)
+        if get is None:
+            _qubit_panel(ax, names, data)
+        else:
+            _grouped(ax, names, [(label, colour, [get(d[label]) for d in data]) for label, colour in SERIES],
+                     lambda v: f"{int(v)}")
         _bar_axes(ax, title, "")
         ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-        if i == 0:
-            ax.set_ylim(0, max(d[label]["qubits"] for d in data for label, _ in SERIES) * 1.35)
+    used = ", ".join(f"{d['name']} {d[CQ]['qubit_parts']['ancilla_used']} of {d[CQ]['qubit_parts']['ancilla']}" for d in data)
+    axes[0].text(0, -0.3, f"Choco-Q ancillas = helper qubits of the authors' multi-controlled gates; touched by a gate: {used}",
+                 transform=axes[0].transAxes, fontsize=FS_TICK - 1.5, color=C_TEXT2, ha="left", va="top")
     handles = [Patch(color=colour, label=label) for label, colour in SERIES]
-    handles.append(Patch(facecolor="white", edgecolor=C_TEXT2, hatch="////", label="declared but unused (Choco-Q ancillas)"))
-    fig.legend(handles=handles, frameon=False, fontsize=FS_TICK + 0.5, loc="upper center", ncol=4,
+    handles.append(Patch(color=C_SLACK, label="Choco-Q slack qubits (E3 inequality)"))
+    handles.append(Patch(facecolor="white", edgecolor=C_3, hatch="////", label="Choco-Q ancilla qubits"))
+    fig.legend(handles=handles, frameon=False, fontsize=FS_TICK + 0.5, loc="upper center", ncol=5,
                bbox_to_anchor=(0.5, 0.95))
     fig.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.09, wspace=0.25, hspace=0.5)
     path = out / "circuit_resources_all.png"
