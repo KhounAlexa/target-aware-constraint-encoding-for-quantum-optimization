@@ -481,7 +481,7 @@ def draw(name: str, r: dict, ex: dict) -> Path:
                 _badge(ax, d, f"p{p}", C_VV if d in moved else "#666666")
             names_best = " → ".join(NODES[i] for i in (DEPOT, *route_best, DEPOT))
             steps = ", ".join(f"vector {m['vector_number']}" for m in br["path"])
-            _panel(ax, f"Best Route Found by Choco-Q ({d_best:g} km)",
+            _panel(ax, f"Best Reachable Route ({d_best:g} km)",
                    f"{names_best}  ·  {d_best:g} km  ·  valid\n"
                    f"best of the {r['reachability']['valid_assignments_reachable']} reachable routes "
                    f"({br['n_moves']} moves: {steps})\nglobal optimum {r['reachability']['optimal_value']:g} km not reachable")
@@ -559,7 +559,7 @@ def draw(name: str, r: dict, ex: dict) -> Path:
             for d in range(1, N + 1):
                 _badge(ax, d, f"w = {WEIGHT[d]}", "#666666")
             sel = ", ".join(NODES[i + 1] for i, t in enumerate(x_leak) if t) or "nothing selected"
-            _panel(ax, "Invalid Selection Reached by Choco-Q",
+            _panel(ax, "Reachable Invalid Selection",
                    f"{sel}  ·  weight {w_leak:g} < 4  ·  invalid\n"
                    f"reached from the initial route in {n_lk} move{'s' if n_lk != 1 else ''}")
             move = f"{n_lk} move{'s' if n_lk != 1 else ''}"
@@ -591,13 +591,17 @@ def draw(name: str, r: dict, ex: dict) -> Path:
             names_best = " → ".join(NODES[i] for i in (DEPOT, *route_best, DEPOT))
             added_b = [i + 1 for i in range(N) if best_x[i] and not x_leak[i]]
             is_opt = d_best == r["reachability"]["optimal_value"]
-            _panel(ax4, f"Best Route Found by Choco-Q ({d_best:g} km)",
+            A = np.asarray(r["lin_constr_mtx"])
+            eq_ok = bool(np.all(bitmat[b_best] @ A[:, :-1].T == A[:, -1]))
+            _panel(ax4, f"Best Reachable Route ({d_best:g} km)",
                    f"{names_best}\n{cap_best}\n"
                    f"reached in {n_b} move{'s' if n_b != 1 else ''}"
                    + (f" · vector {p_best[0]} adds {' and '.join(NODES[d] for d in added_b)} together" if n_b == 1 else "")
                    + ("\nsame as the optimal route" if is_opt else
-                      f"\noptimal route ({r['reachability']['optimal_value']:g} km) not reachable"))
-            ax4.texts[-1].set_y(-0.47)   # four-line caption: keep clear of the weight badges
+                      f"\noptimal route ({r['reachability']['optimal_value']:g} km) not reachable")
+                   + ("\noriginal optimum selection reachable; expanded equality "
+                      + ("satisfied" if eq_ok else "not satisfied")))
+            ax4.texts[-1].set_y(-0.50)   # five-line caption: keep clear of the weight badges
             _move_arrow(fig, axes[2:4], f"{n_b} move{'s' if n_b != 1 else ''}")
         elif four:
             # best route reachable from the initial state (same panel as E1)
@@ -610,7 +614,7 @@ def draw(name: str, r: dict, ex: dict) -> Path:
             names_best = " → ".join(NODES[i] for i in (DEPOT, *route_best, DEPOT))
             is_opt = d_best == r["reachability"]["optimal_value"]
             n_mv = f"{br['n_moves']} move{'s' if br['n_moves'] != 1 else ''}"
-            _panel(ax, f"Best Route Found by Choco-Q ({d_best:g} km)",
+            _panel(ax, f"Best Reachable Route ({d_best:g} km)",
                    f"{names_best}\n{cap_best}\n"
                    + (f"reached from the initial route in {n_mv}\nsame as the optimal route"
                       if is_opt else
