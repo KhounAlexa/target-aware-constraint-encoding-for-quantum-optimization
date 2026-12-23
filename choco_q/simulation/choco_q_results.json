@@ -1,0 +1,610 @@
+{
+  "E1": {
+    "experiment": "E1",
+    "constraint_type": "One-Hot",
+    "chocoq_support_classification": "UNSUPPORTED",
+    "chocoq_support_label": "Constraint-preserving, limited reachability",
+    "encoding": "Choco-Q (authors' implementation): equality constraints A.x = b, inequality via unary slack bits, constraint-preserving driver from null-space vectors; objective-only cost layer; no penalty, no QUBO",
+    "circuit": {
+      "p": 1,
+      "mixer": "Choco-Q driver (authors' commute_compnt, one term per null-space vector, mcx mode 'constant')",
+      "n_driver_terms": 9,
+      "initial_state": "0001001001001000 (authors' get_feasible_solution, X gates)",
+      "n_qubits_declared": 18,
+      "n_qubits_active": 17,
+      "n_data_qubits": 16,
+      "n_original_variables": 16,
+      "n_slack_qubits": 0,
+      "n_ancillas_declared": 2,
+      "n_ancillas_active": 1,
+      "logical_depth": 244,
+      "logical_depth_gates_only": 243,
+      "gates": {
+        "rz": 188,
+        "cx": 126,
+        "ccx": 72,
+        "x": 58,
+        "h": 18
+      },
+      "multi_qubit_gates": {
+        "cx": 126,
+        "ccx": 72
+      },
+      "n_multi_qubit_gates": 198,
+      "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
+    },
+    "verification": {
+      "source": "choco_q/verification/choco_q_circuit_verification.json",
+      "all_checks_passed": true,
+      "cost_layer_max_phase_error": 7.815970093361102e-14,
+      "driver_all_terms_ok": true,
+      "issues": [
+        "qiskit 2.4 marks mcx(mode='recursion') as deprecated; the authors' code still uses it (warning suppressed)"
+      ]
+    },
+    "simulation": {
+      "gamma": 0.053827911510105485,
+      "beta": 1.5707963267948966,
+      "expectation": 51.99999999999952,
+      "optimisation_target": "objective Hamiltonian H_O = f only (no penalty; constraints carried by the authors' driver)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_O> (optimise_angles of qaoa_optimizer.py)",
+      "exact_statevector_at_optimum": {
+        "expectation_objective": 51.99999999999952,
+        "probability_ancillas_not_00": 0.0,
+        "probability_valid": 0.9999999999999907,
+        "probability_optimal": 3.9950028336919836e-66,
+        "probability_invalid": 9.782811184703205e-33,
+        "probability_slack_equality": 0.9999999999999907,
+        "expected_objective_on_invalid": null,
+        "support_size": 1,
+        "support_within_bfs_reachable_set": true,
+        "support_valid_assignments": 1,
+        "max_probability_error_aer_vs_statevector": 4.440892098500626e-16
+      },
+      "shots": 5000,
+      "seed": 42,
+      "simulator": "qiskit_aer AerSimulator, ideal (no noise)",
+      "decoding_check_beta0_returns_feasible_state": true,
+      "max_abs_frequency_error_vs_exact": 9.325873406851315e-15,
+      "distinct_bitstrings": 1,
+      "feasibility_rule": "original constraints of generate_problem.py (slack bits ignored)",
+      "feasible_shots": 5000,
+      "feasible_rate": 1.0,
+      "invalid_shots": 0,
+      "invalid_rate": 0.0,
+      "optimal_shots": 0,
+      "optimal_rate": 0.0,
+      "mean_objective_all_shots": 52.0,
+      "mean_distance_valid_shots": 52.0,
+      "distinct_valid_solutions": 1,
+      "valid_solutions": [
+        {
+          "x": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "distance": 52,
+          "shots": 5000,
+          "full_states": {
+            "1000001001000001": 5000
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D3",
+            "D2",
+            "D4",
+            "Depot"
+          ]
+        }
+      ],
+      "invalid_states": {},
+      "best_distance": 52,
+      "best_x": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "best_route": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "best_route_names": [
+        "Depot",
+        "D1",
+        "D3",
+        "D2",
+        "D4",
+        "Depot"
+      ],
+      "best_route_shots": 5000,
+      "classical_optimum": 40,
+      "reachability_check": {
+        "source": "choco_q/verification/choco_q_constraint_support.json",
+        "sampled_states": 1,
+        "all_sampled_states_bfs_reachable": true,
+        "bfs_reachable_states": 4,
+        "bfs_reachable_valid_assignments": 4,
+        "sampled_valid_assignments": 1
+      },
+      "counts": {
+        "1000001001000001": 5000
+      }
+    },
+    "comparison": {
+      "feasibility_rule": "original constraints of generate_problem.py for all methods",
+      "choco_q": {
+        "qubits": 18,
+        "logical_depth": 244,
+        "n_gates": 462,
+        "n_multi_qubit_gates": 198,
+        "shots": 5000,
+        "feasible_shots": 5000,
+        "feasible_rate": 1.0,
+        "optimal_shots": 0,
+        "best_distance": 52,
+        "classical_optimum": 40,
+        "qubits_active": 17
+      },
+      "xy_qaoa": {
+        "source": "xy_qaoa/simulation/xy_qaoa_results.json",
+        "qubits": 16,
+        "logical_depth": 28,
+        "n_gates": 116,
+        "n_multi_qubit_gates": 96,
+        "shots": 5000,
+        "feasible_shots": 81,
+        "feasible_rate": 0.0162,
+        "optimal_shots": 16,
+        "best_distance": 40,
+        "classical_optimum": 40
+      },
+      "direct_penalty_qaoa": {
+        "source": "direct_penalty/simulation/direct_penalty_qaoa_results.json",
+        "qubits": 16,
+        "logical_depth": 33,
+        "n_gates": 132,
+        "n_multi_qubit_gates": 84,
+        "shots": 5000,
+        "feasible_shots": 115,
+        "feasible_rate": 0.023,
+        "optimal_shots": 27,
+        "best_distance": 40,
+        "classical_optimum": 40
+      }
+    },
+    "bitstring_order": "authors' measurement mapping x_i -> c_{n-1-i}: the LEFTMOST character is x_0 = x_1,1 (data qubits only; slack bits follow the original variables)"
+  },
+  "E2": {
+    "experiment": "E2",
+    "constraint_type": "Cardinality",
+    "chocoq_support_classification": "SUPPORTED",
+    "chocoq_support_label": "Constraint-preserving, full reachability",
+    "encoding": "Choco-Q (authors' implementation): equality constraints A.x = b, inequality via unary slack bits, constraint-preserving driver from null-space vectors; objective-only cost layer; no penalty, no QUBO",
+    "circuit": {
+      "p": 1,
+      "mixer": "Choco-Q driver (authors' commute_compnt, one term per null-space vector, mcx mode 'constant')",
+      "n_driver_terms": 3,
+      "initial_state": "0011 (authors' get_feasible_solution, X gates)",
+      "n_qubits_declared": 6,
+      "n_qubits_active": 4,
+      "n_data_qubits": 4,
+      "n_original_variables": 4,
+      "n_slack_qubits": 0,
+      "n_ancillas_declared": 2,
+      "n_ancillas_active": 0,
+      "logical_depth": 47,
+      "logical_depth_gates_only": 46,
+      "gates": {
+        "rz": 18,
+        "cx": 18,
+        "x": 14,
+        "h": 6,
+        "cp": 6
+      },
+      "multi_qubit_gates": {
+        "cx": 18,
+        "cp": 6
+      },
+      "n_multi_qubit_gates": 24,
+      "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
+    },
+    "verification": {
+      "source": "choco_q/verification/choco_q_circuit_verification.json",
+      "all_checks_passed": true,
+      "cost_layer_max_phase_error": 3.552713678800501e-15,
+      "driver_all_terms_ok": true,
+      "issues": [
+        "all driver terms act on 2 qubits (cp gates); the 2 ancillas are allocated but never used"
+      ]
+    },
+    "simulation": {
+      "gamma": -0.188676520620086,
+      "beta": 1.991302665323377,
+      "expectation": 23.833333335945895,
+      "optimisation_target": "objective Hamiltonian H_O = f only (no penalty; constraints carried by the authors' driver)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_O> (optimise_angles of qaoa_optimizer.py)",
+      "exact_statevector_at_optimum": {
+        "expectation_objective": 23.833333335945895,
+        "probability_ancillas_not_00": 0.0,
+        "probability_valid": 0.9999999999999987,
+        "probability_optimal": 0.13887497710217944,
+        "probability_invalid": 8.176340469255591e-34,
+        "probability_slack_equality": 0.9999999999999987,
+        "expected_objective_on_invalid": null,
+        "support_size": 3,
+        "support_within_bfs_reachable_set": true,
+        "support_valid_assignments": 3,
+        "max_probability_error_aer_vs_statevector": 8.881784197001252e-16
+      },
+      "shots": 5000,
+      "seed": 42,
+      "simulator": "qiskit_aer AerSimulator, ideal (no noise)",
+      "decoding_check_beta0_returns_feasible_state": true,
+      "max_abs_frequency_error_vs_exact": 0.004045799639753156,
+      "distinct_bitstrings": 3,
+      "feasibility_rule": "original constraints of generate_problem.py (slack bits ignored)",
+      "feasible_shots": 5000,
+      "feasible_rate": 1.0,
+      "invalid_shots": 0,
+      "invalid_rate": 0.0,
+      "optimal_shots": 684,
+      "optimal_rate": 0.1368,
+      "mean_objective_all_shots": 23.8296,
+      "mean_distance_valid_shots": 23.8296,
+      "distinct_valid_solutions": 3,
+      "valid_solutions": [
+        {
+          "x": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "distance": 22,
+          "shots": 684,
+          "full_states": {
+            "1010": 684
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "distance": 24,
+          "shots": 4187,
+          "full_states": {
+            "1001": 4187
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "distance": 28,
+          "shots": 129,
+          "full_states": {
+            "0011": 129
+          },
+          "route": [
+            "Depot",
+            "D3",
+            "D4",
+            "Depot"
+          ]
+        }
+      ],
+      "invalid_states": {},
+      "best_distance": 22,
+      "best_x": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "best_route": [
+        1,
+        3
+      ],
+      "best_route_names": [
+        "Depot",
+        "D1",
+        "D3",
+        "Depot"
+      ],
+      "best_route_shots": 684,
+      "classical_optimum": 22,
+      "reachability_check": {
+        "source": "choco_q/verification/choco_q_constraint_support.json",
+        "sampled_states": 3,
+        "all_sampled_states_bfs_reachable": true,
+        "bfs_reachable_states": 6,
+        "bfs_reachable_valid_assignments": 6,
+        "sampled_valid_assignments": 3
+      },
+      "counts": {
+        "0011": 129,
+        "1010": 684,
+        "1001": 4187
+      }
+    },
+    "comparison": {
+      "feasibility_rule": "original constraints of generate_problem.py for all methods",
+      "choco_q": {
+        "qubits": 6,
+        "logical_depth": 47,
+        "n_gates": 62,
+        "n_multi_qubit_gates": 24,
+        "shots": 5000,
+        "feasible_shots": 5000,
+        "feasible_rate": 1.0,
+        "optimal_shots": 684,
+        "best_distance": 22,
+        "classical_optimum": 22,
+        "qubits_active": 4
+      },
+      "xy_qaoa": {
+        "source": "xy_qaoa/simulation/xy_qaoa_results.json",
+        "qubits": 4,
+        "logical_depth": 28,
+        "n_gates": 33,
+        "n_multi_qubit_gates": 27,
+        "shots": 5000,
+        "feasible_shots": 5000,
+        "feasible_rate": 1.0,
+        "optimal_shots": 2891,
+        "best_distance": 22,
+        "classical_optimum": 22
+      },
+      "direct_penalty_qaoa": {
+        "source": "direct_penalty/simulation/direct_penalty_qaoa_results.json",
+        "qubits": 4,
+        "logical_depth": 9,
+        "n_gates": 18,
+        "n_multi_qubit_gates": 6,
+        "shots": 5000,
+        "feasible_shots": 3663,
+        "feasible_rate": 0.7326,
+        "optimal_shots": 589,
+        "best_distance": 22,
+        "classical_optimum": 22
+      }
+    },
+    "bitstring_order": "authors' measurement mapping x_i -> c_{n-1-i}: the LEFTMOST character is x_0 = x_1 (data qubits only; slack bits follow the original variables)"
+  },
+  "E3": {
+    "experiment": "E3",
+    "constraint_type": "Weighted Inequality",
+    "chocoq_support_classification": "PARTIAL",
+    "chocoq_support_label": "Partial support \u2014 inequality not preserved",
+    "encoding": "Choco-Q (authors' implementation): equality constraints A.x = b, inequality via unary slack bits, constraint-preserving driver from null-space vectors; objective-only cost layer; no penalty, no QUBO",
+    "circuit": {
+      "p": 1,
+      "mixer": "Choco-Q driver (authors' commute_compnt, one term per null-space vector, mcx mode 'constant')",
+      "n_driver_terms": 7,
+      "initial_state": "00110001 (authors' get_feasible_solution, X gates)",
+      "n_qubits_declared": 10,
+      "n_qubits_active": 8,
+      "n_data_qubits": 8,
+      "n_original_variables": 4,
+      "n_slack_qubits": 4,
+      "n_ancillas_declared": 2,
+      "n_ancillas_active": 0,
+      "logical_depth": 191,
+      "logical_depth_gates_only": 190,
+      "gates": {
+        "cx": 100,
+        "rz": 65,
+        "x": 45,
+        "h": 14,
+        "cp": 14
+      },
+      "multi_qubit_gates": {
+        "cx": 100,
+        "cp": 14
+      },
+      "n_multi_qubit_gates": 114,
+      "depth_note": "logical (ideal, untranspiled) depth; compiled hardware depth not computed"
+    },
+    "verification": {
+      "source": "choco_q/verification/choco_q_circuit_verification.json",
+      "all_checks_passed": true,
+      "cost_layer_max_phase_error": 3.552713678800501e-15,
+      "driver_all_terms_ok": true,
+      "issues": [
+        "driver vectors [1, 2, 3] have entries outside {-1,0,1}; the authors' pattern rule maps them to 1, so these terms do not preserve A.x = b (see choco_q_constraint_support.json)",
+        "all driver terms act on 2 qubits (cp gates); the 2 ancillas are allocated but never used"
+      ]
+    },
+    "simulation": {
+      "gamma": 0.20943951023931953,
+      "beta": 0.0,
+      "expectation": 27.999999999999844,
+      "optimisation_target": "objective Hamiltonian H_O = f only (no penalty; constraints carried by the authors' driver)",
+      "optimiser": "coarse (\u03b3, \u03b2) grid + COBYLA on exact statevector <H_O> (optimise_angles of qaoa_optimizer.py)",
+      "exact_statevector_at_optimum": {
+        "expectation_objective": 27.999999999999844,
+        "probability_ancillas_not_00": 0.0,
+        "probability_valid": 0.9999999999999944,
+        "probability_optimal": 2.8232493678538015e-34,
+        "probability_invalid": 4.810712569237009e-35,
+        "probability_slack_equality": 0.9999999999999944,
+        "expected_objective_on_invalid": null,
+        "support_size": 1,
+        "support_within_bfs_reachable_set": true,
+        "support_valid_assignments": 1,
+        "max_probability_error_aer_vs_statevector": 2.220446049250313e-15
+      },
+      "shots": 5000,
+      "seed": 42,
+      "simulator": "qiskit_aer AerSimulator, ideal (no noise)",
+      "decoding_check_beta0_returns_feasible_state": true,
+      "max_abs_frequency_error_vs_exact": 5.551115123125783e-15,
+      "distinct_bitstrings": 1,
+      "feasibility_rule": "original constraints of generate_problem.py (slack bits ignored)",
+      "feasible_shots": 5000,
+      "feasible_rate": 1.0,
+      "invalid_shots": 0,
+      "invalid_rate": 0.0,
+      "optimal_shots": 0,
+      "optimal_rate": 0.0,
+      "mean_objective_all_shots": 28.0,
+      "mean_distance_valid_shots": 28.0,
+      "distinct_valid_solutions": 1,
+      "valid_solutions": [
+        {
+          "x": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "distance": 28,
+          "shots": 5000,
+          "full_states": {
+            "00110001": 5000
+          },
+          "route": [
+            "Depot",
+            "D3",
+            "D4",
+            "Depot"
+          ]
+        }
+      ],
+      "invalid_states": {},
+      "best_distance": 28,
+      "best_x": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "best_route": [
+        3,
+        4
+      ],
+      "best_route_names": [
+        "Depot",
+        "D3",
+        "D4",
+        "Depot"
+      ],
+      "best_route_shots": 5000,
+      "classical_optimum": 22,
+      "reachability_check": {
+        "source": "choco_q/verification/choco_q_constraint_support.json",
+        "sampled_states": 1,
+        "all_sampled_states_bfs_reachable": true,
+        "bfs_reachable_states": 70,
+        "bfs_reachable_valid_assignments": 9,
+        "sampled_valid_assignments": 1
+      },
+      "counts": {
+        "00110001": 5000
+      },
+      "slack_equality": {
+        "constraint": "A.x = b on the 8 data qubits (4 original + 4 unary slack), as expanded by the authors' model",
+        "shots_slack_equality": 5000,
+        "rate_slack_equality": 1.0,
+        "shots_original_inequality": 5000,
+        "rate_original_inequality": 1.0,
+        "shots_both": 5000,
+        "shots_inequality_only": 0,
+        "shots_equality_only": 0,
+        "shots_neither": 0,
+        "note": "the original inequality is judged on x1..x4 only; the expanded equality additionally fixes the slack bits"
+      }
+    },
+    "comparison": {
+      "feasibility_rule": "original constraints of generate_problem.py for all methods",
+      "choco_q": {
+        "qubits": 10,
+        "logical_depth": 191,
+        "n_gates": 238,
+        "n_multi_qubit_gates": 114,
+        "shots": 5000,
+        "feasible_shots": 5000,
+        "feasible_rate": 1.0,
+        "optimal_shots": 0,
+        "best_distance": 28,
+        "classical_optimum": 22,
+        "qubits_active": 8
+      },
+      "xy_qaoa": {
+        "source": "xy_qaoa/simulation/xy_qaoa_results.json",
+        "qubits": 4,
+        "logical_depth": 54,
+        "n_gates": 60,
+        "n_multi_qubit_gates": 49,
+        "shots": 5000,
+        "feasible_shots": 3973,
+        "feasible_rate": 0.7946,
+        "optimal_shots": 2886,
+        "best_distance": 22,
+        "classical_optimum": 22
+      },
+      "direct_penalty_qaoa": {
+        "source": "direct_penalty/simulation/direct_penalty_qaoa_results.json",
+        "qubits": 4,
+        "logical_depth": 35,
+        "n_gates": 45,
+        "n_multi_qubit_gates": 28,
+        "shots": 5000,
+        "feasible_shots": 3511,
+        "feasible_rate": 0.7022,
+        "optimal_shots": 443,
+        "best_distance": 22,
+        "classical_optimum": 22
+      }
+    },
+    "bitstring_order": "authors' measurement mapping x_i -> c_{n-1-i}: the LEFTMOST character is x_0 = x_1 (data qubits only; slack bits follow the original variables)"
+  }
+}

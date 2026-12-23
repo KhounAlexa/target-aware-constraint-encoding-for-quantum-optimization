@@ -1,13 +1,13 @@
-"""Shared figure style for the QAOA result figures (direct penalty QAOA and XY-QAOA).
+"""Shared figure style for the QAOA result figures (direct penalty QAOA, XY-QAOA, Choco-Q).
 
-Colours follow the validated categorical palette (slots 1 and 2); text and grid
+Colours follow the validated categorical palette (slots 1, 2 and 3); text and grid
 tokens are neutral.  Bar figures use `_bar_axes` for the frame and `_label` for
 the value labels so every result figure reads as one system.
 """
 
 from __future__ import annotations
 
-C_1, C_2 = "#257de0", "#f47230"          # categorical slots 1 and 2
+C_1, C_2, C_3 = "#257de0", "#f47230", "#00b894"   # categorical slots 1, 2 and 3
 C_TEXT, C_TEXT2, C_GRID = "#191919", "#666666", "#e6e6e6"
 FS_TITLE, FS_LABEL, FS_TICK, FS_VALUE = 13, 10, 9.5, 9
 
