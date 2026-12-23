@@ -1569,60 +1569,129 @@
     },
     "classification": "PARTIAL",
     "example": {
-      "start": "optimum",
-      "best_reachable": null,
-      "term_index": 1,
-      "vector_number": 2,
+      "start": "initial",
+      "best_reachable": {
+        "assignment": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "bits": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "value": 22.0,
+        "n_moves": 3,
+        "path": [
+          {
+            "term_index": 3,
+            "vector_number": 4,
+            "from": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "to": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "term_index": 2,
+            "vector_number": 3,
+            "from": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "to": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "term_index": 4,
+            "vector_number": 5,
+            "from": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "term_index": 3,
+      "vector_number": 4,
       "vector": [
-        -3.0,
-        0.0,
         1.0,
         0.0,
         0.0,
+        0.0,
+        1.0,
         0.0,
         0.0,
         0.0
       ],
       "qubits": [
         0,
-        2
+        4
       ],
       "before": [
+        0,
+        0,
+        1,
         1,
         0,
-        1,
         0,
         0,
-        0,
-        0,
-        0
+        1
       ],
       "after": [
+        1,
+        0,
+        1,
+        1,
+        1,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
+        1
       ],
       "before_assignment": [
-        1,
+        0,
         0,
         1,
-        0
+        1
       ],
       "after_assignment": [
+        1,
         0,
-        0,
-        0,
-        0
+        1,
+        1
       ],
       "before_valid": true,
-      "after_valid": false,
-      "before_value": 22.0,
-      "after_value": null
+      "after_valid": true,
+      "before_value": 28.0,
+      "after_value": 28.0
     },
     "figure": "findings/verification/E3_chocoq_driver_route.png",
     "figure_classification_label": "Partial support, inequality not preserved"
