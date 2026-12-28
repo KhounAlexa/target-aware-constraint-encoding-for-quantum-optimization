@@ -1,0 +1,2194 @@
+{
+  "E2": {
+    "experiment": "E2",
+    "constraint_type": "Cardinality",
+    "method": "original Rasengan (RasenganCircuit.create_circuit on the pruned operator list)",
+    "sequence_type": "repeated-and-pruned (m rounds, authors' pruning); not the one-pass p = 1 adaptation",
+    "parameters": "4 symbolic Parameters, one per driver operator (authors' naming Hd_params[i, j])",
+    "mcx_mode": "constant (2 ancillas)",
+    "compilation": "none (logical circuit; authors' provider.transpile replaced by identity)",
+    "qubits": {
+      "data": 4,
+      "original_variables": 4,
+      "slack_variables": 0,
+      "ancillas": 2,
+      "logical_total": 6,
+      "active": 4,
+      "ancillas_active": 0,
+      "classical_bits": 4
+    },
+    "initial_state": {
+      "feasible_state": "0011",
+      "x_gates_on_qubits": [
+        2,
+        3
+      ],
+      "ones_of_feasible_state": [
+        2,
+        3
+      ],
+      "x_gates_match_state": true,
+      "all_gates_are_x": true,
+      "A_x_equals_b": true,
+      "original_constraints_satisfied": true,
+      "selection": [
+        "D3",
+        "D4"
+      ],
+      "value_km": 28.0
+    },
+    "driver_sequence": {
+      "sequence_type": "original Rasengan: m rounds of the m basis vectors, pruned to [min_id, max_id) (RasenganSolver opt_mode=[1, 1]); NOT the one-pass p = 1 adaptation",
+      "basis_vectors": 3,
+      "greedy_simplification_changed_basis": false,
+      "kept_range": [
+        1,
+        5
+      ],
+      "operators": [
+        {
+          "operator": 1,
+          "vector_number": 2,
+          "vector": [
+            -1,
+            0,
+            1,
+            0
+          ],
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "01"
+        },
+        {
+          "operator": 2,
+          "vector_number": 3,
+          "vector": [
+            -1,
+            0,
+            0,
+            1
+          ],
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "01"
+        },
+        {
+          "operator": 3,
+          "vector_number": 1,
+          "vector": [
+            -1,
+            1,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "01"
+        },
+        {
+          "operator": 4,
+          "vector_number": 2,
+          "vector": [
+            -1,
+            0,
+            1,
+            0
+          ],
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "01"
+        }
+      ],
+      "operator_vector_numbers": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "matches_saved_json": true,
+      "authors_tile_and_slice_reproduced": true,
+      "source": "rasengan/verification/rasengan_constraint_support.json"
+    },
+    "driver_components": {
+      "n_operators": 4,
+      "operators": [
+        {
+          "operator": 1,
+          "vector_number": 2,
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "01",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 10,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 4
+          },
+          "touches_qubits": [
+            0,
+            2
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[0, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 2,
+          "vector_number": 3,
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "01",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 10,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 4
+          },
+          "touches_qubits": [
+            0,
+            3
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[1, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 3,
+          "vector_number": 1,
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "01",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 10,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 4
+          },
+          "touches_qubits": [
+            0,
+            1
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[2, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 4,
+          "vector_number": 2,
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "01",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 10,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 4
+          },
+          "touches_qubits": [
+            0,
+            2
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[0, 1]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        }
+      ],
+      "all_ok": true,
+      "implementation": "authors' driver_component (apply_convert, decompose_phase_gate with mcx mode 'constant', apply_reverse) via new_compnt, one Parameter per operator"
+    },
+    "structure": {
+      "layer_sequence": [
+        "X on feasible state",
+        "4 driver operators (pruned sequence)",
+        "measure"
+      ],
+      "sequence_ok": true,
+      "no_cost_layer": true,
+      "gates_per_part": {
+        "init": 2,
+        "driver_operators": 40,
+        "measure": 4
+      },
+      "gate_set": [
+        "cp",
+        "cx",
+        "h",
+        "x"
+      ],
+      "unexpected_gates": [],
+      "n_parameters": 4,
+      "parameters": [
+        "Hd_params[0, 0]",
+        "Hd_params[0, 1]",
+        "Hd_params[1, 0]",
+        "Hd_params[2, 0]"
+      ],
+      "num_params_reported_by_authors_class": 4,
+      "one_parameter_per_operator": true,
+      "measurement_map": {
+        "x0": "c3",
+        "x1": "c2",
+        "x2": "c1",
+        "x3": "c0"
+      },
+      "measurement_reversed_as_authors": true,
+      "declared_qubits": 6,
+      "classical_bits": 4,
+      "ancillas_touched": []
+    },
+    "transitions": {
+      "pi_over_4": {
+        "thetas": [
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483
+        ],
+        "max_abs_error_vs_exact_product": 5.6753100498613e-17,
+        "ancilla_population": 0.0,
+        "support_states": 5,
+        "ok": true,
+        "support_matches_constraint_verification_json": true,
+        "valid_assignments_in_support": 5,
+        "invalid_assignments_in_support": 0
+      },
+      "random": {
+        "thetas": [
+          0.912624106586067,
+          1.2663779412604481,
+          1.1083913973187516,
+          0.39276934698776933
+        ],
+        "max_abs_error_vs_exact_product": 1.1380883814614404e-16,
+        "ancilla_population": 0.0,
+        "support_states": 6,
+        "ok": true
+      },
+      "all_ok": true
+    },
+    "full_circuit": {
+      "logical_depth": 42,
+      "logical_depth_gates_only": 41,
+      "n_gates_logical": 42,
+      "count_ops": {
+        "cp": 8,
+        "cx": 8,
+        "h": 8,
+        "x": 18
+      },
+      "by_qubit_count": {
+        "1-qubit": 26,
+        "2-qubit": 16,
+        "3+-qubit": 0
+      },
+      "multi_qubit_gates": {
+        "cp": 8,
+        "cx": 8
+      },
+      "n_multi_qubit_gates": 16,
+      "note": "logical gates as built by the authors' components; mcx(mode='recursion') with 2 controls appears as ccx and is counted as one gate; no hardware compilation; depth includes the measurement layer (as in choco_q_simulation.py), gates-only depth also given"
+    },
+    "figures": {
+      "overview": "rasengan/circuits/E2_rasengan_circuit.png",
+      "full": "rasengan/circuits/E2_rasengan_circuit_full.png",
+      "driver_op1": "rasengan/circuits/E2_rasengan_driver_op1.png"
+    },
+    "issues": [
+      "all operators act on 2 qubits (cp gates); the 2 ancillas are allocated but never used",
+      "RasenganSolver ignores its num_layers argument (always m rounds before pruning); the pruned length is taken from the exact-amplitude replication of the authors' explorer in rasengan_constraint_support.json (their DDSIM-sampled run is not reproducible here: mqt.ddsim is not installed)",
+      "at the authors' exploration angle pi/4 the kept sequence reaches 5 of 6 selections (amplitude cancellation); 6/6 needs other parameter values"
+    ],
+    "all_checks_passed": true
+  },
+  "E1": {
+    "experiment": "E1",
+    "constraint_type": "One-Hot",
+    "method": "original Rasengan (RasenganCircuit.create_circuit on the pruned operator list)",
+    "sequence_type": "repeated-and-pruned (m rounds, authors' pruning); not the one-pass p = 1 adaptation",
+    "parameters": "5 symbolic Parameters, one per driver operator (authors' naming Hd_params[i, j])",
+    "mcx_mode": "constant (2 ancillas)",
+    "compilation": "none (logical circuit; authors' provider.transpile replaced by identity)",
+    "qubits": {
+      "data": 16,
+      "original_variables": 16,
+      "slack_variables": 0,
+      "ancillas": 2,
+      "logical_total": 18,
+      "active": 13,
+      "ancillas_active": 1,
+      "classical_bits": 16
+    },
+    "initial_state": {
+      "feasible_state": "0001001001001000",
+      "x_gates_on_qubits": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "ones_of_feasible_state": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "x_gates_match_state": true,
+      "all_gates_are_x": true,
+      "A_x_equals_b": true,
+      "original_constraints_satisfied": true,
+      "selection": null,
+      "value_km": 58.0
+    },
+    "driver_sequence": {
+      "sequence_type": "original Rasengan: m rounds of the m basis vectors, pruned to [min_id, max_id) (RasenganSolver opt_mode=[1, 1]); NOT the one-pass p = 1 adaptation",
+      "basis_vectors": 9,
+      "greedy_simplification_changed_basis": false,
+      "kept_range": [
+        8,
+        13
+      ],
+      "operators": [
+        {
+          "operator": 1,
+          "vector_number": 9,
+          "vector": [
+            1,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "qubits": [
+            0,
+            3,
+            12,
+            15
+          ],
+          "pattern": "1001"
+        },
+        {
+          "operator": 2,
+          "vector_number": 1,
+          "vector": [
+            1,
+            -1,
+            0,
+            0,
+            -1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "pattern": "1001"
+        },
+        {
+          "operator": 3,
+          "vector_number": 2,
+          "vector": [
+            1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "pattern": "1001"
+        },
+        {
+          "operator": 4,
+          "vector_number": 3,
+          "vector": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "pattern": "1001"
+        },
+        {
+          "operator": 5,
+          "vector_number": 4,
+          "vector": [
+            1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            1,
+            8,
+            9
+          ],
+          "pattern": "1001"
+        }
+      ],
+      "operator_vector_numbers": [
+        9,
+        1,
+        2,
+        3,
+        4
+      ],
+      "matches_saved_json": true,
+      "authors_tile_and_slice_reproduced": true,
+      "source": "rasengan/verification/rasengan_constraint_support.json"
+    },
+    "driver_components": {
+      "n_operators": 5,
+      "operators": [
+        {
+          "operator": 1,
+          "vector_number": 9,
+          "qubits": [
+            0,
+            3,
+            12,
+            15
+          ],
+          "pattern": "1001",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 30,
+          "depth_logical": 24,
+          "count_ops": {
+            "ccx": 8,
+            "cx": 6,
+            "h": 2,
+            "rz": 8,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            3,
+            12,
+            15,
+            16
+          ],
+          "uses_ancilla": true,
+          "parameters_in_block": [
+            "Hd_params[0, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.2887833992611187e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 2,
+          "vector_number": 1,
+          "qubits": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "pattern": "1001",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 30,
+          "depth_logical": 24,
+          "count_ops": {
+            "ccx": 8,
+            "cx": 6,
+            "h": 2,
+            "rz": 8,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            1,
+            4,
+            5,
+            16
+          ],
+          "uses_ancilla": true,
+          "parameters_in_block": [
+            "Hd_params[1, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.2887833992611187e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 3,
+          "vector_number": 2,
+          "qubits": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "pattern": "1001",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 30,
+          "depth_logical": 24,
+          "count_ops": {
+            "ccx": 8,
+            "cx": 6,
+            "h": 2,
+            "rz": 8,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            2,
+            4,
+            6,
+            16
+          ],
+          "uses_ancilla": true,
+          "parameters_in_block": [
+            "Hd_params[2, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.2887833992611187e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 4,
+          "vector_number": 3,
+          "qubits": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "pattern": "1001",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 30,
+          "depth_logical": 24,
+          "count_ops": {
+            "ccx": 8,
+            "cx": 6,
+            "h": 2,
+            "rz": 8,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            3,
+            4,
+            7,
+            16
+          ],
+          "uses_ancilla": true,
+          "parameters_in_block": [
+            "Hd_params[3, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.2887833992611187e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 5,
+          "vector_number": 4,
+          "qubits": [
+            0,
+            1,
+            8,
+            9
+          ],
+          "pattern": "1001",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 30,
+          "depth_logical": 24,
+          "count_ops": {
+            "ccx": 8,
+            "cx": 6,
+            "h": 2,
+            "rz": 8,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            1,
+            8,
+            9,
+            16
+          ],
+          "uses_ancilla": true,
+          "parameters_in_block": [
+            "Hd_params[4, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.2887833992611187e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        }
+      ],
+      "all_ok": true,
+      "implementation": "authors' driver_component (apply_convert, decompose_phase_gate with mcx mode 'constant', apply_reverse) via new_compnt, one Parameter per operator"
+    },
+    "structure": {
+      "layer_sequence": [
+        "X on feasible state",
+        "5 driver operators (pruned sequence)",
+        "measure"
+      ],
+      "sequence_ok": true,
+      "no_cost_layer": true,
+      "gates_per_part": {
+        "init": 4,
+        "driver_operators": 150,
+        "measure": 16
+      },
+      "gate_set": [
+        "ccx",
+        "cx",
+        "h",
+        "rz",
+        "x"
+      ],
+      "unexpected_gates": [],
+      "n_parameters": 5,
+      "parameters": [
+        "Hd_params[0, 0]",
+        "Hd_params[1, 0]",
+        "Hd_params[2, 0]",
+        "Hd_params[3, 0]",
+        "Hd_params[4, 0]"
+      ],
+      "num_params_reported_by_authors_class": 5,
+      "one_parameter_per_operator": true,
+      "measurement_map": {
+        "x0": "c15",
+        "x1": "c14",
+        "x2": "c13",
+        "x3": "c12",
+        "x4": "c11",
+        "x5": "c10",
+        "x6": "c9",
+        "x7": "c8",
+        "x8": "c7",
+        "x9": "c6",
+        "x10": "c5",
+        "x11": "c4",
+        "x12": "c3",
+        "x13": "c2",
+        "x14": "c1",
+        "x15": "c0"
+      },
+      "measurement_reversed_as_authors": true,
+      "declared_qubits": 18,
+      "classical_bits": 16,
+      "ancillas_touched": [
+        16
+      ]
+    },
+    "transitions": {
+      "pi_over_4": {
+        "thetas": [
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483
+        ],
+        "max_abs_error_vs_exact_product": 2.2408039382713814e-16,
+        "ancilla_population": 0.0,
+        "support_states": 4,
+        "ok": true,
+        "support_matches_constraint_verification_json": true,
+        "valid_assignments_in_support": 4,
+        "invalid_assignments_in_support": 0
+      },
+      "random": {
+        "thetas": [
+          0.912624106586067,
+          1.2663779412604481,
+          1.1083913973187516,
+          0.39276934698776933,
+          0.490216170384593
+        ],
+        "max_abs_error_vs_exact_product": 1.6665246547829525e-16,
+        "ancilla_population": 0.0,
+        "support_states": 4,
+        "ok": true
+      },
+      "all_ok": true
+    },
+    "full_circuit": {
+      "logical_depth": 122,
+      "logical_depth_gates_only": 121,
+      "n_gates_logical": 154,
+      "count_ops": {
+        "ccx": 40,
+        "cx": 30,
+        "h": 10,
+        "rz": 40,
+        "x": 34
+      },
+      "by_qubit_count": {
+        "1-qubit": 84,
+        "2-qubit": 30,
+        "3+-qubit": 40
+      },
+      "multi_qubit_gates": {
+        "ccx": 40,
+        "cx": 30
+      },
+      "n_multi_qubit_gates": 70,
+      "note": "logical gates as built by the authors' components; mcx(mode='recursion') with 2 controls appears as ccx and is counted as one gate; no hardware compilation; depth includes the measurement layer (as in choco_q_simulation.py), gates-only depth also given"
+    },
+    "figures": {
+      "overview": "rasengan/circuits/E1_rasengan_circuit.png",
+      "full": "rasengan/circuits/E1_rasengan_circuit_full.png",
+      "driver_op1": "rasengan/circuits/E1_rasengan_driver_op1.png"
+    },
+    "issues": [
+      "qiskit 2.4 marks mcx(mode='recursion') as deprecated; the authors' code still uses it (warning suppressed)",
+      "RasenganSolver ignores its num_layers argument (always m rounds before pruning); the pruned length is taken from the exact-amplitude replication of the authors' explorer in rasengan_constraint_support.json (their DDSIM-sampled run is not reproducible here: mqt.ddsim is not installed)"
+    ],
+    "all_checks_passed": true
+  },
+  "E3": {
+    "experiment": "E3",
+    "constraint_type": "Weighted Inequality",
+    "method": "original Rasengan (RasenganCircuit.create_circuit on the pruned operator list)",
+    "sequence_type": "repeated-and-pruned (m rounds, authors' pruning); not the one-pass p = 1 adaptation",
+    "parameters": "21 symbolic Parameters, one per driver operator (authors' naming Hd_params[i, j])",
+    "mcx_mode": "constant (2 ancillas)",
+    "compilation": "none (logical circuit; authors' provider.transpile replaced by identity)",
+    "qubits": {
+      "data": 8,
+      "original_variables": 4,
+      "slack_variables": 4,
+      "ancillas": 2,
+      "logical_total": 10,
+      "active": 8,
+      "ancillas_active": 0,
+      "classical_bits": 8
+    },
+    "initial_state": {
+      "feasible_state": "00110001",
+      "x_gates_on_qubits": [
+        2,
+        3,
+        7
+      ],
+      "ones_of_feasible_state": [
+        2,
+        3,
+        7
+      ],
+      "x_gates_match_state": true,
+      "all_gates_are_x": true,
+      "A_x_equals_b": true,
+      "original_constraints_satisfied": true,
+      "selection": [
+        "D3",
+        "D4"
+      ],
+      "value_km": 28.0
+    },
+    "driver_sequence": {
+      "sequence_type": "original Rasengan: m rounds of the m basis vectors, pruned to [min_id, max_id) (RasenganSolver opt_mode=[1, 1]); NOT the one-pass p = 1 adaptation",
+      "basis_vectors": 7,
+      "greedy_simplification_changed_basis": false,
+      "kept_range": [
+        0,
+        21
+      ],
+      "operators": [
+        {
+          "operator": 1,
+          "vector_number": 1,
+          "vector": [
+            -2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 2,
+          "vector_number": 2,
+          "vector": [
+            -3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 3,
+          "vector_number": 3,
+          "vector": [
+            -2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 4,
+          "vector_number": 4,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            4
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 5,
+          "vector_number": 5,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            5
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 6,
+          "vector_number": 6,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "qubits": [
+            0,
+            6
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 7,
+          "vector_number": 7,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "qubits": [
+            0,
+            7
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 8,
+          "vector_number": 1,
+          "vector": [
+            -2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 9,
+          "vector_number": 2,
+          "vector": [
+            -3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 10,
+          "vector_number": 3,
+          "vector": [
+            -2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 11,
+          "vector_number": 4,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            4
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 12,
+          "vector_number": 5,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            5
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 13,
+          "vector_number": 6,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "qubits": [
+            0,
+            6
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 14,
+          "vector_number": 7,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "qubits": [
+            0,
+            7
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 15,
+          "vector_number": 1,
+          "vector": [
+            -2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 16,
+          "vector_number": 2,
+          "vector": [
+            -3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 17,
+          "vector_number": 3,
+          "vector": [
+            -2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 18,
+          "vector_number": 4,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            4
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 19,
+          "vector_number": 5,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "qubits": [
+            0,
+            5
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 20,
+          "vector_number": 6,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "qubits": [
+            0,
+            6
+          ],
+          "pattern": "11"
+        },
+        {
+          "operator": 21,
+          "vector_number": 7,
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "qubits": [
+            0,
+            7
+          ],
+          "pattern": "11"
+        }
+      ],
+      "operator_vector_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "matches_saved_json": true,
+      "authors_tile_and_slice_reproduced": true,
+      "source": "rasengan/verification/rasengan_constraint_support.json"
+    },
+    "driver_components": {
+      "n_operators": 21,
+      "operators": [
+        {
+          "operator": 1,
+          "vector_number": 1,
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -2
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            1
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[0, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 2,
+          "vector_number": 2,
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -3
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            2
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[1, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 3,
+          "vector_number": 3,
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -2
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            3
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[2, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 4,
+          "vector_number": 4,
+          "qubits": [
+            0,
+            4
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            4
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[3, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 5,
+          "vector_number": 5,
+          "qubits": [
+            0,
+            5
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            5
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[4, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 6,
+          "vector_number": 6,
+          "qubits": [
+            0,
+            6
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            6
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[5, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 7,
+          "vector_number": 7,
+          "qubits": [
+            0,
+            7
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            7
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[6, 0]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 8,
+          "vector_number": 1,
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -2
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            1
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[0, 1]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 9,
+          "vector_number": 2,
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -3
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            2
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[1, 1]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 10,
+          "vector_number": 3,
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -2
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            3
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[2, 1]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 11,
+          "vector_number": 4,
+          "qubits": [
+            0,
+            4
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            4
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[3, 1]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 12,
+          "vector_number": 5,
+          "qubits": [
+            0,
+            5
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            5
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[4, 1]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 13,
+          "vector_number": 6,
+          "qubits": [
+            0,
+            6
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            6
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[5, 1]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 14,
+          "vector_number": 7,
+          "qubits": [
+            0,
+            7
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            7
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[6, 1]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 15,
+          "vector_number": 1,
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -2
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            1
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[0, 2]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 16,
+          "vector_number": 2,
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -3
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            2
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[1, 2]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 17,
+          "vector_number": 3,
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [
+            -2
+          ],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            3
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[2, 2]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 18,
+          "vector_number": 4,
+          "qubits": [
+            0,
+            4
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            4
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[3, 2]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 19,
+          "vector_number": 5,
+          "qubits": [
+            0,
+            5
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            5
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[4, 2]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 20,
+          "vector_number": 6,
+          "qubits": [
+            0,
+            6
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            6
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[5, 2]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        },
+        {
+          "operator": 21,
+          "vector_number": 7,
+          "qubits": [
+            0,
+            7
+          ],
+          "pattern": "11",
+          "entries_outside_{-1,0,1}": [],
+          "gate_for_gate_equals_authors_driver_component": true,
+          "n_gates_logical": 12,
+          "depth_logical": 10,
+          "count_ops": {
+            "cp": 2,
+            "cx": 2,
+            "h": 2,
+            "x": 6
+          },
+          "touches_qubits": [
+            0,
+            7
+          ],
+          "uses_ancilla": false,
+          "parameters_in_block": [
+            "Hd_params[6, 2]"
+          ],
+          "max_abs_error_vs_exp(-i theta H_v)": 2.220446049250313e-16,
+          "ancilla_leak": 0.0,
+          "ok": true
+        }
+      ],
+      "all_ok": true,
+      "implementation": "authors' driver_component (apply_convert, decompose_phase_gate with mcx mode 'constant', apply_reverse) via new_compnt, one Parameter per operator"
+    },
+    "structure": {
+      "layer_sequence": [
+        "X on feasible state",
+        "21 driver operators (pruned sequence)",
+        "measure"
+      ],
+      "sequence_ok": true,
+      "no_cost_layer": true,
+      "gates_per_part": {
+        "init": 3,
+        "driver_operators": 252,
+        "measure": 8
+      },
+      "gate_set": [
+        "cp",
+        "cx",
+        "h",
+        "x"
+      ],
+      "unexpected_gates": [],
+      "n_parameters": 21,
+      "parameters": [
+        "Hd_params[0, 0]",
+        "Hd_params[0, 1]",
+        "Hd_params[0, 2]",
+        "Hd_params[1, 0]",
+        "Hd_params[1, 1]",
+        "Hd_params[1, 2]",
+        "Hd_params[2, 0]",
+        "Hd_params[2, 1]",
+        "Hd_params[2, 2]",
+        "Hd_params[3, 0]",
+        "Hd_params[3, 1]",
+        "Hd_params[3, 2]",
+        "Hd_params[4, 0]",
+        "Hd_params[4, 1]",
+        "Hd_params[4, 2]",
+        "Hd_params[5, 0]",
+        "Hd_params[5, 1]",
+        "Hd_params[5, 2]",
+        "Hd_params[6, 0]",
+        "Hd_params[6, 1]",
+        "Hd_params[6, 2]"
+      ],
+      "num_params_reported_by_authors_class": 21,
+      "one_parameter_per_operator": true,
+      "measurement_map": {
+        "x0": "c7",
+        "x1": "c6",
+        "x2": "c5",
+        "x3": "c4",
+        "x4": "c3",
+        "x5": "c2",
+        "x6": "c1",
+        "x7": "c0"
+      },
+      "measurement_reversed_as_authors": true,
+      "declared_qubits": 10,
+      "classical_bits": 8,
+      "ancillas_touched": []
+    },
+    "transitions": {
+      "pi_over_4": {
+        "thetas": [
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483
+        ],
+        "max_abs_error_vs_exact_product": 1.9428923271094632e-16,
+        "ancilla_population": 0.0,
+        "support_states": 70,
+        "ok": true,
+        "support_matches_constraint_verification_json": true,
+        "valid_assignments_in_support": 9,
+        "invalid_assignments_in_support": 7
+      },
+      "random": {
+        "thetas": [
+          0.912624106586067,
+          1.2663779412604481,
+          1.1083913973187516,
+          0.39276934698776933,
+          0.490216170384593,
+          1.2356194790151405,
+          0.10684489593524715,
+          1.1675969438975962,
+          1.13619025737766,
+          0.7083154386968369,
+          0.4939421548651075,
+          0.4619532957310053,
+          0.4313304639503619,
+          0.6785991976474405,
+          0.7559127366453392,
+          0.81954655769684,
+          1.3941503684647103,
+          1.130460494977879,
+          0.9088329982735114,
+          1.3856481919864503,
+          0.3799013077062786
+        ],
+        "max_abs_error_vs_exact_product": 1.7495676582247627e-16,
+        "ancilla_population": 0.0,
+        "support_states": 70,
+        "ok": true
+      },
+      "all_ok": true
+    },
+    "full_circuit": {
+      "logical_depth": 211,
+      "logical_depth_gates_only": 210,
+      "n_gates_logical": 255,
+      "count_ops": {
+        "cp": 42,
+        "cx": 42,
+        "h": 42,
+        "x": 129
+      },
+      "by_qubit_count": {
+        "1-qubit": 171,
+        "2-qubit": 84,
+        "3+-qubit": 0
+      },
+      "multi_qubit_gates": {
+        "cp": 42,
+        "cx": 42
+      },
+      "n_multi_qubit_gates": 84,
+      "note": "logical gates as built by the authors' components; mcx(mode='recursion') with 2 controls appears as ccx and is counted as one gate; no hardware compilation; depth includes the measurement layer (as in choco_q_simulation.py), gates-only depth also given"
+    },
+    "figures": {
+      "overview": "rasengan/circuits/E3_rasengan_circuit.png",
+      "full": "rasengan/circuits/E3_rasengan_circuit_full.png",
+      "driver_op1": "rasengan/circuits/E3_rasengan_driver_op1.png"
+    },
+    "issues": [
+      "basis vectors [1, 2, 3] have entries outside {-1,0,1}; the authors' pattern rule maps them to 1, so these operators do not preserve A.x = b (see rasengan_constraint_support.json)",
+      "all operators act on 2 qubits (cp gates); the 2 ancillas are allocated but never used",
+      "RasenganSolver ignores its num_layers argument (always m rounds before pruning); the pruned length is taken from the exact-amplitude replication of the authors' explorer in rasengan_constraint_support.json (their DDSIM-sampled run is not reproducible here: mqt.ddsim is not installed)"
+    ],
+    "all_checks_passed": true
+  },
+  "resource_table": {
+    "rows": [
+      {
+        "experiment": "E1 (One-Hot)",
+        "declared_qubits": 18,
+        "active_qubits": 13,
+        "ancillas_declared": 2,
+        "ancillas_used": 1,
+        "logical_depth": 122,
+        "multi_qubit_gates": 70,
+        "total_gates": 154,
+        "driver_term_applications": 5
+      },
+      {
+        "experiment": "E2 (Cardinality)",
+        "declared_qubits": 6,
+        "active_qubits": 4,
+        "ancillas_declared": 2,
+        "ancillas_used": 0,
+        "logical_depth": 42,
+        "multi_qubit_gates": 16,
+        "total_gates": 42,
+        "driver_term_applications": 4
+      },
+      {
+        "experiment": "E3 (Weighted Inequality)",
+        "declared_qubits": 10,
+        "active_qubits": 8,
+        "ancillas_declared": 2,
+        "ancillas_used": 0,
+        "logical_depth": 211,
+        "multi_qubit_gates": 84,
+        "total_gates": 255,
+        "driver_term_applications": 21
+      }
+    ],
+    "figure": "rasengan/verification/rasengan_circuit_resources.png",
+    "conventions": "identical to choco_q_simulation.py: logical depth = qc.depth() incl. measurement, multi-qubit gates = cx + cp + ccx, total gates exclude measurement, declared qubits = data + 2 ancillas, active = touched by a gate"
+  }
+}
