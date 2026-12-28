@@ -415,21 +415,69 @@ def analyse(name: str, rs) -> dict:
 
 
 
-def _p1_subtitle(fig, r: dict) -> None:
-    """One line under the title: the routes shown use unrestricted reachability; what one
-    pass over the transition terms (p = 1) and the authors' pruned run actually produce."""
-    p1, sq, rc = r["p1_single_pass"]["support_after_one_pass"], r["authors_sequence"], r["reachability"]
+def _kept_sequence_text(kept: list, m: int) -> str:
+    """V-sequence of the driver operations kept after pruning; full rounds are compressed."""
+    rounds = len(kept) // m
+    if rounds >= 2 and kept == list(range(1, m + 1)) * rounds:
+        return f"V1 → … → V{m}, repeated {rounds} rounds"
+    return " → ".join(f"V{v}" for v in kept)
+
+
+def _is_subsequence(path: list, seq: list) -> bool:
+    i = 0
+    for v in path:
+        while i < len(seq) and seq[i] != v:
+            i += 1
+        if i == len(seq):
+            return False
+        i += 1
+    return True
+
+
+def _pruning_subtitle(fig, r: dict, ex: dict, slack_ok: bool | None = None) -> None:
+    """Two grey lines under the title: the authors' original repeated-and-pruned driver
+    sequence only (null-space basis vectors vs. driver operations kept after pruning,
+    constraint preservation, reachability, distances, conclusion). No p = 1 or
+    unrestricted-exploration numbers, no simulation results."""
+    sq, rc, t = r["authors_sequence"], r["reachability"], r["transitions_original_constraints"]
     kept = sq["support_after_kept_sequence"]
-    word = "routes" if r["experiment"] == "E1" else "selections"
-    best = f"best {p1['best_value']:g} km" if p1["best_value"] is not None else "no valid state"
-    txt = (f"Reachability shown = any number of term applications.   One pass of the {sq['n_terms']} terms (p = 1): "
-           f"{p1['valid_assignments']} / {r['distinct_valid_assignments']} valid {word}"
-           + (f", {p1['invalid_assignments']} invalid" if p1["invalid_assignments"] else "")
-           + f", {best}.   Authors' pruned run ({sq['operators_kept']} operators): "
-           f"{kept['valid_assignments']} / {r['distinct_valid_assignments']} valid"
-           + (f", {kept['invalid_assignments']} invalid" if kept["invalid_assignments"] else "")
-           + f", best {kept['best_value']:g} km.")
-    fig.text(0.5, 0.905, txt, ha="center", va="center", fontsize=8.2, color="#666666")
+    m, name = sq["n_terms"], r["experiment"]
+    preserved = t["valid_invalid"] == 0
+    word = "valid routes" if name == "E1" else "valid selections"
+    d_init, d_best, d_opt = ex["before_value"], kept["best_value"], rc["optimal_value"]
+    line1 = (f"Original Rasengan pruning verification (not a circuit simulation):   {m} null-space basis vectors"
+             + ("  (entries −3, −2, 1 outside {−1, 0, 1})" if not r["driver"]["entries_in_{-1,0,1}"] else "")
+             + f"  →  {sq['operators_explored']} driver operations explored in {sq['rounds_run']} rounds"
+             f"  →  {sq['operators_kept']} driver operations kept after pruning:  "
+             f"{_kept_sequence_text(sq['kept_operator_terms'], m)}.")
+    if name == "E1":
+        line2 = (f"Constraint preserved: {'yes' if preserved else 'no'}.   Reachable {word} "
+                 f"{kept['valid_assignments']} / {r['distinct_valid_assignments']}.   "
+                 f"Initial route {d_init:g} km  ·  best reachable route {d_best:g} km  ·  classical optimum {d_opt:g} km"
+                 f"{' (unreachable)' if not kept['optimum_reachable'] else ''}.   "
+                 f"Conclusion: limited reachability — optimum unreachable.")
+    elif name == "E2":
+        pi4 = sq["support_after_kept_sequence_at_t_pi4"]
+        line2 = (f"Constraint preserved: {'yes' if preserved else 'no'}.   Potentially reachable {word} "
+                 f"{kept['valid_assignments']} / {r['distinct_valid_assignments']} with freely adjustable operation "
+                 f"parameters.   Initial {d_init:g} km  ·  best reachable {d_best:g} km  ·  classical optimum {d_opt:g} km.   "
+                 f"Conclusion: supported.")
+        line3 = (f"At the fixed verification angle π/4 only {pi4['valid_assignments']} / {r['distinct_valid_assignments']} "
+                 f"selections have nonzero amplitude because of cancellation; {kept['valid_assignments']} / "
+                 f"{r['distinct_valid_assignments']} refers to reachability with adjustable operation parameters, "
+                 f"not a measured simulation result.")
+    else:
+        n_inv = 2 ** r["n_original_variables"] - r["distinct_valid_assignments"]
+        line2 = (f"Constraint preserved: {'yes' if preserved else 'no'}.   Reachable original {word} "
+                 f"{kept['valid_assignments']} / {r['distinct_valid_assignments']}  ·  reachable invalid selections "
+                 f"{kept['invalid_assignments']} / {n_inv}.   Initial {d_init:g} km  ·  best reachable original selection "
+                 f"{d_best:g} km"
+                 + (", but with incorrect slack bits (expanded equality A·x = b not satisfied)" if slack_ok is False else "")
+                 + ".   Conclusion: partial support.")
+    fig.text(0.5, 0.915, line1, ha="center", va="center", fontsize=8.2, color="#666666")
+    fig.text(0.5, 0.885, line2, ha="center", va="center", fontsize=8.2, color="#666666")
+    if name == "E2":
+        fig.text(0.5, 0.855, line3, ha="center", va="center", fontsize=8.2, color="#666666")
 
 
 def draw(name: str, r: dict, ex: dict) -> Path:
@@ -444,12 +492,12 @@ def draw(name: str, r: dict, ex: dict) -> Path:
         ncol = 4 if leak_example else 3
         fig = plt.figure(figsize=(14.5 if leak_example else 11.0, 4.6), facecolor="white")
         gs = fig.add_gridspec(1, ncol, width_ratios=[1] * ncol, wspace=0.08,
-                              left=0.02, right=0.99, top=0.80, bottom=0.03)   # room for the p = 1 line
+                              left=0.02, right=0.99, top=0.78, bottom=0.03)   # room for the two subtitle lines
         axes = [fig.add_subplot(gs[0, k]) for k in range(ncol)]
     elif four:
         fig = plt.figure(figsize=(15.0, 4.6), facecolor="white")
         gs = fig.add_gridspec(1, 4, width_ratios=[1, 1, 1, 1.3], wspace=0.12,
-                              left=0.02, right=0.99, top=0.80, bottom=0.03)   # room for the p = 1 line
+                              left=0.02, right=0.99, top=0.75, bottom=0.03)   # room for the three subtitle lines
         axes = [fig.add_subplot(gs[0, k]) for k in range(4)]
     else:
         fig, axes = _figure()
@@ -573,6 +621,7 @@ def draw(name: str, r: dict, ex: dict) -> Path:
                         qu.append(w)
             invalid = [b for b in par if not problem.is_feasible(tuple(int(t) for t in bitmat[b, :n_orig]))]
             b_leak = min(invalid, key=lambda b: (sum(c * t for c, t in zip(coeffs, bitmat[b, :n_orig])), dep[b], b))
+            masks = [sum(1 << q for q in qs) for _, qs, _ in r["_terms"]]
             x_leak = tuple(int(t) for t in bitmat[b_leak, :n_orig])
             w_leak = sum(c * t for c, t in zip(coeffs, x_leak))
             n_lk = dep[b_leak]
@@ -596,7 +645,6 @@ def draw(name: str, r: dict, ex: dict) -> Path:
                         qu.append(w)
             b_best = min((b for b in par1 if tuple(int(t) for t in bitmat[b, :n_orig]) == best_x),
                          key=lambda b: (dep1[b], b))
-            masks = [sum(1 << q for q in qs) for _, qs, _ in r["_terms"]]
             p_best, b_ = [], b_best
             while par1[b_] is not None:
                 p_best.append(masks.index(par1[b_] ^ b_) + 1); b_ = par1[b_]
@@ -620,9 +668,21 @@ def draw(name: str, r: dict, ex: dict) -> Path:
                    + (f" · vector {p_best[0]} adds {' and '.join(NODES[d] for d in added_b)} together" if n_b == 1 else "")
                    + ("\nsame as the optimal route" if is_opt else
                       f"\noptimal route ({r['reachability']['optimal_value']:g} km) not reachable")
-                   + ("\noriginal optimum selection reachable; expanded equality "
-                      + ("satisfied" if eq_ok else "not satisfied")))
-            ax4.texts[-1].set_y(-0.50)   # five-line caption: keep clear of the weight badges
+                   + ("\noriginal selection reached, but with incorrect slack bits\n"
+                      "(expanded equality A·x = b not satisfied)" if not eq_ok else
+                      "\nexpanded equality A·x = b satisfied"))
+            ax4.texts[-1].set_y(-0.53)   # six-line caption: keep clear of the weight badges
+            # any reachable state with the best original selection AND correct slack bits?
+            A_ = A[:, :-1]
+            slack_ok = any(tuple(int(t) for t in bitmat[b, :n_orig]) == best_x
+                           and bool(np.all(bitmat[b] @ A_.T == A[:, -1])) for b in r["_seq_support"])
+            r["_figure_slack_ok"] = slack_ok
+            # the drawn move chains must be realisable inside the authors' kept operator sequence
+            p_leak, b_ = [], b_leak
+            while par[b_] is not None:
+                p_leak.append(masks.index(par[b_] ^ b_) + 1); b_ = par[b_]
+            p_leak.reverse()
+            r["_figure_paths"] = {"initial_to_invalid": p_leak, "invalid_to_best": p_best}
             _move_arrow(fig, axes[2:4], f"{n_b} move{'s' if n_b != 1 else ''}")
         elif four:
             # best route reachable from the initial state (same panel as E1)
@@ -722,13 +782,18 @@ def draw(name: str, r: dict, ex: dict) -> Path:
         ("Driver classification", cls_label, C_VV if r["classification"] == "SUPPORTED" else C_OPT),
     ]
     if name == "E2":
+        sq = r["authors_sequence"]
+        kept = sq["support_after_kept_sequence"]
+        pi4 = sq["support_after_kept_sequence_at_t_pi4"]
         rows = [
-            ("Transition terms", f"{n_terms}", C_TEXT),
+            ("Null-space basis vectors", f"{n_terms}", C_TEXT),
+            ("Driver operations after pruning", f"{sq['operators_kept']}  ({_kept_sequence_text(sq['kept_operator_terms'], n_terms)})", C_TEXT),
             ("Constraint preservation", "Preserved" if preserved else "Not preserved", C_VV if preserved else C_VI),
-            ("Feasible solutions reachable", f"{rc['valid_assignments_reachable']} / {r['distinct_valid_assignments']}", C_TEXT),
-            ("Connected groups", f"{comps.get('n_components', '?')}", C_TEXT),
-            ("Optimal distance", f"{rc['optimal_value']:g} km", C_TEXT),
-            ("Optimum reachable", "Yes" if rc["optimum_reachable"] else "No", C_TEXT),
+            ("Valid selections reachable", f"{kept['valid_assignments']} / {r['distinct_valid_assignments']}  (free parameters)", C_TEXT),
+            ("Nonzero amplitude at π/4", f"{pi4['valid_assignments']} / {r['distinct_valid_assignments']}  (cancellation)", C_TEXT),
+            ("Initial distance", f"{ex['before_value']:g} km", C_TEXT),
+            ("Best reachable distance", f"{kept['best_value']:g} km", C_TEXT),
+            ("Classical optimum", f"{rc['optimal_value']:g} km", C_TEXT),
             ("Classification", CLASS_LABEL[r["classification"]], C_VV if r["classification"] == "SUPPORTED" else C_OPT),
         ]
     if name == "E3":
@@ -765,7 +830,15 @@ def draw(name: str, r: dict, ex: dict) -> Path:
     else:
         fig.suptitle(f"Rasengan (transition-Hamiltonian driver) constraint support: {r['constraint_type']} constraint   "
                      f"[{cls_label.replace(chr(10), ' ')}]", fontsize=13, fontweight="bold", color=C_TEXT, y=0.98)
-    _p1_subtitle(fig, r)
+    _pruning_subtitle(fig, r, ex, r.get("_figure_slack_ok"))
+    kept_seq = r["authors_sequence"]["kept_operator_terms"]
+    paths = dict(r.get("_figure_paths", {}))
+    if "best_reachable" in ex and name != "E3":
+        paths["initial_to_best"] = [mv["vector_number"] for mv in ex["best_reachable"]["path"]]
+    for label, path in paths.items():
+        if not _is_subsequence(path, kept_seq):
+            raise RuntimeError(f"{name}: drawn path {label} {path} is not realisable in the kept sequence {kept_seq}")
+    r["_figure_paths"] = paths
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     out = FIG_DIR / f"{name}_rasengan_driver_route.png"
     fig.savefig(out, dpi=300, facecolor="white", bbox_inches="tight")
