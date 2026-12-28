@@ -36,8 +36,13 @@ Reachability is reported at three levels
     p = 1          one pass over the m terms, each applied once in the authors' order
 
 Output
-    rasengan/verification/rasengan_constraint_support.json
-    findings/verification/E{n}_rasengan_driver_route.png
+    rasengan/verification/rasengan_constraint_support.json   all three levels, pruning
+                                                             sequence, pi/4 cancellation
+    findings/verification/E{n}_rasengan_driver_route.png     presentation figure: route
+                                                             diagrams and the authors' pruned
+                                                             run only (basis vectors ->
+                                                             operations after pruning,
+                                                             reachable counts)
 
 Run:
     python rasengan_constraint_support.py            # all three experiments
@@ -415,14 +420,6 @@ def analyse(name: str, rs) -> dict:
 
 
 
-def _kept_sequence_text(kept: list, m: int) -> str:
-    """V-sequence of the driver operations kept after pruning; full rounds are compressed."""
-    rounds = len(kept) // m
-    if rounds >= 2 and kept == list(range(1, m + 1)) * rounds:
-        return f"V1 → … → V{m}, repeated {rounds} rounds"
-    return " → ".join(f"V{v}" for v in kept)
-
-
 def _is_subsequence(path: list, seq: list) -> bool:
     i = 0
     for v in path:
@@ -434,411 +431,179 @@ def _is_subsequence(path: list, seq: list) -> bool:
     return True
 
 
-def _pruning_subtitle(fig, r: dict, ex: dict, slack_ok: bool | None = None) -> None:
-    """Two grey lines under the title: the authors' original repeated-and-pruned driver
-    sequence only (null-space basis vectors vs. driver operations kept after pruning,
-    constraint preservation, reachability, distances, conclusion). No p = 1 or
-    unrestricted-exploration numbers, no simulation results."""
-    sq, rc, t = r["authors_sequence"], r["reachability"], r["transitions_original_constraints"]
+def _subtitle(r: dict) -> str:
+    """One short line under the title, from the stored verification record: null-space basis
+    vectors vs. driver operations kept after the authors' pruning, and what they reach."""
+    sq, name = r["authors_sequence"], r["experiment"]
     kept = sq["support_after_kept_sequence"]
-    m, name = sq["n_terms"], r["experiment"]
-    preserved = t["valid_invalid"] == 0
-    word = "valid routes" if name == "E1" else "valid selections"
-    d_init, d_best, d_opt = ex["before_value"], kept["best_value"], rc["optimal_value"]
-    line1 = (f"Original Rasengan pruning verification (not a circuit simulation):   {m} null-space basis vectors"
-             + ("  (entries −3, −2, 1 outside {−1, 0, 1})" if not r["driver"]["entries_in_{-1,0,1}"] else "")
-             + f"  →  {sq['operators_explored']} driver operations explored in {sq['rounds_run']} rounds"
-             f"  →  {sq['operators_kept']} driver operations kept after pruning:  "
-             f"{_kept_sequence_text(sq['kept_operator_terms'], m)}.")
+    head = f"{sq['n_terms']} basis vectors → {sq['operators_kept']} operations after pruning"
     if name == "E1":
-        line2 = (f"Constraint preserved: {'yes' if preserved else 'no'}.   Reachable {word} "
-                 f"{kept['valid_assignments']} / {r['distinct_valid_assignments']}.   "
-                 f"Initial route {d_init:g} km  ·  best reachable route {d_best:g} km  ·  classical optimum {d_opt:g} km"
-                 f"{' (unreachable)' if not kept['optimum_reachable'] else ''}.   "
-                 f"Conclusion: limited reachability — optimum unreachable.")
-    elif name == "E2":
-        pi4 = sq["support_after_kept_sequence_at_t_pi4"]
-        line2 = (f"Constraint preserved: {'yes' if preserved else 'no'}.   Potentially reachable {word} "
-                 f"{kept['valid_assignments']} / {r['distinct_valid_assignments']} with freely adjustable operation "
-                 f"parameters.   Initial {d_init:g} km  ·  best reachable {d_best:g} km  ·  classical optimum {d_opt:g} km.   "
-                 f"Conclusion: supported.")
-        line3 = (f"At the fixed verification angle π/4 only {pi4['valid_assignments']} / {r['distinct_valid_assignments']} "
-                 f"selections have nonzero amplitude because of cancellation; {kept['valid_assignments']} / "
-                 f"{r['distinct_valid_assignments']} refers to reachability with adjustable operation parameters, "
-                 f"not a measured simulation result.")
-    else:
-        n_inv = 2 ** r["n_original_variables"] - r["distinct_valid_assignments"]
-        line2 = (f"Constraint preserved: {'yes' if preserved else 'no'}.   Reachable original {word} "
-                 f"{kept['valid_assignments']} / {r['distinct_valid_assignments']}  ·  reachable invalid selections "
-                 f"{kept['invalid_assignments']} / {n_inv}.   Initial {d_init:g} km  ·  best reachable original selection "
-                 f"{d_best:g} km"
-                 + (", but with incorrect slack bits (expanded equality A·x = b not satisfied)" if slack_ok is False else "")
-                 + ".   Conclusion: partial support.")
-    fig.text(0.5, 0.915, line1, ha="center", va="center", fontsize=8.2, color="#666666")
-    fig.text(0.5, 0.885, line2, ha="center", va="center", fontsize=8.2, color="#666666")
+        return f"{head} | {kept['valid_assignments']}/{r['distinct_valid_assignments']} valid routes"
     if name == "E2":
-        fig.text(0.5, 0.855, line3, ha="center", va="center", fontsize=8.2, color="#666666")
+        return (f"{head} | {kept['valid_assignments']}/{r['distinct_valid_assignments']} "
+                f"potentially reachable (free parameters)")
+    n_inv = 2 ** r["n_original_variables"] - r["distinct_valid_assignments"]
+    return (f"{head} | {kept['valid_assignments']}/{r['distinct_valid_assignments']} valid + "
+            f"{kept['invalid_assignments']}/{n_inv} invalid selections")
+
+
+FS_TITLE, FS_CAP, FS_ARROW = 13, 10.5, 10.5
+
+
+def _panel2(ax, title: str, caption: str, colour: str = None, note: str = "", note_colour: str = None) -> None:
+    """Title above, one caption line below the badges, optional second line (e.g. a warning)
+    in its own colour."""
+    ax.set_title(title, fontsize=FS_TITLE, fontweight="bold", color=C_TEXT, pad=12)
+    ax.text(0.5, -0.50, caption, ha="center", va="center", fontsize=FS_CAP, color=colour or "#555555")
+    if note:
+        ax.text(0.5, -0.64, note, ha="center", va="center", fontsize=FS_CAP, color=note_colour or "#555555")
+    ax.set_xlim(-0.32, 1.32)
+    ax.set_ylim(-0.74, 1.32)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+
+def _badge2(ax, node: int, text: str, color: str) -> None:
+    x, y = POS[node]
+    dy = 0.245 if y > 0.5 else -0.245
+    ax.text(x, y + dy, text, ha="center", va="center", fontsize=9.5, fontweight="bold",
+            color="white", zorder=6, bbox=dict(boxstyle="round,pad=0.25", fc=color, ec="none"))
+
+
+def _arrow2(fig, ax_a, ax_b, text: str, glyph: str = "→") -> None:
+    """Arrow + label centred in the gap between two neighbouring panels, level with the depot."""
+    xm = (ax_a.get_position().x1 + ax_b.get_position().x0) / 2
+    ym = fig.transFigure.inverted().transform(ax_a.transData.transform(POS[DEPOT]))[1]
+    fig.text(xm, ym, glyph, ha="center", va="center", fontsize=30, color=C_TEXT)
+    fig.text(xm, ym + 0.085, text, ha="center", va="bottom", fontsize=FS_ARROW, color="#555555")
+
+
+def _shortest_paths(r: dict, start_bits: list) -> tuple[int, dict, dict]:
+    bitmat, adj = r["_bitmat"], r["_adj"]
+    b0 = next(i for i in range(len(bitmat)) if [int(t) for t in bitmat[i]] == start_bits)
+    par, dep, qu = {b0: None}, {b0: 0}, deque([b0])
+    while qu:
+        u = qu.popleft()
+        for w in adj[u]:
+            if w not in par:
+                par[w], dep[w] = u, dep[u] + 1
+                qu.append(w)
+    return b0, par, dep
+
+
+def _vector_path(r: dict, par: dict, b: int) -> list:
+    masks = [sum(1 << q for q in qs) for _, qs, _ in r["_terms"]]
+    path, b_ = [], b
+    while par[b_] is not None:
+        path.append(masks.index(par[b_] ^ b_) + 1); b_ = par[b_]
+    path.reverse()
+    return path
+
+
+def _e1_route_panel(ax, assignment, title, caption, moved=()):
+    route = _route_from_state("|".join("".join(map(str, assignment[i * N:(i + 1) * N])) for i in range(N)))
+    _draw_nodes(ax)
+    _draw_route(ax, route)
+    for p_, d in enumerate(route):
+        _badge2(ax, d, f"p{p_ + 1}", C_VV if d in moved else "#666666")
+    names = " → ".join(NODES[i] for i in (DEPOT, *route, DEPOT))
+    _panel2(ax, title, names, note=caption)
+    return route
+
+
+def _sel_panel(ax, name, x, title, caption, colour=None, weights=False, note_colour=None):
+    problem = PROBLEMS[name]
+    d, route = problem.evaluate(x)
+    _draw_nodes(ax, set(route))
+    if route:
+        _draw_route(ax, route)
+    if weights:
+        for k in range(1, N + 1):
+            _badge2(ax, k, f"w = {WEIGHT[k]}", "#666666")
+    sel = [NODES[i + 1] for i, v in enumerate(x) if v]
+    if route:
+        line1 = " → ".join(NODES[i] for i in (DEPOT, *route, DEPOT))
+    else:
+        line1 = "nothing selected"
+    if name == "E3":
+        coeffs = problem.constraints[0].coeffs
+        total = sum(c * v for c, v in zip(coeffs, x))
+        terms = [str(c) for c, v in zip(coeffs, x) if v]
+        expr = f"{' + '.join(terms)} = {total}" if len(terms) > 1 else f"{total}"
+        line1 += f"  ·  weight {expr} {'≥' if total >= 4 else '<'} 4"
+    else:
+        line1 += f"  ·  selected {', '.join(sel)}"
+    _panel2(ax, title, line1, colour, note=caption, note_colour=note_colour)
+    return d
 
 
 def draw(name: str, r: dict, ex: dict) -> Path:
-    problem = PROBLEMS[name]
-    # E1 from the authors' initial state: three equal route panels (optimum | initial -> after), no summary box
-    three = name == "E1" and ex.get("start") == "initial"
-    four = name != "E1" and ex.get("start") == "initial"
-    leak_example = four and name == "E3" and r["reachability"]["invalid_assignments_reachable"] > 0
-    with_summary = not three and not leak_example
-    if three or leak_example:
-        # equal route panels, no summary box: E1 = optimum | initial -> best ; E3 = optimum | initial -> invalid -> best
-        ncol = 4 if leak_example else 3
-        fig = plt.figure(figsize=(14.5 if leak_example else 11.0, 4.6), facecolor="white")
-        gs = fig.add_gridspec(1, ncol, width_ratios=[1] * ncol, wspace=0.08,
-                              left=0.02, right=0.99, top=0.78, bottom=0.03)   # room for the two subtitle lines
-        axes = [fig.add_subplot(gs[0, k]) for k in range(ncol)]
-    elif four:
-        fig = plt.figure(figsize=(15.0, 4.6), facecolor="white")
-        gs = fig.add_gridspec(1, 4, width_ratios=[1, 1, 1, 1.3], wspace=0.12,
-                              left=0.02, right=0.99, top=0.75, bottom=0.03)   # room for the three subtitle lines
-        axes = [fig.add_subplot(gs[0, k]) for k in range(4)]
-    else:
-        fig, axes = _figure()
-    pax = axes[1:] if (three or four) else axes   # panels holding the before -> after pair
-    before, after = ex["before_assignment"], ex["after_assignment"]
-    ok_a = ex["after_valid"]
-    d_before, route_b = problem.evaluate(before)
-
-    if name == "E1":
-        if three:
-            rc = r["reachability"]
-            opt = tuple(rc["optimal_assignments"][0])
-            d_opt, _ = problem.evaluate(opt)
-            route_o = _route_from_state("|".join("".join(map(str, opt[i * N:(i + 1) * N])) for i in range(N)))
-            ax = axes[0]
-            _draw_nodes(ax)
-            _draw_route(ax, route_o)
-            for p_, d in enumerate(route_o):
-                _badge(ax, d, f"p{p_ + 1}", "#666666")
-            names_o = " → ".join(NODES[i] for i in (DEPOT, *route_o, DEPOT))
-            _panel(ax, f"Optimal Delivery Route ({d_opt:g} km)",
-                   f"{names_o}\nevery destination once · every position once")
-        route_b = _route_from_state("|".join("".join(map(str, before[i * N:(i + 1) * N])) for i in range(N)))
-        pos_b = {d: p + 1 for p, d in enumerate(route_b)}
-        ax = pax[0]
-        _draw_nodes(ax)
-        _draw_route(ax, route_b)
-        for d, p in pos_b.items():
-            _badge(ax, d, f"p{p}", "#666666")
-        names = " → ".join(NODES[i] for i in (DEPOT, *route_b, DEPOT))
-        if ex.get("start") == "initial":
-            _panel(ax, f"Initial Feasible Route ({d_before:g} km)",
-                   f"{names}\ninitial state from get_feasible_solution()")
-        else:
-            _panel(ax, f"Optimal Delivery Route ({d_before:g} km)",
-                   f"{names}\nevery destination once · every position once")
-        ax = pax[1]
-        _draw_nodes(ax)
-        changed = [i // N + 1 for i in ex["qubits"]]
-        changed = sorted(set(changed))
-        if three:
-            br = ex["best_reachable"]
-            best_x = tuple(br["assignment"])
-            d_best, _ = problem.evaluate(best_x)
-            route_best = _route_from_state("|".join("".join(map(str, best_x[i * N:(i + 1) * N])) for i in range(N)))
-            pos_best = {d: p + 1 for p, d in enumerate(route_best)}
-            moved = sorted(d for d in pos_b if pos_b[d] != pos_best[d])
-            _draw_route(ax, route_best)
-            for d, p in pos_best.items():
-                _badge(ax, d, f"p{p}", C_VV if d in moved else "#666666")
-            names_best = " → ".join(NODES[i] for i in (DEPOT, *route_best, DEPOT))
-            steps = ", ".join(f"vector {m['vector_number']}" for m in br["path"])
-            _panel(ax, f"Best Reachable Route ({d_best:g} km)",
-                   f"{names_best}  ·  {d_best:g} km  ·  valid\n"
-                   f"best of the {r['reachability']['valid_assignments_reachable']} reachable routes "
-                   f"({br['n_moves']} moves: {steps})\nglobal optimum {r['reachability']['optimal_value']:g} km not reachable")
-            move = f"{br['n_moves']} moves"
-        elif ok_a:
-            d_after, route_a = problem.evaluate(after)
-            route_a = _route_from_state("|".join("".join(map(str, after[i * N:(i + 1) * N])) for i in range(N)))
-            d_after = problem.evaluate(after)[0]
-            _draw_route(ax, route_a)
-            pos_a = {d: p + 1 for p, d in enumerate(route_a)}
-            for d, p in pos_a.items():
-                _badge(ax, d, f"p{p}", C_VV if d in changed else "#666666")
-            for d in changed:
-                _ring(ax, d, C_VV)
-            title = f"after one driver move (vector {ex['vector_number']}): {' ↔ '.join(NODES[d] for d in changed)} swap positions"
-            names_a = " → ".join(NODES[i] for i in (DEPOT, *route_a, DEPOT))
-            cap = f"{names_a}  ·  {d_after:g} km  ·  valid\nthe move exchanges two positions: every row and column stays one-hot"
-        else:
-            _draw_route(ax, route_b)
-            for d in changed:
-                _ring(ax, d, C_VI)
-            title = "after one driver move: invalid"
-            cap = "constraint violated"
-        if not three:
-            _panel(ax, title, cap)
-            move = f"Driver term\n{_term_label(r, ex)}"
-    else:
-        cap_b, _ = _selection_caption(name, before)
-        cap_a, _ = _selection_caption(name, after)
-        if four:
-            opt = tuple(r["reachability"]["optimal_assignments"][0])
-            d_opt, route_o = problem.evaluate(opt)
-            cap_o, _ = _selection_caption(name, opt)
-            ax = axes[0]
-            _draw_nodes(ax, set(route_o))
-            _draw_route(ax, route_o)
-            if name == "E3":
-                for d in range(1, N + 1):
-                    _badge(ax, d, f"w = {WEIGHT[d]}", "#666666")
-            names_o = " → ".join(NODES[i] for i in (DEPOT, *route_o, DEPOT))
-            _panel(ax, f"Optimal Delivery Route ({d_opt:g} km)", f"{names_o}\n{cap_o}\nclassical optimum")
-        ax = pax[0]
-        _draw_nodes(ax, set(route_b))
-        _draw_route(ax, route_b)
-        if name == "E3":
-            for d in range(1, N + 1):
-                _badge(ax, d, f"w = {WEIGHT[d]}", "#666666")
-        names = " → ".join(NODES[i] for i in (DEPOT, *route_b, DEPOT))
-        if ex.get("start") == "initial":
-            _panel(ax, f"Initial Feasible Route ({d_before:g} km)",
-                   f"{names}\n{cap_b}\ninitial state from get_feasible_solution()")
-        else:
-            _panel(ax, f"Optimal Delivery Route ({d_before:g} km)", f"{names}\n{cap_b}")
-        ax = pax[1]
-        if leak_example:
-            # example invalid selection reached by the driver from the initial state
-            # (lowest weight first, then fewest moves)
-            bitmat, n_orig, adj = r["_bitmat"], r["_n_orig"], r["_adj"]
-            coeffs = problem.constraints[0].coeffs
-            init_bits = [int(t) for t in ex["before"]]
-            b_init = next(i for i in range(len(bitmat)) if [int(t) for t in bitmat[i]] == init_bits)
-            par, dep, qu = {b_init: None}, {b_init: 0}, deque([b_init])
-            while qu:
-                u = qu.popleft()
-                for w in adj[u]:
-                    if w not in par:
-                        par[w], dep[w] = u, dep[u] + 1
-                        qu.append(w)
-            invalid = [b for b in par if not problem.is_feasible(tuple(int(t) for t in bitmat[b, :n_orig]))]
-            b_leak = min(invalid, key=lambda b: (sum(c * t for c, t in zip(coeffs, bitmat[b, :n_orig])), dep[b], b))
-            masks = [sum(1 << q for q in qs) for _, qs, _ in r["_terms"]]
-            x_leak = tuple(int(t) for t in bitmat[b_leak, :n_orig])
-            w_leak = sum(c * t for c, t in zip(coeffs, x_leak))
-            n_lk = dep[b_leak]
-            _draw_nodes(ax, {i + 1 for i, t in enumerate(x_leak) if t})
-            for d in range(1, N + 1):
-                _badge(ax, d, f"w = {WEIGHT[d]}", "#666666")
-            sel = ", ".join(NODES[i + 1] for i, t in enumerate(x_leak) if t) or "nothing selected"
-            _panel(ax, "Reachable Invalid Selection",
-                   f"{sel}  ·  weight {w_leak:g} < 4  ·  invalid\n"
-                   f"reached from the initial route in {n_lk} move{'s' if n_lk != 1 else ''}")
-            move = f"{n_lk} move{'s' if n_lk != 1 else ''}"
-            # fourth panel: the best route, reached from the invalid selection by the shortest chain of moves
-            br = ex["best_reachable"]
-            best_x = tuple(br["assignment"])
-            par1, dep1, qu = {b_leak: None}, {b_leak: 0}, deque([b_leak])
-            while qu:
-                u = qu.popleft()
-                for w in adj[u]:
-                    if w not in par1:
-                        par1[w], dep1[w] = u, dep1[u] + 1
-                        qu.append(w)
-            b_best = min((b for b in par1 if tuple(int(t) for t in bitmat[b, :n_orig]) == best_x),
-                         key=lambda b: (dep1[b], b))
-            p_best, b_ = [], b_best
-            while par1[b_] is not None:
-                p_best.append(masks.index(par1[b_] ^ b_) + 1); b_ = par1[b_]
-            p_best.reverse()
-            n_b = len(p_best)
-            d_best, route_best = problem.evaluate(best_x)
-            cap_best, _ = _selection_caption(name, best_x)
-            ax4 = axes[3]
-            _draw_nodes(ax4, set(route_best))
-            _draw_route(ax4, route_best)
-            for d in range(1, N + 1):
-                _badge(ax4, d, f"w = {WEIGHT[d]}", "#666666")
-            names_best = " → ".join(NODES[i] for i in (DEPOT, *route_best, DEPOT))
-            added_b = [i + 1 for i in range(N) if best_x[i] and not x_leak[i]]
-            is_opt = d_best == r["reachability"]["optimal_value"]
-            A = np.asarray(r["lin_constr_mtx"])
-            eq_ok = bool(np.all(bitmat[b_best] @ A[:, :-1].T == A[:, -1]))
-            _panel(ax4, f"Best Reachable Route ({d_best:g} km)",
-                   f"{names_best}\n{cap_best}\n"
-                   f"reached in {n_b} move{'s' if n_b != 1 else ''}"
-                   + (f" · vector {p_best[0]} adds {' and '.join(NODES[d] for d in added_b)} together" if n_b == 1 else "")
-                   + ("\nsame as the optimal route" if is_opt else
-                      f"\noptimal route ({r['reachability']['optimal_value']:g} km) not reachable")
-                   + ("\noriginal selection reached, but with incorrect slack bits\n"
-                      "(expanded equality A·x = b not satisfied)" if not eq_ok else
-                      "\nexpanded equality A·x = b satisfied"))
-            ax4.texts[-1].set_y(-0.53)   # six-line caption: keep clear of the weight badges
-            # any reachable state with the best original selection AND correct slack bits?
-            A_ = A[:, :-1]
-            slack_ok = any(tuple(int(t) for t in bitmat[b, :n_orig]) == best_x
-                           and bool(np.all(bitmat[b] @ A_.T == A[:, -1])) for b in r["_seq_support"])
-            r["_figure_slack_ok"] = slack_ok
-            # the drawn move chains must be realisable inside the authors' kept operator sequence
-            p_leak, b_ = [], b_leak
-            while par[b_] is not None:
-                p_leak.append(masks.index(par[b_] ^ b_) + 1); b_ = par[b_]
-            p_leak.reverse()
-            r["_figure_paths"] = {"initial_to_invalid": p_leak, "invalid_to_best": p_best}
-            _move_arrow(fig, axes[2:4], f"{n_b} move{'s' if n_b != 1 else ''}")
-        elif four:
-            # best route reachable from the initial state (same panel as E1)
-            br = ex["best_reachable"]
-            best_x = tuple(br["assignment"])
-            d_best, route_best = problem.evaluate(best_x)
-            cap_best, _ = _selection_caption(name, best_x)
-            _draw_nodes(ax, set(route_best))
-            _draw_route(ax, route_best)
-            names_best = " → ".join(NODES[i] for i in (DEPOT, *route_best, DEPOT))
-            is_opt = d_best == r["reachability"]["optimal_value"]
-            n_mv = f"{br['n_moves']} move{'s' if br['n_moves'] != 1 else ''}"
-            _panel(ax, f"Best Reachable Route ({d_best:g} km)",
-                   f"{names_best}\n{cap_best}\n"
-                   + (f"reached from the initial route in {n_mv}\nsame as the optimal route"
-                      if is_opt else
-                      f"reached from the initial route in {n_mv}\noptimal route "
-                      f"({r['reachability']['optimal_value']:g} km) not reachable"))
-            move = f"{br['n_moves']} move{'s' if br['n_moves'] != 1 else ''}"
-        visited_a = {i + 1 for i, v in enumerate(after) if v}
-        removed = [i + 1 for i in range(N) if before[i] and not after[i]]
-        added = [i + 1 for i in range(N) if after[i] and not before[i]]
-        if four:
-            pass
-        elif ok_a:
-            _draw_nodes(ax, visited_a)
-            d_after, route_a = problem.evaluate(after)
-            _draw_route(ax, route_a)
-            for d in added:
-                _highlight(ax, d, f"{', '.join(NODES[x] for x in removed)} replaced by {NODES[d]}\n"
-                           f"— still valid\n({sum(after)} selected)", C_VV,
-                           dx=1.1 if POS[d][0] < 0.5 else -1.1, dy=0.5 - POS[d][1])
-            is_opt = d_after == r["reachability"]["optimal_value"]
-            if ex.get("start") == "initial":
-                tail = (f"one driver operation (vector {ex['vector_number']})\nverified transition, not a measured result"
-                        + (f"\nnew route {d_after:g} km = classical optimum" if is_opt else f"\nnew route {d_after:g} km"))
-                title = (f"after vector {ex['vector_number']}: {', '.join(NODES[x] for x in removed)} → "
-                         f"{', '.join(NODES[d] for d in added)}" + (" (optimal)" if is_opt else ""))
-            else:
-                tail = f"one selected ↔ one unselected destination  ·  new route {d_after:g} km"
-                title = f"after one driver move: {' ,'.join(NODES[x] for x in removed)} → {', '.join(NODES[d] for d in added)}"
-        else:
-            _draw_nodes(ax, visited_a)
-            kept = [i + 1 for i in range(N) if before[i] and after[i]]
-            for keep in kept:
-                (xa, ya), (xb, yb) = POS[DEPOT], POS[keep]
-                ax.plot([xa, xb], [ya, yb], color=C_ROUTE, lw=3.2, zorder=2.2, solid_capstyle="round")
-                _edge_label(ax, (xa + xb) / 2, (ya + yb) / 2, f"{DISTANCE[DEPOT][keep]} km", C_ROUTE, bold=True)
-            for d in removed:
-                _ring(ax, d, C_VI)
-            for d in added:
-                _ring(ax, d, C_VI)
-                (xa, ya), (xb, yb) = POS[DEPOT], POS[d]
-                ax.plot([xa, xb], [ya, yb], color=C_VI_LIGHT, lw=2.4, ls=(0, (5, 3)), zorder=2.5)
-            what = (f"{', '.join(NODES[x] for x in removed)} removed" if removed else "") + \
-                   (" · " if removed and added else "") + \
-                   (f"{', '.join(NODES[x] for x in added)} added" if added else "")
-            tgt = removed[0] if removed else added[0]
-            weight_after = sum(c * v for c, v in zip(problem.constraints[0].coeffs, after))
-            _highlight(ax, tgt, f"{what}\n— Invalid (weight {weight_after} < 4)", C_VI, dx=0.5 if POS[tgt][0] < 0.5 else -0.5, dy=0.0)
-            tail = (f"vector {ex['vector_number']} flips both bits together and breaks the weighted sum\n"
-                    "verified transition, not a QAOA simulation result")
-            title = f"after vector {ex['vector_number']}: " + what
-        if four:
-            pass
-        elif name == "E3":
-            for d in range(1, N + 1):
-                _badge(ax, d, f"w = {WEIGHT[d]}", C_VI if (not ok_a and d in removed + added) else "#666666")
-            slack_b = "".join(map(str, ex["before"][N:]))
-            slack_a = "".join(map(str, ex["after"][N:]))
-            cap_a += f"  ·  slack bits {slack_b} → {slack_a}\n{tail}"
-            _panel(ax, title, cap_a)
-            move = f"Driver term\n{_term_label(r, ex)}"
-        else:
-            cap_a += f"\n{tail}"
-            _panel(ax, title, cap_a)
-            move = f"Driver term\n{_term_label(r, ex)}"
-    _move_arrow(fig, pax, move)
-
-    rc, t = r["reachability"], r["transitions_original_constraints"]
-    preserved = t["valid_invalid"] == 0
-    n_terms, n_sl = r["driver"]["n_terms"], r["n_slack_variables"]
-    comps = r.get("feasible_components", {})
-    sizes = [c["valid_assignments"] for c in comps.get("components", [])]
-    comp_text = (f"{len(sizes)} groups of {sizes[0]}" if sizes and len(set(sizes)) == 1
-                 else " + ".join(map(str, sizes)))
-    init_comp = [c for c in comps.get("components", []) if c["contains_initial_state"]]
-    best_reach = init_comp[0]["best_value"] if init_comp else None
-    cls_label = DISPLAY_CLASS.get(name, CLASS_LABEL[r["classification"]].replace("-", "-\n"))
-    rows = [
-        ("Experiment", f"{name} ({r['constraint_type']})", C_TEXT),
-        ("Driver", f"Rasengan, {n_terms} terms" + (f", {n_sl} slack qubits" if n_sl else ""), C_TEXT),
-        ("Constraint", CONSTRAINT_TEXT.get(name, "every row = 1 · every column = 1").replace(" ≥", "\n≥"), C_TEXT),
-        ("Constraint preserved", "Preserved" if preserved else "Not preserved", C_VV if preserved else C_VI),
-        ("Valid solutions reachable", f"{rc['valid_assignments_reachable']} / {r['distinct_valid_assignments']}", C_TEXT),
-        ("Optimal solution reachable", "Yes" if rc["optimum_reachable"] else "No", C_TEXT),
-        ("Driver classification", cls_label, C_VV if r["classification"] == "SUPPORTED" else C_OPT),
-    ]
-    if name == "E2":
-        sq = r["authors_sequence"]
-        kept = sq["support_after_kept_sequence"]
-        pi4 = sq["support_after_kept_sequence_at_t_pi4"]
-        rows = [
-            ("Null-space basis vectors", f"{n_terms}", C_TEXT),
-            ("Driver operations after pruning", f"{sq['operators_kept']}  ({_kept_sequence_text(sq['kept_operator_terms'], n_terms)})", C_TEXT),
-            ("Constraint preservation", "Preserved" if preserved else "Not preserved", C_VV if preserved else C_VI),
-            ("Valid selections reachable", f"{kept['valid_assignments']} / {r['distinct_valid_assignments']}  (free parameters)", C_TEXT),
-            ("Nonzero amplitude at π/4", f"{pi4['valid_assignments']} / {r['distinct_valid_assignments']}  (cancellation)", C_TEXT),
-            ("Initial distance", f"{ex['before_value']:g} km", C_TEXT),
-            ("Best reachable distance", f"{kept['best_value']:g} km", C_TEXT),
-            ("Classical optimum", f"{rc['optimal_value']:g} km", C_TEXT),
-            ("Classification", CLASS_LABEL[r["classification"]], C_VV if r["classification"] == "SUPPORTED" else C_OPT),
-        ]
-    if name == "E3":
-        n_inv = 2 ** r["n_original_variables"] - r["distinct_valid_assignments"]
-        rows = [
-            ("Transition terms", f"{n_terms}", C_TEXT),
-            ("Slack qubits", f"{n_sl}", C_TEXT),
-            ("Valid selections reachable", f"{rc['valid_assignments_reachable']} / {r['distinct_valid_assignments']}"
-                                           f"\n(incl. optimum {rc['optimal_value']:g} km)", C_VV),
-            ("Invalid selections reachable", f"{rc['invalid_assignments_reachable']} / {n_inv}", C_VI),
-            ("Inequality preserved", "No" if not preserved else "Yes", C_VI if not preserved else C_VV),
-            ("Conclusion", cls_label.replace("inequality not preserved", "inequality\nnot preserved"), C_OPT),
-        ]
-    if name == "E1":
-        rows = [
-            ("Experiment", f"{name} ({r['constraint_type']})", C_TEXT),
-            ("Transition terms", f"{n_terms}", C_TEXT),
-            ("Constraint preservation", "Preserved" if preserved else "Not preserved", C_VV if preserved else C_VI),
-            ("Valid routes", f"{r['distinct_valid_assignments']}", C_TEXT),
-            ("Reachable from initial state", f"{rc['valid_assignments_reachable']} / {r['distinct_valid_assignments']}", C_TEXT),
-            ("Connected components", comp_text, C_TEXT),
-            ("Best reachable distance", f"{best_reach:g} km", C_TEXT),
-            ("Classical optimum", f"{rc['optimal_value']:g} km", C_TEXT),
-            ("Global optimum reachable", "Yes" if rc["optimum_reachable"] else "No", C_TEXT),
-            ("Driver classification", cls_label, C_VV if r["classification"] == "SUPPORTED" else C_OPT),
-        ]
-    reason = REASON[name] if name in REASON and name not in ("E2", "E3") else ""
-    if with_summary:
-        _summary(axes[-1], rows, reason, xv_override=0.555 if name == "E3" else None)
-    if name in DISPLAY_CLASS:
-        fig.suptitle(f"Rasengan: {name} {TITLE_TYPE.get(name, r['constraint_type'])} Verification : "
-                     f"{cls_label.replace(chr(10), ' ')}",
-                     fontsize=13, fontweight="bold", color=C_TEXT, y=0.98)
-    else:
-        fig.suptitle(f"Rasengan (transition-Hamiltonian driver) constraint support: {r['constraint_type']} constraint   "
-                     f"[{cls_label.replace(chr(10), ' ')}]", fontsize=13, fontweight="bold", color=C_TEXT, y=0.98)
-    _pruning_subtitle(fig, r, ex, r.get("_figure_slack_ok"))
+    """Presentation figure: route diagrams only, one-line subtitle, short captions.
+    E1 / E2: optimum | initial -> best reachable.  E3: optimum | invalid <- initial -> best.
+    All numbers come from the verification record; the drawn move chains are checked to be
+    realisable inside the authors' kept operator sequence."""
+    problem, rc = PROBLEMS[name], r["reachability"]
     kept_seq = r["authors_sequence"]["kept_operator_terms"]
-    paths = dict(r.get("_figure_paths", {}))
-    if "best_reachable" in ex and name != "E3":
-        paths["initial_to_best"] = [mv["vector_number"] for mv in ex["best_reachable"]["path"]]
+    sq_kept = r["authors_sequence"]["support_after_kept_sequence"]
+    ncol = 4 if name == "E3" else 3
+    fig = plt.figure(figsize=(4.4 * ncol + 0.6, 5.2), facecolor="white")
+    gs = fig.add_gridspec(1, ncol, wspace=0.10, left=0.02, right=0.98, top=0.79, bottom=0.03)
+    axes = [fig.add_subplot(gs[0, k]) for k in range(ncol)]
+    opt = tuple(rc["optimal_assignments"][0])
+    init = tuple(ex["before_assignment"])
+    br = ex["best_reachable"]
+    best = tuple(br["assignment"])
+    d_opt, d_init, d_best = (problem.evaluate(v)[0] for v in (opt, init, best))
+    paths = {"initial_to_best": [mv["vector_number"] for mv in br["path"]]}
+    n_best = br["n_moves"]
+    assert d_best == sq_kept["best_value"] and d_opt == rc["optimal_value"]
+
+    if name == "E1":
+        _e1_route_panel(axes[0], opt, f"Optimal Delivery Route ({d_opt:g} km)", "classical optimum")
+        route_i = _e1_route_panel(axes[1], init, f"Initial Feasible Route ({d_init:g} km)", "")
+        pos_i = {d: p for p, d in enumerate(route_i)}
+        route_b = _route_from_state("|".join("".join(map(str, best[i * N:(i + 1) * N])) for i in range(N)))
+        moved = [d for p, d in enumerate(route_b) if pos_i[d] != p]
+        _e1_route_panel(axes[2], best, f"Best Reachable Route ({d_best:g} km)",
+                        f"optimum {d_opt:g} km not reachable" if not sq_kept["optimum_reachable"] else "same as the optimum",
+                        moved)
+        _arrow2(fig, axes[1], axes[2], f"{n_best} moves")
+    elif name == "E2":
+        _sel_panel(axes[0], name, opt, f"Optimal Delivery Route ({d_opt:g} km)", "classical optimum")
+        _sel_panel(axes[1], name, init, f"Initial Feasible Route ({d_init:g} km)", "")
+        _sel_panel(axes[2], name, best, f"Best Reachable Route ({d_best:g} km)",
+                   "same as the optimal route" if d_best == d_opt else f"optimum {d_opt:g} km not reachable")
+        _arrow2(fig, axes[1], axes[2], f"{n_best} move{'s' if n_best != 1 else ''}")
+    else:
+        # invalid selection reachable from the initial state (lowest weight, then fewest moves)
+        bitmat, n_orig = r["_bitmat"], r["_n_orig"]
+        coeffs = problem.constraints[0].coeffs
+        b0, par, dep = _shortest_paths(r, [int(t) for t in ex["before"]])
+        invalid = [b for b in par if not problem.is_feasible(tuple(int(t) for t in bitmat[b, :n_orig]))]
+        b_leak = min(invalid, key=lambda b: (sum(c * t for c, t in zip(coeffs, bitmat[b, :n_orig])), dep[b], b))
+        x_leak = tuple(int(t) for t in bitmat[b_leak, :n_orig])
+        n_leak = dep[b_leak]
+        paths["initial_to_invalid"] = _vector_path(r, par, b_leak)
+        # is any reachable copy of the best selection carrying correct slack bits?
+        A = np.asarray(r["lin_constr_mtx"])
+        slack_ok = any(tuple(int(t) for t in bitmat[b, :n_orig]) == best
+                       and bool(np.all(bitmat[b] @ A[:, :-1].T == A[:, -1])) for b in r["_seq_support"])
+        r["_figure_slack_ok"] = slack_ok
+        warn = ("" if slack_ok else f"{d_best:g} km selection reached, but slack bits are incorrect.")
+        _sel_panel(axes[0], name, opt, f"Optimal Delivery Route ({d_opt:g} km)", "classical optimum", weights=True)
+        _sel_panel(axes[1], name, x_leak, "Reachable Invalid Selection", "", C_VI, weights=True)
+        _sel_panel(axes[2], name, init, f"Initial Feasible Route ({d_init:g} km)", "", weights=True)
+        _sel_panel(axes[3], name, best, f"Best Reachable Route ({d_best:g} km)", warn, weights=True, note_colour=C_VI)
+        _arrow2(fig, axes[1], axes[2], f"{n_leak} moves", "←")
+        _arrow2(fig, axes[2], axes[3], f"{n_best} moves", "→")
     for label, path in paths.items():
         if not _is_subsequence(path, kept_seq):
             raise RuntimeError(f"{name}: drawn path {label} {path} is not realisable in the kept sequence {kept_seq}")
     r["_figure_paths"] = paths
+    cls_label = DISPLAY_CLASS[name].replace(chr(10), " ")
+    fig.suptitle(f"Rasengan: {name} {TITLE_TYPE.get(name, r['constraint_type'])} Verification : {cls_label}",
+                 fontsize=15, fontweight="bold", color=C_TEXT, y=0.985)
+    fig.text(0.5, 0.905, _subtitle(r), ha="center", va="center", fontsize=11.5, color="#555555")
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     out = FIG_DIR / f"{name}_rasengan_driver_route.png"
     fig.savefig(out, dpi=300, facecolor="white", bbox_inches="tight")
