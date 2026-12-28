@@ -1,0 +1,2452 @@
+{
+  "E2": {
+    "experiment": "E2",
+    "constraint_type": "Cardinality",
+    "n_original_variables": 4,
+    "n_slack_variables": 0,
+    "n_qubits": 4,
+    "constraints_rasengan": [
+      "1 * x_0 + 1 * x_1 + 1 * x_2 + 1 * x_3 == 2"
+    ],
+    "lin_constr_mtx": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0
+      ]
+    ],
+    "driver": {
+      "method": "null-space basis of A (find_basic_solution) -> greedy simplification (Algorithm 1, opt_mode[0]=1) -> transition Hamiltonian per vector",
+      "n_terms": 3,
+      "basis_vectors_original": [
+        [
+          -1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vectors": [
+        [
+          -1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "simplification_changed_basis": false,
+      "nonzeros_per_vector": [
+        2,
+        2,
+        2
+      ],
+      "terms": [
+        {
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "01",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "01",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "01",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        }
+      ],
+      "entries": [
+        -1.0,
+        1.0
+      ],
+      "entries_in_{-1,0,1}": true,
+      "circuit_check": [
+        {
+          "n_qubits": 2,
+          "pattern": "01",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 10
+        },
+        {
+          "n_qubits": 2,
+          "pattern": "01",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 10
+        },
+        {
+          "n_qubits": 2,
+          "pattern": "01",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 10
+        }
+      ]
+    },
+    "initial_state": {
+      "method": "first feasible basis state (get_feasible_solution)",
+      "bits": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "assignment": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "valid_original": true
+    },
+    "valid_states_original": 6,
+    "distinct_valid_assignments": 6,
+    "transitions_original_constraints": {
+      "valid_valid": 6,
+      "valid_invalid": 0,
+      "invalid_invalid": 6,
+      "total": 12
+    },
+    "transitions_slack_equality": {
+      "eq_eq": 6,
+      "eq_noneq": 0,
+      "noneq_noneq": 6
+    },
+    "reachability": {
+      "level": "unrestricted (BFS over the transition graph, any number of term applications)",
+      "states_reachable": 6,
+      "valid_assignments_reachable": 6,
+      "invalid_assignments_reachable": 0,
+      "optimal_value": 22.0,
+      "optimal_assignments": [
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "optimum_reachable": true
+    },
+    "feasible_components": {
+      "n_components": 1,
+      "components": [
+        {
+          "valid_assignments": 6,
+          "contains_initial_state": true,
+          "contains_optimum": true,
+          "best_value": 22.0
+        }
+      ]
+    },
+    "classification": "SUPPORTED",
+    "authors_sequence": {
+      "n_terms": 3,
+      "rounds_run": 3,
+      "operators_explored": 9,
+      "operator_terms": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "support_size_after_each_operator": [
+        1,
+        2,
+        3,
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "min_probability_in_support": [
+        1.0,
+        0.4999999999999999,
+        0.25,
+        0.12499999999999997,
+        0.06249999999999997,
+        0.03125000000000001,
+        0.06249999999999996,
+        0.007812500000000028,
+        0.007812500000000028
+      ],
+      "amplitude_cancellation_seen": true,
+      "kept_range": [
+        1,
+        5
+      ],
+      "operators_kept": 4,
+      "kept_operator_terms": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "support_after_kept_sequence_at_t_pi4": {
+        "states": 5,
+        "valid_assignments": 5,
+        "invalid_assignments": 0,
+        "optimum_reachable": true,
+        "best_value": 22.0
+      },
+      "support_after_kept_sequence": {
+        "states": 6,
+        "valid_assignments": 6,
+        "invalid_assignments": 0,
+        "optimum_reachable": true,
+        "best_value": 22.0,
+        "note": "kept operators with free parameters (no amplitude cancellation)"
+      },
+      "explorer_note": "authors sample each operator with 102400 DDSIM shots; here the exact state at t = pi/4 is used, so no basis state is missed"
+    },
+    "p1_single_pass": {
+      "support_size_after_each_term": [
+        1,
+        2,
+        3
+      ],
+      "exact_support_equals_set_support": true,
+      "support_after_one_pass": {
+        "states": 3,
+        "valid_assignments": 3,
+        "invalid_assignments": 0,
+        "optimum_reachable": true,
+        "best_value": 22.0
+      },
+      "note": "p = 1 here means one pass over the m transition terms (each applied once in the authors' order); RasenganSolver itself ignores num_layers and always uses m rounds"
+    },
+    "example": {
+      "start": "initial",
+      "best_reachable": {
+        "assignment": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "value": 22.0,
+        "n_moves": 1,
+        "path": [
+          {
+            "term_index": 2,
+            "vector_number": 3,
+            "from": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "to": [
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "term_index": 2,
+      "vector_number": 3,
+      "vector": [
+        -1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qubits": [
+        0,
+        3
+      ],
+      "before": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "after": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "before_assignment": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "after_assignment": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "before_valid": true,
+      "after_valid": true,
+      "before_value": 28.0,
+      "after_value": 22.0
+    },
+    "figure": "findings/verification/E2_rasengan_driver_route.png",
+    "figure_classification_label": "Constraint-preserving, full reachability"
+  },
+  "E1": {
+    "experiment": "E1",
+    "constraint_type": "One-Hot",
+    "n_original_variables": 16,
+    "n_slack_variables": 0,
+    "n_qubits": 16,
+    "constraints_rasengan": [
+      "1 * x_0 + 1 * x_1 + 1 * x_2 + 1 * x_3 == 1",
+      "1 * x_4 + 1 * x_5 + 1 * x_6 + 1 * x_7 == 1",
+      "1 * x_8 + 1 * x_9 + 1 * x_10 + 1 * x_11 == 1",
+      "1 * x_12 + 1 * x_13 + 1 * x_14 + 1 * x_15 == 1",
+      "1 * x_0 + 1 * x_4 + 1 * x_8 + 1 * x_12 == 1",
+      "1 * x_1 + 1 * x_5 + 1 * x_9 + 1 * x_13 == 1",
+      "1 * x_2 + 1 * x_6 + 1 * x_10 + 1 * x_14 == 1",
+      "1 * x_3 + 1 * x_7 + 1 * x_11 + 1 * x_15 == 1"
+    ],
+    "lin_constr_mtx": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "driver": {
+      "method": "null-space basis of A (find_basic_solution) -> greedy simplification (Algorithm 1, opt_mode[0]=1) -> transition Hamiltonian per vector",
+      "n_terms": 9,
+      "basis_vectors_original": [
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.0,
+          0.0,
+          -1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vectors": [
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.0,
+          0.0,
+          -1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "simplification_changed_basis": false,
+      "nonzeros_per_vector": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "terms": [
+        {
+          "qubits": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            1,
+            8,
+            9
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            2,
+            8,
+            10
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            3,
+            8,
+            11
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            1,
+            12,
+            13
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            2,
+            12,
+            14
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        },
+        {
+          "qubits": [
+            0,
+            3,
+            12,
+            15
+          ],
+          "pattern": "1001",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 2,
+          "valid_invalid": 0,
+          "preserves_original_constraint": true
+        }
+      ],
+      "entries": [
+        -1.0,
+        1.0
+      ],
+      "entries_in_{-1,0,1}": true,
+      "circuit_check": [
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        },
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        },
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        },
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        },
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        },
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        },
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        },
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        },
+        {
+          "n_qubits": 4,
+          "pattern": "1001",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.2887833992611187e-16,
+          "circuit_ok": true,
+          "depth_logical": 24,
+          "n_gates_logical": 30
+        }
+      ]
+    },
+    "initial_state": {
+      "method": "first feasible basis state (get_feasible_solution)",
+      "bits": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "assignment": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "valid_original": true
+    },
+    "valid_states_original": 24,
+    "distinct_valid_assignments": 24,
+    "transitions_original_constraints": {
+      "valid_valid": 18,
+      "valid_invalid": 0,
+      "invalid_invalid": 36846,
+      "total": 36864
+    },
+    "transitions_slack_equality": {
+      "eq_eq": 18,
+      "eq_noneq": 0,
+      "noneq_noneq": 36846
+    },
+    "reachability": {
+      "level": "unrestricted (BFS over the transition graph, any number of term applications)",
+      "states_reachable": 4,
+      "valid_assignments_reachable": 4,
+      "invalid_assignments_reachable": 0,
+      "optimal_value": 40.0,
+      "optimal_assignments": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "optimum_reachable": false
+    },
+    "feasible_components": {
+      "n_components": 6,
+      "components": [
+        {
+          "valid_assignments": 4,
+          "contains_initial_state": true,
+          "contains_optimum": false,
+          "best_value": 42.0
+        },
+        {
+          "valid_assignments": 4,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 42.0
+        },
+        {
+          "valid_assignments": 4,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 48.0
+        },
+        {
+          "valid_assignments": 4,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 48.0
+        },
+        {
+          "valid_assignments": 4,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 40.0
+        },
+        {
+          "valid_assignments": 4,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 40.0
+        }
+      ]
+    },
+    "classification": "UNSUPPORTED",
+    "authors_sequence": {
+      "n_terms": 9,
+      "rounds_run": 3,
+      "operators_explored": 27,
+      "operator_terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "support_size_after_each_operator": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "min_probability_in_support": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.4999999999999999,
+        0.4999999999999999,
+        0.2499999999999999,
+        0.2499999999999999,
+        0.12499999999999997,
+        0.12499999999999997,
+        0.12499999999999997,
+        0.12499999999999997,
+        0.12499999999999997,
+        0.06250000000000006,
+        0.06250000000000006,
+        0.031250000000000056,
+        0.031250000000000056,
+        0.015624999999999958,
+        0.015624999999999958,
+        0.015624999999999958,
+        0.015624999999999958,
+        0.015624999999999958,
+        0.007812500000000031
+      ],
+      "amplitude_cancellation_seen": false,
+      "kept_range": [
+        8,
+        13
+      ],
+      "operators_kept": 5,
+      "kept_operator_terms": [
+        9,
+        1,
+        2,
+        3,
+        4
+      ],
+      "support_after_kept_sequence_at_t_pi4": {
+        "states": 4,
+        "valid_assignments": 4,
+        "invalid_assignments": 0,
+        "optimum_reachable": false,
+        "best_value": 42.0
+      },
+      "support_after_kept_sequence": {
+        "states": 4,
+        "valid_assignments": 4,
+        "invalid_assignments": 0,
+        "optimum_reachable": false,
+        "best_value": 42.0,
+        "note": "kept operators with free parameters (no amplitude cancellation)"
+      },
+      "explorer_note": "authors sample each operator with 102400 DDSIM shots; here the exact state at t = pi/4 is used, so no basis state is missed"
+    },
+    "p1_single_pass": {
+      "support_size_after_each_term": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "exact_support_equals_set_support": true,
+      "support_after_one_pass": {
+        "states": 2,
+        "valid_assignments": 2,
+        "invalid_assignments": 0,
+        "optimum_reachable": false,
+        "best_value": 52.0
+      },
+      "note": "p = 1 here means one pass over the m transition terms (each applied once in the authors' order); RasenganSolver itself ignores num_layers and always uses m rounds"
+    },
+    "example": {
+      "start": "initial",
+      "best_reachable": {
+        "assignment": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "value": 42.0,
+        "n_moves": 2,
+        "path": [
+          {
+            "term_index": 8,
+            "vector_number": 9,
+            "from": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "term_index": 3,
+            "vector_number": 4,
+            "from": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "term_index": 8,
+      "vector_number": 9,
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qubits": [
+        0,
+        3,
+        12,
+        15
+      ],
+      "before": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "before_assignment": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "after_assignment": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "before_valid": true,
+      "after_valid": true,
+      "before_value": 58.0,
+      "after_value": 52.0
+    },
+    "figure": "findings/verification/E1_rasengan_driver_route.png",
+    "figure_classification_label": "Constraint-preserving, limited reachability"
+  },
+  "E3": {
+    "experiment": "E3",
+    "constraint_type": "Weighted Inequality",
+    "n_original_variables": 4,
+    "n_slack_variables": 4,
+    "n_qubits": 8,
+    "constraints_rasengan": [
+      "1 * x_0 + 2 * x_1 + 3 * x_2 + 2 * x_3 + -1 * slk_0_0 + -1 * slk_0_1 + -1 * slk_0_2 + -1 * slk_0_3 == 4"
+    ],
+    "lin_constr_mtx": [
+      [
+        1.0,
+        2.0,
+        3.0,
+        2.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        4.0
+      ]
+    ],
+    "driver": {
+      "method": "null-space basis of A (find_basic_solution) -> greedy simplification (Algorithm 1, opt_mode[0]=1) -> transition Hamiltonian per vector",
+      "n_terms": 7,
+      "basis_vectors_original": [
+        [
+          -2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -3.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vectors": [
+        [
+          -2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -3.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "simplification_changed_basis": false,
+      "nonzeros_per_vector": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "terms": [
+        {
+          "qubits": [
+            0,
+            1
+          ],
+          "pattern": "11",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 16,
+          "valid_invalid": 32,
+          "preserves_original_constraint": false
+        },
+        {
+          "qubits": [
+            0,
+            2
+          ],
+          "pattern": "11",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 16,
+          "valid_invalid": 48,
+          "preserves_original_constraint": false
+        },
+        {
+          "qubits": [
+            0,
+            3
+          ],
+          "pattern": "11",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 16,
+          "valid_invalid": 32,
+          "preserves_original_constraint": false
+        },
+        {
+          "qubits": [
+            0,
+            4
+          ],
+          "pattern": "11",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 32,
+          "valid_invalid": 8,
+          "preserves_original_constraint": false
+        },
+        {
+          "qubits": [
+            0,
+            5
+          ],
+          "pattern": "11",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 32,
+          "valid_invalid": 8,
+          "preserves_original_constraint": false
+        },
+        {
+          "qubits": [
+            0,
+            6
+          ],
+          "pattern": "11",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 32,
+          "valid_invalid": 8,
+          "preserves_original_constraint": false
+        },
+        {
+          "qubits": [
+            0,
+            7
+          ],
+          "pattern": "11",
+          "A_dot_v_is_zero": true,
+          "valid_valid": 32,
+          "valid_invalid": 8,
+          "preserves_original_constraint": false
+        }
+      ],
+      "entries": [
+        -3.0,
+        -2.0,
+        1.0
+      ],
+      "entries_in_{-1,0,1}": false,
+      "circuit_check": [
+        {
+          "n_qubits": 2,
+          "pattern": "11",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 12
+        },
+        {
+          "n_qubits": 2,
+          "pattern": "11",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 12
+        },
+        {
+          "n_qubits": 2,
+          "pattern": "11",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 12
+        },
+        {
+          "n_qubits": 2,
+          "pattern": "11",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 12
+        },
+        {
+          "n_qubits": 2,
+          "pattern": "11",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 12
+        },
+        {
+          "n_qubits": 2,
+          "pattern": "11",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 12
+        },
+        {
+          "n_qubits": 2,
+          "pattern": "11",
+          "ancilla_leak": 0.0,
+          "max_abs_error_vs_exp(-i theta H)": 2.220446049250313e-16,
+          "circuit_ok": true,
+          "depth_logical": 10,
+          "n_gates_logical": 12
+        }
+      ]
+    },
+    "initial_state": {
+      "method": "first feasible basis state (get_feasible_solution)",
+      "bits": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "assignment": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "valid_original": true
+    },
+    "valid_states_original": 144,
+    "distinct_valid_assignments": 9,
+    "transitions_original_constraints": {
+      "valid_valid": 176,
+      "valid_invalid": 144,
+      "invalid_invalid": 128,
+      "total": 448
+    },
+    "transitions_slack_equality": {
+      "eq_eq": 32,
+      "eq_noneq": 45,
+      "noneq_noneq": 371
+    },
+    "reachability": {
+      "level": "unrestricted (BFS over the transition graph, any number of term applications)",
+      "states_reachable": 70,
+      "valid_assignments_reachable": 9,
+      "invalid_assignments_reachable": 7,
+      "optimal_value": 22.0,
+      "optimal_assignments": [
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "optimum_reachable": true
+    },
+    "feasible_components": {
+      "n_components": 25,
+      "components": [
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 7,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 28.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 40.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 36.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 28.0
+        },
+        {
+          "valid_assignments": 8,
+          "contains_initial_state": true,
+          "contains_optimum": false,
+          "best_value": 28.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 8,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 28.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 8,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 28.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 5,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 28.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": true,
+          "best_value": 22.0
+        },
+        {
+          "valid_assignments": 1,
+          "contains_initial_state": false,
+          "contains_optimum": false,
+          "best_value": 40.0
+        }
+      ]
+    },
+    "classification": "PARTIAL",
+    "authors_sequence": {
+      "n_terms": 7,
+      "rounds_run": 4,
+      "operators_explored": 28,
+      "operator_terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "support_size_after_each_operator": [
+        2,
+        3,
+        4,
+        7,
+        10,
+        13,
+        23,
+        31,
+        31,
+        33,
+        46,
+        50,
+        45,
+        58,
+        61,
+        62,
+        64,
+        68,
+        67,
+        69,
+        70,
+        70,
+        69,
+        68,
+        69,
+        69,
+        69,
+        70
+      ],
+      "min_probability_in_support": [
+        0.4999999999999999,
+        0.2499999999999999,
+        0.12499999999999997,
+        0.06249999999999997,
+        0.031249999999999993,
+        0.015625,
+        0.007812499999999998,
+        0.00390625,
+        0.0019531250000000004,
+        0.0009765625000000009,
+        0.0009765625000000009,
+        0.0009765625000000004,
+        0.0004882812500000001,
+        0.0002441406250000013,
+        0.00012207031249999972,
+        0.00012207031249999974,
+        6.103515624999989e-05,
+        1.5258789062499892e-05,
+        1.5258789062500068e-05,
+        1.5258789062500068e-05,
+        7.629394531249663e-06,
+        3.814697265625141e-06,
+        3.814697265625141e-06,
+        8.58306884765628e-06,
+        5.960464477538927e-06,
+        2.336502075195237e-05,
+        1.3411045074462662e-05,
+        2.3841857910142697e-07
+      ],
+      "amplitude_cancellation_seen": true,
+      "kept_range": [
+        0,
+        21
+      ],
+      "operators_kept": 21,
+      "kept_operator_terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "support_after_kept_sequence_at_t_pi4": {
+        "states": 70,
+        "valid_assignments": 9,
+        "invalid_assignments": 7,
+        "optimum_reachable": true,
+        "best_value": 22.0
+      },
+      "support_after_kept_sequence": {
+        "states": 70,
+        "valid_assignments": 9,
+        "invalid_assignments": 7,
+        "optimum_reachable": true,
+        "best_value": 22.0,
+        "note": "kept operators with free parameters (no amplitude cancellation)"
+      },
+      "explorer_note": "authors sample each operator with 102400 DDSIM shots; here the exact state at t = pi/4 is used, so no basis state is missed"
+    },
+    "p1_single_pass": {
+      "support_size_after_each_term": [
+        2,
+        3,
+        4,
+        7,
+        10,
+        13,
+        23
+      ],
+      "exact_support_equals_set_support": true,
+      "support_after_one_pass": {
+        "states": 23,
+        "valid_assignments": 8,
+        "invalid_assignments": 0,
+        "optimum_reachable": false,
+        "best_value": 28.0
+      },
+      "note": "p = 1 here means one pass over the m transition terms (each applied once in the authors' order); RasenganSolver itself ignores num_layers and always uses m rounds"
+    },
+    "example": {
+      "start": "initial",
+      "best_reachable": {
+        "assignment": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "bits": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "value": 22.0,
+        "n_moves": 3,
+        "path": [
+          {
+            "term_index": 3,
+            "vector_number": 4,
+            "from": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "to": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "term_index": 2,
+            "vector_number": 3,
+            "from": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "to": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "term_index": 4,
+            "vector_number": 5,
+            "from": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "term_index": 3,
+      "vector_number": 4,
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qubits": [
+        0,
+        4
+      ],
+      "before": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "after": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "before_assignment": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "after_assignment": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "before_valid": true,
+      "after_valid": true,
+      "before_value": 28.0,
+      "after_value": 28.0
+    },
+    "figure": "findings/verification/E3_rasengan_driver_route.png",
+    "figure_classification_label": "Partial support \u2014 inequality not preserved"
+  }
+}
