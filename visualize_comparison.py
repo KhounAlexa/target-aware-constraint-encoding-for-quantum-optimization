@@ -1,13 +1,18 @@
-"""Per-experiment comparison figures (Direct Penalty QAOA vs XY-QAOA vs Choco-Q), built ONLY
-from the saved ideal-simulation JSONs.  Nothing is re-run.
+"""Comparison figures (Direct Penalty QAOA vs XY-QAOA vs Choco-Q vs Rasengan), built ONLY
+from the saved JSONs.  Nothing is re-run.
+
+Direct Penalty QAOA, XY-QAOA and Choco-Q are p = 1 circuits.  Rasengan is the authors'
+ORIGINAL repeated-and-pruned circuit (RasenganSolver exploration + pruning: E1 5, E2 4,
+E3 21 driver operators) optimised with the authors' own settings -- NOT a p = 1 circuit.
+Every figure states this distinction.
 
 Figures written to findings/comparison/:
 
-    circuit_resources_all.png    E1 · E2 · E3 in one 2x2 figure: qubits (Choco-Q split into
-                                 data + slack + ancilla) · logical depth (untranspiled)
-                                 · multi-qubit gates · total gates (logical)
-    E{n}_ideal_results.png       per experiment: feasible-shot rate · optimal-shot rate
-                                 · distinct valid solutions · mean distance of valid shots
+    circuit_resources_all.png    E1 · E2 · E3 in one 2x2 figure: qubits (Choco-Q and Rasengan
+                                 split into data + slack + ancilla) · logical depth
+                                 (untranspiled) · multi-qubit gates · total gates (logical)
+    E{n}_ideal_results.png       per experiment, the two main metrics: feasible-shot rate
+                                 · mean distance of valid shots
     ideal_results_all.png        E1 · E2 · E3 in one figure: feasible-shot rate
                                  · mean distance of valid shots
 
@@ -15,21 +20,24 @@ All circuit numbers are LOGICAL (untranspiled) counts; compiled depth and native
 counts have not been evaluated.  Gate types are read from the JSON as stored (CX, RZZ,
 XXPlusYY, CRY, CCRY, CP, CCX, ...) and never relabelled as hardware CX/CZ.
 
-Qubits: Direct Penalty and XY-QAOA use every declared qubit.  Choco-Q declares
+Qubits: Direct Penalty and XY-QAOA use every declared qubit.  Choco-Q and Rasengan declare
 data + 2 ancilla qubits (authors' mcx mode 'constant'); the ancillas are only touched
 in E1 (one of them), so "declared" and "active" differ and both are shown.
 
-For Direct Penalty the "distinct valid solutions" and "mean distance of valid shots"
-are derived from the stored bitstring counts (original constraints of
-generate_problem.py); for XY-QAOA and Choco-Q the stored values are used and verified
-against the stored counts (Choco-Q strings are in the authors' measurement order:
-leftmost character = x_0; slack bits follow the original variables).  Every plotted
-number is checked against the JSON and printed.
+For Direct Penalty the "mean distance of valid shots" is derived from the stored
+bitstring counts (original constraints of generate_problem.py); for XY-QAOA, Choco-Q and
+Rasengan the stored values are used and verified against the stored counts (Choco-Q and
+Rasengan strings are in the authors' measurement order: leftmost character = x_0; slack
+bits follow the original variables).  Rasengan circuit resources are read from the
+circuit-construction verification JSON and cross-checked against the circuit block of
+the simulation JSON.  Every plotted number is checked against the JSON and printed.
 
 Reads
     direct_penalty/simulation/direct_penalty_qaoa_results.json
     xy_qaoa/simulation/xy_qaoa_results.json
     choco_q/simulation/choco_q_results.json
+    rasengan/simulation/rasengan_results.json
+    rasengan/verification/rasengan_circuit_verification.json
     generate_problem.py (constraints / distances via xy_constraint_support.PROBLEMS)
 
 Run:
@@ -57,10 +65,14 @@ from xy_constraint_support import PROBLEMS
 DIRECT_JSON = Path("direct_penalty/simulation/direct_penalty_qaoa_results.json")
 XY_JSON = Path("xy_qaoa/simulation/xy_qaoa_results.json")
 CQ_JSON = Path("choco_q/simulation/choco_q_results.json")
+RS_JSON = Path("rasengan/simulation/rasengan_results.json")
+RS_VERIF = Path("rasengan/verification/rasengan_circuit_verification.json")
 
-DP, XY, CQ = "Direct Penalty QAOA", "XY-QAOA", "Choco-Q"
-SERIES = [(DP, C_2), (XY, C_1), (CQ, C_3)]           # orange = Direct Penalty, blue = XY-QAOA, aqua = Choco-Q
-TICKS = ["Direct Penalty\nQAOA", "XY-QAOA", "Choco-Q"]
+DP, XY, CQ, RS = "Direct Penalty QAOA", "XY-QAOA", "Choco-Q", "Rasengan"
+C_4 = "#8e44ad"                                       # purple = Rasengan (same colour as rasengan_simulation.py)
+SERIES = [(DP, C_2), (XY, C_1), (CQ, C_3), (RS, C_4)]  # orange = Direct Penalty, blue = XY-QAOA, aqua = Choco-Q, purple = Rasengan
+TICKS = ["Direct Penalty\nQAOA", "XY-QAOA", "Choco-Q", "Rasengan\n(orig. pruned)"]
+P_NOTE = "Direct Penalty QAOA, XY-QAOA, Choco-Q: p = 1   ·   Rasengan: authors' original repeated-and-pruned circuit (not p = 1)"
 GATE_LABEL = {"cx": "CX", "rzz": "RZZ", "xx_plus_yy": "XXPlusYY", "cry": "CRY", "ccry": "CCRY",
               "cp": "CP", "ccx": "CCX", "rz": "RZ", "rx": "RX", "h": "H", "x": "X"}
 MULTI_Q = ("cx", "rzz", "xx_plus_yy", "cry", "ccry", "cp", "ccx")   # as stored in circuit["multi_qubit_gates"]
@@ -92,19 +104,32 @@ def load(name: str) -> dict:
     dp = json.loads(DIRECT_JSON.read_text())[name]
     xy = json.loads(XY_JSON.read_text())[name]
     cq = json.loads(CQ_JSON.read_text())[name]
+    rs = json.loads(RS_JSON.read_text())[name]
+    rv = json.loads(RS_VERIF.read_text())[name]
     problem = PROBLEMS[name]
     shots = dp["simulation"]["shots"]
-    assert shots == xy["simulation"]["shots"] == cq["simulation"]["shots"] == 5000
+    assert shots == xy["simulation"]["shots"] == cq["simulation"]["shots"] == rs["simulation"]["shots"] == 5000
     classical = dp["simulation"]["classical_optimum"]
-    assert classical == xy["simulation"]["classical_optimum"] == cq["simulation"]["classical_optimum"]
+    assert classical == xy["simulation"]["classical_optimum"] == cq["simulation"]["classical_optimum"] == rs["simulation"]["classical_optimum"]
     assert cq["bitstring_order"].startswith("authors' measurement mapping")
+    assert rs["bitstring_order"].startswith("authors' measurement mapping")
+    # Rasengan: original repeated-and-pruned circuit, authors' optimisation settings (not p = 1)
+    assert "original Rasengan" in rs["circuit"]["sequence_type"] and "NOT the one-pass p = 1" in rs["circuit"]["sequence_type"]
+    assert rs["simulation"]["optimisation"]["method"].startswith("authors' CobylaOptimizer")
+    assert rv["all_checks_passed"] and rs["verification"]["all_checks_passed"]
+    # Rasengan circuit resources: verification JSON is the source, cross-checked with the simulation JSON
+    rc, rq, rf = rs["circuit"], rv["qubits"], rv["full_circuit"]
+    assert (rq["logical_total"], rq["active"], rq["original_variables"], rq["slack_variables"], rq["ancillas"], rq["ancillas_active"]) == \
+        (rc["n_qubits_declared"], rc["n_qubits_active"], rc["n_original_variables"], rc["n_slack_qubits"], rc["n_ancillas_declared"], rc["n_ancillas_active"])
+    assert rf["logical_depth"] == rc["logical_depth"] and rf["count_ops"] == rc["gates"] and rf["multi_qubit_gates"] == rc["multi_qubit_gates"]
+    assert rf["n_multi_qubit_gates"] == rc["n_multi_qubit_gates"] and rf["n_gates_logical"] == sum(rf["count_ops"].values())
 
     # Direct Penalty: derive from stored counts (not stored in its JSON)
     dp_distinct, dp_mean, dp_feas = valid_stats(problem, dp["simulation"]["counts"], "little_endian")
     assert dp_feas == dp["simulation"]["feasible_shots"]
     # XY-QAOA and Choco-Q: stored values, verified against stored counts
     checked = {}
-    for label, block, order in ((XY, xy, "little_endian"), (CQ, cq, "authors")):
+    for label, block, order in ((XY, xy, "little_endian"), (CQ, cq, "authors"), (RS, rs, "authors")):
         distinct, mean, feas = valid_stats(problem, block["simulation"]["counts"], order)
         s = block["simulation"]
         assert feas == s["feasible_shots"] == shots - s["invalid_shots"], f"{name} {label}: feasible shots"
@@ -134,7 +159,11 @@ def load(name: str) -> dict:
                        active=cq["circuit"]["n_qubits_active"]),
                  "qubit_parts": {"data": cq["circuit"]["n_original_variables"], "slack": cq["circuit"]["n_slack_qubits"],
                                  "ancilla": cq["circuit"]["n_ancillas_declared"],
-                                 "ancilla_used": cq["circuit"]["n_ancillas_active"]}}}
+                                 "ancilla_used": cq["circuit"]["n_ancillas_active"]}},
+            RS: {**rec(rs, rq["logical_total"], rs["simulation"], *checked[RS], "stored, verified", active=rq["active"]),
+                 "qubit_parts": {"data": rq["original_variables"], "slack": rq["slack_variables"],
+                                 "ancilla": rq["ancillas"], "ancilla_used": rq["ancillas_active"]},
+                 "operators": rc["driver_operators"], "basis_vectors": rc["basis_vectors"]}}
 
 
 # ---------------------------------------------------------------------------
@@ -175,12 +204,12 @@ def _grouped(ax, names, series, fmt, active=None) -> None:
     ax.set_ylim(0, max(max(v) for _, _, v in series) * 1.25)
 
 
-C_SLACK = "#8fdcc9"                                   # lighter tint of the Choco-Q colour for slack qubits
+C_SLACK = {CQ: "#8fdcc9", RS: "#c9a6dc"}              # lighter tints of the Choco-Q / Rasengan colours for slack qubits
 
 
 def _qubit_panel(ax, names, data) -> None:
-    """Qubits per method.  Direct Penalty / XY-QAOA: one solid bar.  Choco-Q: stacked parts
-    data (solid) + slack (light tint) + ancilla (hatched), labelled e.g. '16 data + 2 anc'."""
+    """Qubits per method.  Direct Penalty / XY-QAOA: one solid bar.  Choco-Q / Rasengan: stacked
+    parts data (solid) + slack (light tint) + ancilla (hatched), labelled e.g. '18 / 2 anc'."""
     x = np.arange(len(names))
     k = len(SERIES)
     w = 0.8 / k
@@ -188,7 +217,7 @@ def _qubit_panel(ax, names, data) -> None:
         off = (s - (k - 1) / 2) * w
         for xi, d in enumerate(data):
             r = d[label]
-            if label != CQ:
+            if "qubit_parts" not in r:
                 ax.bar(x[xi] + off, r["qubits"], w * 0.92, color=colour)
                 _label(ax, x[xi] + off, r["qubits"], f"{r['qubits']}")
                 continue
@@ -197,26 +226,28 @@ def _qubit_panel(ax, names, data) -> None:
             ax.bar(x[xi] + off, q["data"], w * 0.92, color=colour)
             base += q["data"]
             if q["slack"]:
-                ax.bar(x[xi] + off, q["slack"], w * 0.92, bottom=base, color=C_SLACK)
+                ax.bar(x[xi] + off, q["slack"], w * 0.92, bottom=base, color=C_SLACK[label])
                 base += q["slack"]
             ax.bar(x[xi] + off, q["ancilla"], w * 0.92, bottom=base, facecolor="white", edgecolor=colour, hatch="////", lw=0.8)
             base += q["ancilla"]
             assert base == r["qubits"]
-            parts = (f"{q['slack']} slack + " if q["slack"] else "") + f"{q['ancilla']} anc"
-            _label(ax, x[xi] + off, base, f"{base}\n{parts}")
+            parts = (f"{q['slack']} slk\n" if q["slack"] else "") + f"{q['ancilla']} anc"
+            ax.annotate(f"{base}\n{parts}", (x[xi] + off, base), textcoords="offset points", xytext=(0, 3),
+                        ha="center", va="bottom", fontsize=7.2, color=C_TEXT, linespacing=1.15)
     ax.set_xticks(x, names)
-    ax.set_xlim(-0.55, len(names) - 0.2)                 # room for the last breakdown label
-    ax.set_ylim(0, max(d[label]["qubits"] for d in data for label, _ in SERIES) * 1.4)
+    ax.set_xlim(-0.55, len(names) - 0.45)
+    ax.set_ylim(0, max(d[label]["qubits"] for d in data for label, _ in SERIES) * 1.5)
 
 
 def fig_circuit_resources_all(data: list[dict], out: Path) -> Path:
-    """All experiments in one figure, four resource metrics: each panel groups E1 / E2 / E3 with the three methods."""
+    """All experiments in one figure, four resource metrics: each panel groups E1 / E2 / E3 with the four methods."""
     names = [f"{d['name']}\n{d['constraint'].replace(' ', chr(10))}" for d in data]
-    fig, axes = plt.subplots(2, 2, figsize=(11.5, 8.6), facecolor="white")
+    fig, axes = plt.subplots(2, 2, figsize=(13, 9.2), facecolor="white")
     axes = axes.ravel()
-    fig.suptitle("E1 · E2 · E3  —  circuit resources (p = 1, logical circuits, untranspiled)",
+    fig.suptitle("E1 · E2 · E3  —  circuit resources (logical circuits, untranspiled)",
                  fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.985)
-    panels = [("Qubits (Choco-Q: data + slack + ancilla)", None),
+    fig.text(0.5, 0.945, P_NOTE, ha="center", va="center", fontsize=FS_TICK + 0.5, color=C_TEXT2)
+    panels = [("Qubits (Choco-Q, Rasengan: data + slack + ancilla)", None),
               ("Logical depth (untranspiled)", lambda r: r["depth"]),
               ("Multi-qubit gates (logical)", lambda r: r["multi"]),
               ("Total gates (logical)", lambda r: sum(r["gates"].values()))]
@@ -228,15 +259,18 @@ def fig_circuit_resources_all(data: list[dict], out: Path) -> Path:
                      lambda v: f"{int(v)}")
         _bar_axes(ax, title, "")
         ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-    used = ", ".join(f"{d['name']} {d[CQ]['qubit_parts']['ancilla_used']} of {d[CQ]['qubit_parts']['ancilla']}" for d in data)
-    axes[0].text(0, -0.3, f"Choco-Q ancillas = helper qubits of the authors' multi-controlled gates; touched by a gate: {used}",
-                 transform=axes[0].transAxes, fontsize=FS_TICK - 1.5, color=C_TEXT2, ha="left", va="top")
+    used = ";  ".join(f"{label} " + ", ".join(f"{d['name']} {d[label]['qubit_parts']['ancilla_used']} of {d[label]['qubit_parts']['ancilla']}"
+                                             for d in data) for label in (CQ, RS))
+    ops = ", ".join(f"{d['name']} {d[RS]['operators']}" for d in data)
+    axes[0].text(0, -0.3, f"ancillas = helper qubits of the authors' multi-controlled gates; touched by a gate: {used}\n"
+                          f"Rasengan driver operators after the authors' pruning: {ops}  (one parameter each; no cost layer)",
+                 transform=axes[0].transAxes, fontsize=FS_TICK - 1.5, color=C_TEXT2, ha="left", va="top", linespacing=1.5)
     handles = [Patch(color=colour, label=label) for label, colour in SERIES]
-    handles.append(Patch(color=C_SLACK, label="Choco-Q slack qubits (E3 inequality)"))
-    handles.append(Patch(facecolor="white", edgecolor=C_3, hatch="////", label="Choco-Q ancilla qubits"))
-    fig.legend(handles=handles, frameon=False, fontsize=FS_TICK + 0.5, loc="upper center", ncol=5,
-               bbox_to_anchor=(0.5, 0.95))
-    fig.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.09, wspace=0.25, hspace=0.5)
+    handles.append(Patch(color=C_SLACK[CQ], label="slack qubits (E3 inequality; light tint)"))
+    handles.append(Patch(facecolor="white", edgecolor=C_TEXT2, hatch="////", label="ancilla qubits (hatched)"))
+    fig.legend(handles=handles, frameon=False, fontsize=FS_TICK + 0.5, loc="upper center", ncol=6,
+               bbox_to_anchor=(0.5, 0.925))
+    fig.subplots_adjust(left=0.06, right=0.985, top=0.84, bottom=0.08, wspace=0.22, hspace=0.55)
     path = out / "circuit_resources_all.png"
     fig.savefig(path, dpi=DPI, facecolor="white")
     plt.close(fig)
@@ -245,22 +279,22 @@ def fig_circuit_resources_all(data: list[dict], out: Path) -> Path:
 
 def fig_ideal_results(d: dict, out: Path) -> Path:
     name, shots = d["name"], d["shots"]
-    fig, axes = plt.subplots(2, 2, figsize=(11.5, 7.8), facecolor="white")
-    fig.suptitle(f"{name} · {d['constraint']}  —  ideal simulation results (p = 1, {shots} shots, Aer without noise)",
+    fig, (a, m) = plt.subplots(1, 2, figsize=(12.5, 5.2), facecolor="white")
+    fig.suptitle(f"{name} · {d['constraint']}  —  ideal simulation results ({shots} shots, Aer without noise)",
                  fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.985)
-    a, b, c, m = axes.flat
+    fig.text(0.5, 0.915, P_NOTE, ha="center", va="center", fontsize=FS_TICK + 0.5, color=C_TEXT2)
     vals = lambda key: [d[label][key] for label, _ in SERIES]
-    _bars(a, "Feasible-shot rate (%)", vals("feasible_rate"), lambda v: f"{v:.2f} %", "(higher is better)", ylim_top=118)
-    _bars(b, f"Optimal-shot rate (% of all {shots} shots)", vals("optimal_rate"), lambda v: f"{v:.2f} %",
-          "(higher is better)", ylim_top=max(*vals("optimal_rate"), 1) * 1.25)
-    _bars(c, "Distinct valid solutions observed", vals("distinct"), lambda v: f"{int(v)}", "(count, original constraints)")
-    _bars(m, "Mean distance of valid shots (km)", vals("mean_valid"), lambda v: f"{v:.2f}", "(lower is better)")
+    _bars(a, "1. Feasible-shot rate (%)", vals("feasible_rate"), lambda v: f"{v:.2f} %", "(higher is better)", ylim_top=118)
+    _bars(m, "2. Mean distance of valid shots (km)", vals("mean_valid"), lambda v: f"{v:.2f}", "(lower is better)")
+    m.axhline(d["classical"], color=C_TEXT, ls="--", lw=1.4, zorder=3)
+    m.legend(handles=[Line2D([], [], color=C_TEXT, ls="--", lw=1.4, label=f"classical optimum {d['classical']} km")],
+             frameon=False, fontsize=FS_TICK, loc="upper left")
     best = ",  ".join(f"{label} {d[label]['best']} km" for label, _ in SERIES)
     fig.text(0.5, 0.012, f"Classical optimum (brute force): {d['classical']} km   ·   best measured valid distance: {best}\n"
              f"feasibility = original constraints of generate_problem.py"
-             + ("  (Choco-Q: slack bits ignored, original inequality only)" if name == "E3" else ""),
+             + ("  (Choco-Q, Rasengan: slack bits ignored, original inequality only)" if name == "E3" else ""),
              fontsize=8.5, color=C_TEXT2, ha="center", va="bottom", linespacing=1.6)
-    fig.tight_layout(rect=(0, 0.06, 1, 0.96), h_pad=2.2, w_pad=2.0)
+    fig.tight_layout(rect=(0, 0.09, 1, 0.9), w_pad=3.0)
     path = out / f"{name}_ideal_results.png"
     fig.savefig(path, dpi=DPI, facecolor="white")
     plt.close(fig)
@@ -271,15 +305,16 @@ def fig_ideal_results(d: dict, out: Path) -> Path:
 
 
 def fig_ideal_results_all(data: list[dict], out: Path) -> Path:
-    """All experiments in one figure, two metrics: each panel groups E1 / E2 / E3 with the three methods."""
+    """All experiments in one figure, two metrics: each panel groups E1 / E2 / E3 with the four methods."""
     shots = data[0]["shots"]
     assert all(d["shots"] == shots for d in data)
     names = [f"{d['name']}\n{d['constraint']}" for d in data]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5.0), facecolor="white")
-    fig.suptitle(f"E1 · E2 · E3  —  ideal simulation results (p = 1, {shots} shots, Aer without noise)",
+    fig, axes = plt.subplots(1, 2, figsize=(15, 5.4), facecolor="white")
+    fig.suptitle(f"E1 · E2 · E3  —  ideal simulation results ({shots} shots, Aer without noise)",
                  fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.985)
+    fig.text(0.5, 0.925, P_NOTE, ha="center", va="center", fontsize=FS_TICK + 0.5, color=C_TEXT2)
     panels = [("1. Feasible-Shot Rate (%)   ↑", "percentage of shots that satisfy the constraints", "feasible_rate",
-               lambda v: f"{round(v, 1):g}%", f"feasible shots / {shots} shots  (%)"),
+               lambda v: f"{round(v, 1):g}", f"feasible shots / {shots} shots  (%)"),
               ("2. Expected Solution Quality (km)   ↓", "average travel distance of valid shots", "mean_valid",
                lambda v: f"{v:.1f}", "mean distance of valid shots  (km)")]
     for ax, (title, desc, key, fmt, ylabel) in zip(axes, panels):
@@ -295,14 +330,14 @@ def fig_ideal_results_all(data: list[dict], out: Path) -> Path:
         axes[1].hlines(d["classical"], i - 0.42, i + 0.42, colors=C_TEXT, linestyles="--", lw=1.4, zorder=3)
     handles = [Patch(color=colour, label=label) for label, colour in SERIES]
     handles.append(Line2D([], [], color=C_TEXT, ls="--", lw=1.4, label="classical optimum (brute force)"))
-    fig.legend(handles=handles, frameon=False, fontsize=FS_TICK + 0.5, loc="upper center", ncol=4,
-               bbox_to_anchor=(0.5, 0.945))
+    fig.legend(handles=handles, frameon=False, fontsize=FS_TICK + 0.5, loc="upper center", ncol=5,
+               bbox_to_anchor=(0.5, 0.895))
     axes[1].text(0.5, -0.24, "classical optimum (brute force): "
                  + ",  ".join(f"{d['name']} {d['classical']} km" for d in data),
                  transform=axes[1].transAxes, fontsize=8.5, color=C_TEXT2, ha="center", va="top")
-    axes[0].text(0.5, -0.24, "feasibility = original constraints of generate_problem.py (Choco-Q E3: slack bits ignored)",
+    axes[0].text(0.5, -0.24, "feasibility = original constraints of generate_problem.py (Choco-Q, Rasengan E3: slack bits ignored)",
                  transform=axes[0].transAxes, fontsize=8.5, color=C_TEXT2, ha="center", va="top")
-    fig.subplots_adjust(left=0.07, right=0.985, top=0.71, bottom=0.2, wspace=0.26)
+    fig.subplots_adjust(left=0.06, right=0.985, top=0.68, bottom=0.2, wspace=0.24)
     path = out / "ideal_results_all.png"
     fig.savefig(path, dpi=DPI, facecolor="white")
     plt.close(fig)
