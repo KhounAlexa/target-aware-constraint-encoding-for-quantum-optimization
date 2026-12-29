@@ -15,19 +15,21 @@ from plot_style import C_GRID, C_TEXT, C_TEXT2, FS_LABEL, FS_TICK
 
 OUT = Path(__file__).parent / "findings" / "comparison" / "constraint_support_table.png"
 
-HEADER = ["Experiment", "Penalty QAOA (X Mixer)", "XY-QAOA (XY Mixer)", "Choco-Q"]
+HEADER = ["Experiment", "Penalty QAOA (X Mixer)", "XY-QAOA (XY Mixer)", "Choco-Q", "Rasengan"]
+# Rasengan cells follow rasengan/verification/rasengan_constraint_support.json
+# (E1 UNSUPPORTED: constraint-preserving, limited reachability; E2 SUPPORTED; E3 PARTIAL: inequality not preserved)
 ROWS = [
-    ["E1 — One-Hot", "Not preserved", "Partial support", "Limited reachability"],
-    ["E2 — Cardinality", "Not preserved", "Fully supported", "Fully supported"],
-    ["E3 — Weighted Inequality", "Not preserved", "Partial support", "Partial support"],
+    ["E1 — One-Hot", "Not preserved", "Partial support", "Limited reachability", "Limited reachability"],
+    ["E2 — Cardinality", "Not preserved", "Fully supported", "Fully supported", "Fully supported"],
+    ["E3 — Weighted Inequality", "Not preserved", "Partial support", "Partial support", "Partial support"],
 ]
-COL_X = [0.02, 0.30, 0.56, 0.80]   # left edge of each column (axes fraction)
+COL_X = [0.02, 0.25, 0.46, 0.66, 0.84]   # left edge of each column (axes fraction)
 
 
 def main() -> Path:
     row_h = 0.8
     n = len(ROWS) + 1
-    fig, ax = plt.subplots(figsize=(8.8, 0.55 * n + 0.3))
+    fig, ax = plt.subplots(figsize=(10.8, 0.55 * n + 0.3))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, n * row_h)
     ax.axis("off")
