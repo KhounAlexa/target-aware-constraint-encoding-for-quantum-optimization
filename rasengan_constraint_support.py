@@ -491,6 +491,23 @@ def _shortest_paths(r: dict, start_bits: list) -> tuple[int, dict, dict]:
     return b0, par, dep
 
 
+def _seq_reach(r: dict, b_start: int, pos_start: int, seq: list) -> dict:
+    """States reachable from b_start using the operators seq[pos_start:] in order (each at most
+    once, in sequence order).  Returns {state: (position of the last operator used, move path)}
+    with the earliest position for every state (greedy earliest matching)."""
+    adj = r["_adj"]
+    masks = [sum(1 << q for q in qs) for _, qs, _ in r["_terms"]]
+    reached = {b_start: (pos_start - 1, [])}
+    for pos in range(pos_start, len(seq)):
+        v = seq[pos]
+        for b, (p_b, path) in list(reached.items()):
+            if p_b < pos:
+                w = b ^ masks[v - 1]
+                if w in adj[b] and w not in reached:
+                    reached[w] = (pos, path + [v])
+    return reached
+
+
 def _vector_path(r: dict, par: dict, b: int) -> list:
     masks = [sum(1 << q for q in qs) for _, qs, _ in r["_terms"]]
     path, b_ = [], b
@@ -539,7 +556,7 @@ def _sel_panel(ax, name, x, title, caption, colour=None, weights=False, note_col
 
 def draw(name: str, r: dict, ex: dict) -> Path:
     """Presentation figure: route diagrams only, one-line subtitle, short captions.
-    E1 / E2: optimum | initial -> best reachable.  E3: optimum | invalid <- initial -> best.
+    E1 / E2: optimum | initial -> best reachable.  E3: optimum | initial -> invalid -> best.
     All numbers come from the verification record; the drawn move chains are checked to be
     realisable inside the authors' kept operator sequence."""
     problem, rc = PROBLEMS[name], r["reachability"]
@@ -575,27 +592,39 @@ def draw(name: str, r: dict, ex: dict) -> Path:
                    "same as the optimal route" if d_best == d_opt else f"optimum {d_opt:g} km not reachable")
         _arrow2(fig, axes[1], axes[2], f"{n_best} move{'s' if n_best != 1 else ''}")
     else:
-        # invalid selection reachable from the initial state (lowest weight, then fewest moves)
+        # chain initial -> invalid -> best realisable inside the kept operator sequence;
+        # invalid selection chosen by lowest weight, then fewest total moves
         bitmat, n_orig = r["_bitmat"], r["_n_orig"]
         coeffs = problem.constraints[0].coeffs
-        b0, par, dep = _shortest_paths(r, [int(t) for t in ex["before"]])
-        invalid = [b for b in par if not problem.is_feasible(tuple(int(t) for t in bitmat[b, :n_orig]))]
-        b_leak = min(invalid, key=lambda b: (sum(c * t for c, t in zip(coeffs, bitmat[b, :n_orig])), dep[b], b))
-        x_leak = tuple(int(t) for t in bitmat[b_leak, :n_orig])
-        n_leak = dep[b_leak]
-        paths["initial_to_invalid"] = _vector_path(r, par, b_leak)
-        # is any reachable copy of the best selection carrying correct slack bits?
         A = np.asarray(r["lin_constr_mtx"])
+        b0 = next(i for i in range(len(bitmat)) if [int(t) for t in bitmat[i]] == [int(t) for t in ex["before"]])
+        reach1 = _seq_reach(r, b0, 0, kept_seq)
+        chains = []
+        for b_inv, (pos1, path1) in reach1.items():
+            x_inv = tuple(int(t) for t in bitmat[b_inv, :n_orig])
+            if problem.is_feasible(x_inv):
+                continue
+            reach2 = _seq_reach(r, b_inv, pos1 + 1, kept_seq)
+            for b_best, (_, path2) in reach2.items():
+                if tuple(int(t) for t in bitmat[b_best, :n_orig]) == best:
+                    weight = sum(c * t for c, t in zip(coeffs, x_inv))
+                    chains.append((weight, len(path1) + len(path2), b_inv, b_best, path1, path2))
+        assert chains, f"{name}: no initial -> invalid -> best chain inside the kept sequence"
+        _, _, b_leak, b_best, paths["initial_to_invalid"], paths["invalid_to_best"] = min(chains)
+        paths["initial_to_invalid_to_best"] = paths["initial_to_invalid"] + paths["invalid_to_best"]
+        x_leak = tuple(int(t) for t in bitmat[b_leak, :n_orig])
+        n_leak, n_best = len(paths["initial_to_invalid"]), len(paths["invalid_to_best"])
+        # is any reachable copy of the best selection carrying correct slack bits?
         slack_ok = any(tuple(int(t) for t in bitmat[b, :n_orig]) == best
                        and bool(np.all(bitmat[b] @ A[:, :-1].T == A[:, -1])) for b in r["_seq_support"])
         r["_figure_slack_ok"] = slack_ok
-        warn = ("" if slack_ok else f"{d_best:g} km selection reached, but slack bits are incorrect.")
+        warn = ""   # slack status is recorded in the JSON, not shown in the figure
         _sel_panel(axes[0], name, opt, f"Optimal Delivery Route ({d_opt:g} km)", "classical optimum", weights=True)
-        _sel_panel(axes[1], name, x_leak, "Reachable Invalid Selection", "", C_VI, weights=True)
-        _sel_panel(axes[2], name, init, f"Initial Feasible Route ({d_init:g} km)", "", weights=True)
+        _sel_panel(axes[1], name, init, f"Initial Feasible Route ({d_init:g} km)", "", weights=True)
+        _sel_panel(axes[2], name, x_leak, "Reachable Invalid Selection", "", C_VI, weights=True)
         _sel_panel(axes[3], name, best, f"Best Reachable Route ({d_best:g} km)", warn, weights=True, note_colour=C_VI)
-        _arrow2(fig, axes[1], axes[2], f"{n_leak} moves", "←")
-        _arrow2(fig, axes[2], axes[3], f"{n_best} moves", "→")
+        _arrow2(fig, axes[1], axes[2], f"{n_leak} move{'s' if n_leak != 1 else ''}")
+        _arrow2(fig, axes[2], axes[3], f"{n_best} move{'s' if n_best != 1 else ''}")
     for label, path in paths.items():
         if not _is_subsequence(path, kept_seq):
             raise RuntimeError(f"{name}: drawn path {label} {path} is not realisable in the kept sequence {kept_seq}")
