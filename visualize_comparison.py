@@ -72,7 +72,6 @@ DP, XY, CQ, RS = "Direct Penalty QAOA", "XY-QAOA", "Choco-Q", "Rasengan"
 C_4 = "#8e44ad"                                       # purple = Rasengan (same colour as rasengan_simulation.py)
 SERIES = [(DP, C_2), (XY, C_1), (CQ, C_3), (RS, C_4)]  # orange = Direct Penalty, blue = XY-QAOA, aqua = Choco-Q, purple = Rasengan
 TICKS = ["Direct Penalty\nQAOA", "XY-QAOA", "Choco-Q", "Rasengan\n(orig. pruned)"]
-P_NOTE = "Direct Penalty QAOA, XY-QAOA, Choco-Q: p = 1   ·   Rasengan: authors' original repeated-and-pruned circuit (not p = 1)"
 GATE_LABEL = {"cx": "CX", "rzz": "RZZ", "xx_plus_yy": "XXPlusYY", "cry": "CRY", "ccry": "CCRY",
               "cp": "CP", "ccx": "CCX", "rz": "RZ", "rx": "RX", "h": "H", "x": "X"}
 MULTI_Q = ("cx", "rzz", "xx_plus_yy", "cry", "ccry", "cp", "ccx")   # as stored in circuit["multi_qubit_gates"]
@@ -246,7 +245,6 @@ def fig_circuit_resources_all(data: list[dict], out: Path) -> Path:
     axes = axes.ravel()
     fig.suptitle("E1 · E2 · E3  —  circuit resources (logical circuits, untranspiled)",
                  fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.985)
-    fig.text(0.5, 0.945, P_NOTE, ha="center", va="center", fontsize=FS_TICK + 0.5, color=C_TEXT2)
     panels = [("Qubits (Choco-Q, Rasengan: data + slack + ancilla)", None),
               ("Logical depth (untranspiled)", lambda r: r["depth"]),
               ("Multi-qubit gates (logical)", lambda r: r["multi"]),
@@ -259,18 +257,12 @@ def fig_circuit_resources_all(data: list[dict], out: Path) -> Path:
                      lambda v: f"{int(v)}")
         _bar_axes(ax, title, "")
         ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-    used = ";  ".join(f"{label} " + ", ".join(f"{d['name']} {d[label]['qubit_parts']['ancilla_used']} of {d[label]['qubit_parts']['ancilla']}"
-                                             for d in data) for label in (CQ, RS))
-    ops = ", ".join(f"{d['name']} {d[RS]['operators']}" for d in data)
-    axes[0].text(0, -0.3, f"ancillas = helper qubits of the authors' multi-controlled gates; touched by a gate: {used}\n"
-                          f"Rasengan driver operators after the authors' pruning: {ops}  (one parameter each; no cost layer)",
-                 transform=axes[0].transAxes, fontsize=FS_TICK - 1.5, color=C_TEXT2, ha="left", va="top", linespacing=1.5)
     handles = [Patch(color=colour, label=label) for label, colour in SERIES]
     handles.append(Patch(color=C_SLACK[CQ], label="slack qubits (E3 inequality; light tint)"))
     handles.append(Patch(facecolor="white", edgecolor=C_TEXT2, hatch="////", label="ancilla qubits (hatched)"))
     fig.legend(handles=handles, frameon=False, fontsize=FS_TICK + 0.5, loc="upper center", ncol=6,
-               bbox_to_anchor=(0.5, 0.925))
-    fig.subplots_adjust(left=0.06, right=0.985, top=0.84, bottom=0.08, wspace=0.22, hspace=0.55)
+               bbox_to_anchor=(0.5, 0.95))
+    fig.subplots_adjust(left=0.06, right=0.985, top=0.86, bottom=0.08, wspace=0.22, hspace=0.45)
     path = out / "circuit_resources_all.png"
     fig.savefig(path, dpi=DPI, facecolor="white")
     plt.close(fig)
@@ -282,7 +274,6 @@ def fig_ideal_results(d: dict, out: Path) -> Path:
     fig, (a, m) = plt.subplots(1, 2, figsize=(12.5, 5.2), facecolor="white")
     fig.suptitle(f"{name} · {d['constraint']}  —  ideal simulation results ({shots} shots, Aer without noise)",
                  fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.985)
-    fig.text(0.5, 0.915, P_NOTE, ha="center", va="center", fontsize=FS_TICK + 0.5, color=C_TEXT2)
     vals = lambda key: [d[label][key] for label, _ in SERIES]
     _bars(a, "1. Feasible-shot rate (%)", vals("feasible_rate"), lambda v: f"{v:.2f} %", "(higher is better)", ylim_top=118)
     _bars(m, "2. Mean distance of valid shots (km)", vals("mean_valid"), lambda v: f"{v:.2f}", "(lower is better)")
@@ -294,7 +285,7 @@ def fig_ideal_results(d: dict, out: Path) -> Path:
              f"feasibility = original constraints of generate_problem.py"
              + ("  (Choco-Q, Rasengan: slack bits ignored, original inequality only)" if name == "E3" else ""),
              fontsize=8.5, color=C_TEXT2, ha="center", va="bottom", linespacing=1.6)
-    fig.tight_layout(rect=(0, 0.09, 1, 0.9), w_pad=3.0)
+    fig.tight_layout(rect=(0, 0.09, 1, 0.94), w_pad=3.0)
     path = out / f"{name}_ideal_results.png"
     fig.savefig(path, dpi=DPI, facecolor="white")
     plt.close(fig)
@@ -312,7 +303,6 @@ def fig_ideal_results_all(data: list[dict], out: Path) -> Path:
     fig, axes = plt.subplots(1, 2, figsize=(15, 5.4), facecolor="white")
     fig.suptitle(f"E1 · E2 · E3  —  ideal simulation results ({shots} shots, Aer without noise)",
                  fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.985)
-    fig.text(0.5, 0.925, P_NOTE, ha="center", va="center", fontsize=FS_TICK + 0.5, color=C_TEXT2)
     panels = [("1. Feasible-Shot Rate (%)   ↑", "percentage of shots that satisfy the constraints", "feasible_rate",
                lambda v: f"{round(v, 1):g}", f"feasible shots / {shots} shots  (%)"),
               ("2. Expected Solution Quality (km)   ↓", "average travel distance of valid shots", "mean_valid",
@@ -331,13 +321,13 @@ def fig_ideal_results_all(data: list[dict], out: Path) -> Path:
     handles = [Patch(color=colour, label=label) for label, colour in SERIES]
     handles.append(Line2D([], [], color=C_TEXT, ls="--", lw=1.4, label="classical optimum (brute force)"))
     fig.legend(handles=handles, frameon=False, fontsize=FS_TICK + 0.5, loc="upper center", ncol=5,
-               bbox_to_anchor=(0.5, 0.895))
+               bbox_to_anchor=(0.5, 0.945))
     axes[1].text(0.5, -0.24, "classical optimum (brute force): "
                  + ",  ".join(f"{d['name']} {d['classical']} km" for d in data),
                  transform=axes[1].transAxes, fontsize=8.5, color=C_TEXT2, ha="center", va="top")
     axes[0].text(0.5, -0.24, "feasibility = original constraints of generate_problem.py (Choco-Q, Rasengan E3: slack bits ignored)",
                  transform=axes[0].transAxes, fontsize=8.5, color=C_TEXT2, ha="center", va="top")
-    fig.subplots_adjust(left=0.06, right=0.985, top=0.68, bottom=0.2, wspace=0.24)
+    fig.subplots_adjust(left=0.06, right=0.985, top=0.71, bottom=0.2, wspace=0.24)
     path = out / "ideal_results_all.png"
     fig.savefig(path, dpi=DPI, facecolor="white")
     plt.close(fig)
