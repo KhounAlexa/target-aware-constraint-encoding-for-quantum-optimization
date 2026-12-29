@@ -52,681 +52,125 @@
     },
     "simulation": {
       "method": "Rasengan (original pruned sequence)",
+      "authors_objective": {
+        "source": "rasengan/model/lin_constr_bin_opt.py: obj_func = objective + obj_dir * penalty_lambda * sum_c (expr_c - rhs_c)^2",
+        "penalty_lambda": 32767,
+        "obj_dir": 1,
+        "n_expanded_equalities": 8,
+        "equals_distance_plus_penalty_on_all_states": true,
+        "equals_distance_on_equality_states": true,
+        "min_value_over_equality_states": 40.0
+      },
       "optimisation": {
-        "method": "multistart COBYLA (scipy) on the exact statevector expectation of the original distance objective f",
-        "objective": "sum_x |<x|psi(theta)>|^2 f(x), f = total travel distance of generate_problem.py; no penalty term",
+        "method": "authors' CobylaOptimizer: scipy COBYLA, maxiter 50, tol None, single random start; cost = 1024-shot sampled expectation of obj_func (get_circuit_cost_func)",
+        "objective": "obj_func = distance + 32767 * sum_c (A_c.x - b_c)^2 on the measured bits (lin_constr_bin_opt.py)",
         "n_parameters": 5,
-        "starts": 28,
-        "fixed_starts": 4,
-        "random_starts": 24,
-        "random_start_distribution": "uniform(0, 2 pi) per parameter, numpy default_rng(42)",
-        "cobyla": {
-          "maxiter": 3000,
-          "tol": 1e-09,
-          "rhobeg": 0.5
-        },
         "seed": 42,
-        "total_function_evaluations": 3814,
-        "best_start": "all_pi_over_4",
         "initial_parameters": [
-          0.7853981633974483,
-          0.7853981633974483,
-          0.7853981633974483,
-          0.7853981633974483,
-          0.7853981633974483
+          2.353304971691044,
+          5.9735141613602165,
+          4.599253580133889,
+          3.761482191925223,
+          0.980294029274052
         ],
         "optimized_parameters": [
-          1.5707963142442214,
-          0.6144268176883487,
-          -1.9924033178780522e-08,
-          0.9709609021934111,
-          1.5707963399110307
+          4.676150717095397,
+          8.176205805110433,
+          6.293959075264524,
+          4.470047309455922,
+          1.513448127726897
         ],
-        "initial_objective": 55.75,
-        "final_objective_expectation": 42.0,
-        "best_run_evaluations": 120,
-        "runs": [
-          {
-            "start": "all_pi_over_4",
-            "x0": [
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483
-            ],
-            "x": [
-              1.5707963142442214,
-              0.6144268176883487,
-              -1.9924033178780522e-08,
-              0.9709609021934111,
-              1.5707963399110307
-            ],
-            "fun": 42.0,
-            "f_at_start": 55.75,
-            "nfev": 120,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "all_pi_over_2",
-            "x0": [
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966
-            ],
-            "x": [
-              1.5707963264368752,
-              1.7896749831473322,
-              3.1415926341168405,
-              1.6045802924221413,
-              1.5707963195773904
-            ],
-            "fun": 42.0,
-            "f_at_start": 60.0,
-            "nfev": 137,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "all_0.5",
-            "x0": [
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5
-            ],
-            "x": [
-              1.5707963253224155,
-              0.4959233700512586,
-              1.927443333784593e-08,
-              0.40408233072190053,
-              1.5707963382913588
-            ],
-            "fun": 42.0,
-            "f_at_start": 56.63667621051418,
-            "nfev": 135,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "all_1.0",
-            "x0": [
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "x": [
-              1.5707963074001146,
-              1.0253098728208598,
-              2.4820783998144622e-09,
-              1.0350733738882103,
-              1.5707963155451168
-            ],
-            "fun": 42.0,
-            "f_at_start": 56.298876851644565,
-            "nfev": 107,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_1",
-            "x0": [
-              4.862909272689599,
-              2.757554564287996,
-              5.3947298351621535,
-              4.381692553882582,
-              0.5917337285168199
-            ],
-            "x": [
-              4.712388987087762,
-              2.789272228789435,
-              6.2831853238364905,
-              4.381140965004777,
-              1.5707963377383913
-            ],
-            "fun": 42.0,
-            "f_at_start": 55.6356992765113,
-            "nfev": 126,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_2",
-            "x0": [
-              6.13001602516006,
-              4.782381792256834,
-              4.938987693414485,
-              0.8049616944763924,
-              2.829858307545725
-            ],
-            "x": [
-              4.712388960115897,
-              4.737120262472507,
-              6.2831852947603135,
-              0.5370322445730464,
-              1.5707963343142435
-            ],
-            "fun": 42.0,
-            "f_at_start": 58.03605112502495,
-            "nfev": 142,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_3",
-            "x0": [
-              2.3297926977893746,
-              5.823036161141988,
-              4.0455238622962515,
-              5.169563679814652,
-              2.7860535790666945
-            ],
-            "x": [
-              1.5707962988080104,
-              5.284281424117403,
-              3.1415926565907166,
-              4.7311399434395405,
-              1.5707963391786253
-            ],
-            "fun": 42.0,
-            "f_at_start": 57.197697907575666,
-            "nfev": 141,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_4",
-            "x0": [
-              1.42778299794038,
-              3.4845589853632135,
-              0.40097564589827117,
-              5.200160019627613,
-              3.96886447163218
-            ],
-            "x": [
-              1.5707963072134032,
-              3.679129617058944,
-              1.0678289867298266e-08,
-              5.349430984576019,
-              4.7123890004547295
-            ],
-            "fun": 42.0,
-            "f_at_start": 48.8164064898074,
-            "nfev": 122,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_5",
-            "x0": [
-              4.763205750057398,
-              2.2275523539672073,
-              6.0990755645863075,
-              5.611645507023389,
-              4.890727752164925
-            ],
-            "x": [
-              4.71238897766517,
-              2.213644316255352,
-              6.283185287996793,
-              5.53526283449101,
-              4.712388968154222
-            ],
-            "fun": 42.0,
-            "f_at_start": 42.94635592392293,
-            "nfev": 136,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_6",
-            "x0": [
-              1.2229510693839025,
-              2.93249455316981,
-              0.27522717759345167,
-              0.9694294696110178,
-              4.291723147097387
-            ],
-            "x": [
-              1.570796330046583,
-              2.922370916612994,
-              1.2075856593070535e-08,
-              0.8985891005197084,
-              4.712388993020884
-            ],
-            "fun": 41.99999999999999,
-            "f_at_start": 46.39907653286205,
-            "nfev": 135,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_7",
-            "x0": [
-              4.679478635343389,
-              6.079042935383881,
-              2.047221102960163,
-              2.327666981860357,
-              2.950306174308947
-            ],
-            "x": [
-              4.712388980752626,
-              6.010002754526336,
-              3.1415926581140936,
-              2.422236630921146,
-              4.712388998782369
-            ],
-            "fun": 41.99999999999999,
-            "f_at_start": 58.24116745703456,
-            "nfev": 140,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_8",
-            "x0": [
-              1.1904836595297312,
-              0.8163208934104896,
-              2.988942203015736,
-              1.4257134880181992,
-              4.208565449932414
-            ],
-            "x": [
-              1.5707963083926963,
-              0.8225461300683686,
-              3.1415926541495334,
-              1.415767356648266,
-              4.712388991839512
-            ],
-            "fun": 42.0,
-            "f_at_start": 46.52670655457197,
-            "nfev": 130,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_9",
-            "x0": [
-              2.746706513663991,
-              5.2318714070794075,
-              4.399895400031146,
-              1.9626574915846753,
-              5.229242555882528
-            ],
-            "x": [
-              4.712388993897607,
-              4.4240636984272275,
-              3.1415926533687584,
-              1.159034901430744,
-              4.712388998863895
-            ],
-            "fun": 41.99999999999999,
-            "f_at_start": 58.07836753123539,
-            "nfev": 141,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_10",
-            "x0": [
-              5.056483586765725,
-              2.4345984579721547,
-              1.8116189062614585,
-              4.288245722791693,
-              0.8780907516558714
-            ],
-            "x": [
-              4.7123889693245316,
-              3.0033941529683035,
-              3.1415926406001846,
-              4.346612300040743,
-              1.5707963565573058
-            ],
-            "fun": 42.0,
-            "f_at_start": 59.07061338483234,
-            "nfev": 162,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_11",
-            "x0": [
-              1.2560602805762824,
-              0.046258505127010546,
-              4.944391686582878,
-              4.177381133604818,
-              4.430684746116719
-            ],
-            "x": [
-              1.5707963081692295,
-              -0.023472778460036994,
-              6.283185288846319,
-              4.153296632173253,
-              4.712388998179506
-            ],
-            "fun": 42.00000000000001,
-            "f_at_start": 58.984874758063924,
-            "nfev": 136,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_12",
-            "x0": [
-              4.905465176605784,
-              2.8834528580954224,
-              3.573506325998968,
-              0.8783704446235094,
-              0.719613675271426
-            ],
-            "x": [
-              4.712388950426305,
-              2.8071811644389895,
-              3.141592652555975,
-              0.9013462791828112,
-              1.5707963450910625
-            ],
-            "fun": 42.00000000000001,
-            "f_at_start": 50.120247243946324,
-            "nfev": 136,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_13",
-            "x0": [
-              4.1996996687972095,
-              2.959984760706576,
-              3.5514831993300016,
-              4.806629580925543,
-              3.988052822425423
-            ],
-            "x": [
-              4.712388973393845,
-              2.929339794611961,
-              3.1415926469111652,
-              4.813850401299243,
-              4.712388993363012
-            ],
-            "fun": 42.0,
-            "f_at_start": 50.825419601374264,
-            "nfev": 130,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_14",
-            "x0": [
-              3.4782419565716007,
-              3.5136022160651956,
-              1.9097747902627993,
-              0.19363416535636802,
-              2.7439762834146078
-            ],
-            "x": [
-              4.712388968596357,
-              4.377350199051716,
-              3.1415926252589568,
-              -0.03568626277770824,
-              1.5707963219179792
-            ],
-            "fun": 42.00000000000001,
-            "f_at_start": 58.10361939370526,
-            "nfev": 147,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_15",
-            "x0": [
-              1.3482752634056046,
-              2.5668611718126377,
-              5.362089651060446,
-              1.4698851403582556,
-              0.3663269299490263
-            ],
-            "x": [
-              1.5707963135956144,
-              2.5607597024900013,
-              6.283185296132149,
-              1.4592154447748475,
-              1.570796334653152
-            ],
-            "fun": 41.99999999999999,
-            "f_at_start": 56.67082666174801,
-            "nfev": 136,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_16",
-            "x0": [
-              1.7679871360296158,
-              1.844703985079269,
-              4.158944119911547,
-              3.499936235217341,
-              4.9253777097818086
-            ],
-            "x": [
-              1.5707963336806248,
-              1.862790470201958,
-              3.1415926419686855,
-              3.5860968576749106,
-              4.712388968846563
-            ],
-            "fun": 41.99999999999999,
-            "f_at_start": 55.25982799231281,
-            "nfev": 129,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_17",
-            "x0": [
-              4.1740050759454945,
-              2.5534039568310773,
-              5.114640920678304,
-              1.049121797060959,
-              0.14270416421026036
-            ],
-            "x": [
-              4.712388976793885,
-              3.2824514900858976,
-              6.283185296036092,
-              1.0017556824921248,
-              1.5707963385382269
-            ],
-            "fun": 41.99999999999999,
-            "f_at_start": 58.54756417608937,
-            "nfev": 136,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_18",
-            "x0": [
-              0.5657873957684653,
-              4.538717658171404,
-              2.90206022683632,
-              1.0133004724866397,
-              3.148157169168554
-            ],
-            "x": [
-              1.5707963157607334,
-              4.402303656616498,
-              3.1415926469680744,
-              0.8010598071316458,
-              4.712388967821812
-            ],
-            "fun": 41.99999999999999,
-            "f_at_start": 56.40499495257825,
-            "nfev": 126,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_19",
-            "x0": [
-              0.9570051658730078,
-              4.37510994977821,
-              2.803282555392716,
-              2.3940269695329697,
-              1.8944563284709595
-            ],
-            "x": [
-              1.5707963324353131,
-              4.324489101318844,
-              3.141592659418062,
-              2.41396456349343,
-              1.570796325982161
-            ],
-            "fun": 42.0,
-            "f_at_start": 49.23434766849972,
-            "nfev": 141,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_20",
-            "x0": [
-              3.9601823284556494,
-              2.2733356785813523,
-              0.550720685222402,
-              0.7414529503640942,
-              6.043781272907868
-            ],
-            "x": [
-              4.712388993722382,
-              2.4721185554865284,
-              1.1654954698403204e-08,
-              0.8923407362914627,
-              7.853981627772802
-            ],
-            "fun": 41.99999999999999,
-            "f_at_start": 55.751343834576744,
-            "nfev": 157,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_21",
-            "x0": [
-              5.708780846241116,
-              4.3963895824884425,
-              1.6705102354628563,
-              6.089514774216757,
-              4.893036237750701
-            ],
-            "x": [
-              7.853981633605762,
-              4.306838934159886,
-              3.141592637231161,
-              5.716462121750818,
-              4.712388998797531
-            ],
-            "fun": 42.0,
-            "f_at_start": 58.53871022170218,
-            "nfev": 145,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_22",
-            "x0": [
-              4.504353903384995,
-              2.823421587882001,
-              1.7105441813891258,
-              0.6056422771477703,
-              5.6712181161893485
-            ],
-            "x": [
-              4.712388978886432,
-              3.184479196049304,
-              3.1415926514003787,
-              0.36354967960283835,
-              4.712389000263783
-            ],
-            "fun": 42.0,
-            "f_at_start": 59.704782195750816,
-            "nfev": 122,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_23",
-            "x0": [
-              2.8637268876433697,
-              1.2714865203928138,
-              1.9223821654976467,
-              3.639343885206614,
-              1.110696152473027
-            ],
-            "x": [
-              4.71238898142467,
-              0.4646994303005785,
-              3.141592640269151,
-              3.6394151036932474,
-              1.570796324692683
-            ],
-            "fun": 42.0,
-            "f_at_start": 58.00744931035932,
-            "nfev": 140,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_24",
-            "x0": [
-              5.382266283729374,
-              4.76591876506936,
-              4.52051907389092,
-              2.714920638849496,
-              3.9414976909654507
-            ],
-            "x": [
-              7.853981624897994,
-              6.51186050525853,
-              6.283185320249739,
-              3.844113593184814,
-              4.712388993827463
-            ],
-            "fun": 42.0,
-            "f_at_start": 58.935254501297386,
-            "nfev": 131,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          }
-        ]
+        "cobyla": {
+          "maxiter": 50,
+          "tol": null
+        },
+        "shots_per_cost_evaluation": 1024,
+        "function_evaluations": 50,
+        "cost_history_sampled": [
+          58.8671875,
+          58.07421875,
+          58.068359375,
+          57.6796875,
+          57.603515625,
+          57.638671875,
+          48.39453125,
+          57.984375,
+          51.2421875,
+          50.14453125,
+          46.353515625,
+          51.822265625,
+          46.646484375,
+          55.21875,
+          42.560546875,
+          48.939453125,
+          42.1796875,
+          42.322265625,
+          42.109375,
+          42.326171875,
+          42.14453125,
+          42.111328125,
+          42.150390625,
+          42.03515625,
+          42.009765625,
+          42.14453125,
+          42.1015625,
+          42.0390625,
+          42.009765625,
+          42.029296875,
+          42.025390625,
+          42.009765625,
+          42.03515625,
+          42.029296875,
+          42.076171875,
+          42.087890625,
+          42.0390625,
+          42.056640625,
+          42.0625,
+          42.056640625,
+          42.119140625,
+          42.03515625,
+          42.07421875,
+          42.029296875,
+          42.05859375,
+          42.0703125,
+          42.033203125,
+          42.091796875,
+          42.10546875,
+          42.025390625
+        ],
+        "initial_cost_sampled": 58.8671875,
+        "final_cost_sampled": 42.009765625,
+        "success": false,
+        "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
       },
       "authors_optimizer": {
         "source": "rasengan/solvers/optimizers/non_gradient.py (CobylaOptimizer), abstract_optimizer.py, solvers/qiskit/circuit/build_circuit.py (get_circuit_cost_func), model/lin_constr_bin_opt.py (obj_func)",
-        "optimizer": "scipy COBYLA, maxiter 50 (default), tol None",
-        "initial_parameters": "2 pi * uniform(0, 1) per parameter via np.random (no seed set)",
-        "objective_evaluation": "sampled: circuit run with the provider (default 1024 shots), cost = sum_samples p(x) * obj_func(x)",
-        "obj_func": "objective + obj_dir * penalty_lambda * sum_constraints (expr - rhs)^2 with penalty_lambda = 0x7FFF = 32767, evaluated on the measured bitstring (original + slack bits); i.e. the authors penalise A.x != b classically",
-        "deviation_here": "exact statevector expectation of the original distance objective only (no penalty), deterministic multistart COBYLA with seed 42, more iterations; the authors' penalised objective is reported at our optimum as a diagnostic, not used for optimisation"
+        "optimizer": "scipy COBYLA, maxiter 50 (default), tol None \u2014 used unchanged",
+        "initial_parameters": "2 pi * uniform(0, 1) per parameter via np.random \u2014 used unchanged except for the seed",
+        "objective_evaluation": "sampled: circuit run with 1024 shots, cost = sum_samples p(x) * obj_func(x) \u2014 used unchanged",
+        "obj_func": "objective + obj_dir * penalty_lambda * sum_constraints (expr - rhs)^2 with penalty_lambda = 0x7FFF = 32767, evaluated on the measured bitstring (original + slack bits) \u2014 used unchanged",
+        "reproducibility_differences": [
+          "numpy global RNG seeded with 42 before drawing the start (authors: unseeded)",
+          "cost sampler = qiskit_aer AerSimulator, ideal, seed_simulator 42 + evaluation index (authors: their provider / DDSIM, unseeded)",
+          "circuit = the verified pruned circuit rebuilt with the authors' RasenganCircuit, not transpiled",
+          "final evaluation = 5000 shots, Aer seed 42 (authors' solver returns the inference at the final parameters)"
+        ]
       },
       "exact_statevector_at_optimum": {
-        "max_probability_error_product_vs_circuit": 1.3322676295501878e-15,
-        "expectation_objective": 41.99999999999994,
-        "expectation_authors_penalised_objective": 41.99999999999994,
+        "max_probability_error_product_vs_circuit": 2.220446049250313e-15,
+        "expectation_distance": 42.05589389167892,
+        "expectation_obj_func": 42.05589389167892,
         "probability_ancillas_not_00": 0.0,
-        "probability_valid": 0.9999999999999984,
+        "probability_valid": 0.9999999999999979,
         "probability_optimal": 0.0,
-        "probability_invalid": 7.562789973857214e-34,
-        "probability_slack_equality": 0.9999999999999984,
-        "support_size": 1,
+        "probability_invalid": 7.737643772954425e-34,
+        "probability_slack_equality": 0.9999999999999979,
+        "support_size": 4,
         "support_within_kept_sequence_reachable_set": true,
         "support_within_bfs_reachable_set": true,
-        "support_valid_assignments": 1,
+        "support_valid_assignments": 4,
         "optimum_in_kept_sequence_reachable_set": false,
-        "max_probability_error_aer_vs_statevector": 2.220446049250313e-15
+        "max_probability_error_aer_vs_statevector": 2.6645352591003757e-15
       },
       "parameter_binding_check": {
         "all_zero_returns_feasible_state": true,
@@ -772,9 +216,9 @@
       "shots": 5000,
       "seed": 42,
       "simulator": "qiskit_aer AerSimulator, ideal (no noise), seed_simulator 42",
-      "max_abs_frequency_error_vs_exact": 2.220446049250313e-15,
+      "max_abs_frequency_error_vs_exact": 0.0008805189766661684,
       "all_frequencies_within_4_sigma_of_exact": true,
-      "distinct_bitstrings": 1,
+      "distinct_bitstrings": 4,
       "feasibility_rule": "original constraints of generate_problem.py (slack bits ignored)",
       "feasible_shots": 5000,
       "feasible_rate": 1.0,
@@ -782,10 +226,10 @@
       "invalid_rate": 0.0,
       "optimal_shots": 0,
       "optimal_rate": 0.0,
-      "mean_objective_all_shots": 42.0,
-      "mean_distance_valid_shots": 42.0,
+      "mean_objective_all_shots": 42.0568,
+      "mean_distance_valid_shots": 42.0568,
       "mean_distance_valid_shots_note": null,
-      "distinct_valid_solutions": 1,
+      "distinct_valid_solutions": 4,
       "valid_solutions": [
         {
           "x": [
@@ -807,15 +251,114 @@
             1
           ],
           "distance": 42,
-          "shots": 5000,
+          "shots": 4978,
           "full_states": {
-            "0100001010000001": 5000
+            "0100001010000001": 4978
           },
           "route": [
             "Depot",
             "D3",
             "D1",
             "D2",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "distance": 52,
+          "shots": 12,
+          "full_states": {
+            "1000001001000001": 12
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D3",
+            "D2",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distance": 58,
+          "shots": 8,
+          "full_states": {
+            "0001001001001000": 8
+          },
+          "route": [
+            "Depot",
+            "D4",
+            "D3",
+            "D2",
+            "D1",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "distance": 60,
+          "shots": 2,
+          "full_states": {
+            "0010100001000001": 2
+          },
+          "route": [
+            "Depot",
+            "D2",
+            "D3",
+            "D1",
             "D4",
             "Depot"
           ]
@@ -855,20 +398,23 @@
         "D4",
         "Depot"
       ],
-      "best_route_shots": 5000,
+      "best_route_shots": 4978,
       "classical_optimum": 40,
       "reachability_check": {
         "source": "rasengan/verification/rasengan_constraint_support.json",
-        "sampled_states": 1,
+        "sampled_states": 4,
         "all_sampled_states_in_kept_sequence_reachable_set": true,
         "all_sampled_states_bfs_reachable": true,
         "kept_sequence_reachable_states": 4,
         "kept_sequence_reachable_valid_assignments": 4,
-        "sampled_valid_assignments": 1,
+        "sampled_valid_assignments": 4,
         "optimum_reachable_by_kept_sequence": false
       },
       "counts": {
-        "0100001010000001": 5000
+        "0010100001000001": 2,
+        "1000001001000001": 12,
+        "0001001001001000": 8,
+        "0100001010000001": 4978
       }
     },
     "bitstring_order": "authors' measurement mapping x_i -> c_{n-1-i}: the LEFTMOST character is x_0 = x_1,1 (data qubits only; slack bits follow the original variables)"
@@ -925,623 +471,113 @@
     },
     "simulation": {
       "method": "Rasengan (original pruned sequence)",
+      "authors_objective": {
+        "source": "rasengan/model/lin_constr_bin_opt.py: obj_func = objective + obj_dir * penalty_lambda * sum_c (expr_c - rhs_c)^2",
+        "penalty_lambda": 32767,
+        "obj_dir": 1,
+        "n_expanded_equalities": 1,
+        "equals_distance_plus_penalty_on_all_states": true,
+        "equals_distance_on_equality_states": true,
+        "min_value_over_equality_states": 22.0
+      },
       "optimisation": {
-        "method": "multistart COBYLA (scipy) on the exact statevector expectation of the original distance objective f",
-        "objective": "sum_x |<x|psi(theta)>|^2 f(x), f = total travel distance of generate_problem.py; no penalty term",
+        "method": "authors' CobylaOptimizer: scipy COBYLA, maxiter 50, tol None, single random start; cost = 1024-shot sampled expectation of obj_func (get_circuit_cost_func)",
+        "objective": "obj_func = distance + 32767 * sum_c (A_c.x - b_c)^2 on the measured bits (lin_constr_bin_opt.py)",
         "n_parameters": 4,
-        "starts": 28,
-        "fixed_starts": 4,
-        "random_starts": 24,
-        "random_start_distribution": "uniform(0, 2 pi) per parameter, numpy default_rng(42)",
-        "cobyla": {
-          "maxiter": 3000,
-          "tol": 1e-09,
-          "rhobeg": 0.5
-        },
         "seed": 42,
-        "total_function_evaluations": 5253,
-        "best_start": "all_pi_over_4",
         "initial_parameters": [
-          0.7853981633974483,
-          0.7853981633974483,
-          0.7853981633974483,
-          0.7853981633974483
+          2.353304971691044,
+          5.9735141613602165,
+          4.599253580133889,
+          3.761482191925223
         ],
         "optimized_parameters": [
-          8.933034782957563e-08,
-          1.5707962761417587,
-          -3.9178446137615946e-09,
-          0.6785256142150939
+          3.1492934918711284,
+          5.93733874549939,
+          5.928362032258452,
+          4.72748413966167
         ],
-        "initial_objective": 28.5,
-        "final_objective_expectation": 22.000000000000018,
-        "best_run_evaluations": 143,
-        "runs": [
-          {
-            "start": "all_pi_over_4",
-            "x0": [
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483
-            ],
-            "x": [
-              8.933034782957563e-08,
-              1.5707962761417587,
-              -3.9178446137615946e-09,
-              0.6785256142150939
-            ],
-            "fun": 22.000000000000018,
-            "f_at_start": 28.5,
-            "nfev": 143,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "all_pi_over_2",
-            "x0": [
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966
-            ],
-            "x": [
-              3.14159265190521,
-              1.5707963696890828,
-              3.141592651700822,
-              2.2271335007400173
-            ],
-            "fun": 22.000000000000007,
-            "f_at_start": 36.0,
-            "nfev": 163,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "all_0.5",
-            "x0": [
-              0.5,
-              0.5,
-              0.5,
-              0.5
-            ],
-            "x": [
-              3.874083919932683e-08,
-              1.5707962740906027,
-              -3.487386694993796e-10,
-              1.0111216827834073
-            ],
-            "fun": 22.000000000000004,
-            "f_at_start": 25.874206072103654,
-            "nfev": 187,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "all_1.0",
-            "x0": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "x": [
-              2.58827839491728e-08,
-              1.570796270037234,
-              -1.3867914173592525e-08,
-              0.8053043771797928
-            ],
-            "fun": 22.000000000000007,
-            "f_at_start": 32.0252114366184,
-            "nfev": 179,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_1",
-            "x0": [
-              4.862909272689599,
-              2.757554564287996,
-              5.3947298351621535,
-              4.381692553882582
-            ],
-            "x": [
-              6.283185287767,
-              4.7123889738504765,
-              6.283185326359712,
-              4.353298469593632
-            ],
-            "fun": 22.0,
-            "f_at_start": 32.27269303239862,
-            "nfev": 161,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_2",
-            "x0": [
-              0.5917337285168199,
-              6.13001602516006,
-              4.782381792256834,
-              4.938987693414485
-            ],
-            "x": [
-              -4.59389657177925e-08,
-              6.283185300826609,
-              5.486035870643199,
-              4.712389036265497
-            ],
-            "fun": 24.00000000000001,
-            "f_at_start": 28.10764700095511,
-            "nfev": 120,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_3",
-            "x0": [
-              0.8049616944763924,
-              2.829858307545725,
-              2.3297926977893746,
-              5.823036161141988
-            ],
-            "x": [
-              1.1231934715745477e-08,
-              4.7123889919625155,
-              3.1415926570894284,
-              6.986133461800262
-            ],
-            "fun": 21.999999999999996,
-            "f_at_start": 30.23442296875963,
-            "nfev": 181,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_4",
-            "x0": [
-              4.0455238622962515,
-              5.169563679814652,
-              2.7860535790666945,
-              1.42778299794038
-            ],
-            "x": [
-              3.141592636788748,
-              4.712388955818457,
-              3.141592664419838,
-              1.758522742254292
-            ],
-            "fun": 22.0,
-            "f_at_start": 27.166668237488196,
-            "nfev": 162,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_5",
-            "x0": [
-              3.4845589853632135,
-              0.40097564589827117,
-              5.200160019627613,
-              3.96886447163218
-            ],
-            "x": [
-              3.1415926919137678,
-              1.570796203011845,
-              6.283185318438309,
-              4.280589905304413
-            ],
-            "fun": 22.000000000000032,
-            "f_at_start": 27.345117112898787,
-            "nfev": 189,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_6",
-            "x0": [
-              4.763205750057398,
-              2.2275523539672073,
-              6.0990755645863075,
-              5.611645507023389
-            ],
-            "x": [
-              3.1415926062620394,
-              1.5707963398323561,
-              6.2831853066013625,
-              6.186270431208758
-            ],
-            "fun": 22.000000000000004,
-            "f_at_start": 26.01254382852786,
-            "nfev": 167,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_7",
-            "x0": [
-              4.890727752164925,
-              1.2229510693839025,
-              2.93249455316981,
-              0.27522717759345167
-            ],
-            "x": [
-              6.283185298839262,
-              1.5707963117795383,
-              3.141592642624696,
-              0.3123920070960292
-            ],
-            "fun": 22.0,
-            "f_at_start": 24.63192852147715,
-            "nfev": 196,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_8",
-            "x0": [
-              0.9694294696110178,
-              4.291723147097387,
-              4.679478635343389,
-              6.079042935383881
-            ],
-            "x": [
-              1.1138475397255765e-08,
-              4.712388986599103,
-              6.283185301905696,
-              6.119234921776563
-            ],
-            "fun": 22.000000000000004,
-            "f_at_start": 36.58328571238624,
-            "nfev": 211,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_9",
-            "x0": [
-              2.047221102960163,
-              2.327666981860357,
-              2.950306174308947,
-              1.1904836595297312
-            ],
-            "x": [
-              3.1415926591824452,
-              1.5707963450669225,
-              3.1415926485927694,
-              1.5314843095128698
-            ],
-            "fun": 21.999999999999996,
-            "f_at_start": 27.61592505719871,
-            "nfev": 191,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_10",
-            "x0": [
-              0.8163208934104896,
-              2.988942203015736,
-              1.4257134880181992,
-              4.208565449932414
-            ],
-            "x": [
-              -2.818667838051242e-08,
-              3.141592627494224,
-              2.40112610545174,
-              4.7123890278782214
-            ],
-            "fun": 24.000000000000007,
-            "f_at_start": 31.077017184480805,
-            "nfev": 137,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_11",
-            "x0": [
-              2.746706513663991,
-              5.2318714070794075,
-              4.399895400031146,
-              1.9626574915846753
-            ],
-            "x": [
-              3.1415926380988837,
-              6.283185300125081,
-              4.2458735267842505,
-              1.5707962455230593
-            ],
-            "fun": 24.00000000000002,
-            "f_at_start": 33.12544481451692,
-            "nfev": 146,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_12",
-            "x0": [
-              5.229242555882528,
-              5.056483586765725,
-              2.4345984579721547,
-              1.8116189062614585
-            ],
-            "x": [
-              6.283185292370118,
-              4.712389058550094,
-              3.1415926727908507,
-              1.5312046040848093
-            ],
-            "fun": 22.000000000000014,
-            "f_at_start": 30.551683436949034,
-            "nfev": 183,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_13",
-            "x0": [
-              4.288245722791693,
-              0.8780907516558714,
-              1.2560602805762824,
-              0.046258505127010546
-            ],
-            "x": [
-              3.141592716907448,
-              1.5707962216739764,
-              -2.428365429520871e-11,
-              0.7930327533782588
-            ],
-            "fun": 22.00000000000003,
-            "f_at_start": 34.69228861956209,
-            "nfev": 203,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_14",
-            "x0": [
-              4.944391686582878,
-              4.177381133604818,
-              4.430684746116719,
-              4.905465176605784
-            ],
-            "x": [
-              6.283185319492966,
-              3.1415926598918404,
-              3.9207823218265636,
-              4.712388979556768
-            ],
-            "fun": 23.999999999999996,
-            "f_at_start": 35.15598688351048,
-            "nfev": 130,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_15",
-            "x0": [
-              2.8834528580954224,
-              3.573506325998968,
-              0.8783704446235094,
-              0.719613675271426
-            ],
-            "x": [
-              3.141592633909655,
-              3.1415927109506705,
-              0.5694993126894429,
-              1.5707962901304462
-            ],
-            "fun": 24.000000000000004,
-            "f_at_start": 26.936950857405733,
-            "nfev": 120,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_16",
-            "x0": [
-              4.1996996687972095,
-              2.959984760706576,
-              3.5514831993300016,
-              4.806629580925543
-            ],
-            "x": [
-              3.1415927042771896,
-              4.7123889194551545,
-              3.1415926452751437,
-              4.1125891026754395
-            ],
-            "fun": 22.00000000000001,
-            "f_at_start": 28.278743798438423,
-            "nfev": 212,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_17",
-            "x0": [
-              3.988052822425423,
-              3.4782419565716007,
-              3.5136022160651956,
-              1.9097747902627993
-            ],
-            "x": [
-              3.1415926423177196,
-              4.712388924840145,
-              3.141592650956669,
-              2.335287566263361
-            ],
-            "fun": 22.000000000000004,
-            "f_at_start": 27.884616032553023,
-            "nfev": 186,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_18",
-            "x0": [
-              0.19363416535636802,
-              2.7439762834146078,
-              1.3482752634056046,
-              2.5668611718126377
-            ],
-            "x": [
-              1.2099019248742945e-08,
-              3.141592642018581,
-              1.1617707803861785,
-              1.5707963314064097
-            ],
-            "fun": 23.999999999999996,
-            "f_at_start": 28.612587931156405,
-            "nfev": 132,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_19",
-            "x0": [
-              5.362089651060446,
-              1.4698851403582556,
-              0.3663269299490263,
-              1.7679871360296158
-            ],
-            "x": [
-              6.283185351858673,
-              1.5707963944045202,
-              -1.9226536296423245e-08,
-              2.3587936280124095
-            ],
-            "fun": 22.000000000000018,
-            "f_at_start": 26.96630768592875,
-            "nfev": 149,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_20",
-            "x0": [
-              1.844703985079269,
-              4.158944119911547,
-              3.499936235217341,
-              4.9253777097818086
-            ],
-            "x": [
-              3.1415928045745485,
-              4.712389143513587,
-              3.1415926665268565,
-              5.57355196790554
-            ],
-            "fun": 22.0000000000001,
-            "f_at_start": 28.252301948158838,
-            "nfev": 164,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_21",
-            "x0": [
-              4.1740050759454945,
-              2.5534039568310773,
-              5.114640920678304,
-              1.049121797060959
-            ],
-            "x": [
-              3.1415926659243048,
-              4.712388914298684,
-              6.283185317874078,
-              1.662604809943387
-            ],
-            "fun": 22.000000000000004,
-            "f_at_start": 33.371102392385566,
-            "nfev": 224,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_22",
-            "x0": [
-              0.14270416421026036,
-              0.5657873957684653,
-              4.538717658171404,
-              2.90206022683632
-            ],
-            "x": [
-              2.0622602820170207e-09,
-              -2.3619695206166282e-08,
-              5.292211382743769,
-              4.712388992191631
-            ],
-            "fun": 24.0,
-            "f_at_start": 31.12563857529595,
-            "nfev": 128,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_23",
-            "x0": [
-              1.0133004724866397,
-              3.148157169168554,
-              0.9570051658730078,
-              4.37510994977821
-            ],
-            "x": [
-              1.1007315276710409e-08,
-              1.5707963624744736,
-              -2.0974262058754067e-09,
-              5.219000771615335
-            ],
-            "fun": 21.999999999999996,
-            "f_at_start": 31.39406790155872,
-            "nfev": 172,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_24",
-            "x0": [
-              2.803282555392716,
-              2.3940269695329697,
-              1.8944563284709595,
-              3.9601823284556494
-            ],
-            "x": [
-              3.141592655126684,
-              3.1415966101097155,
-              2.7448439372952973,
-              4.712388973200558
-            ],
-            "fun": 24.000000000001414,
-            "f_at_start": 31.440357242907417,
-            "nfev": 689,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          }
-        ]
+        "cobyla": {
+          "maxiter": 50,
+          "tol": null
+        },
+        "shots_per_cost_evaluation": 1024,
+        "function_evaluations": 40,
+        "cost_history_sampled": [
+          31.58984375,
+          28.08984375,
+          31.658203125,
+          26.310546875,
+          24.603515625,
+          27.111328125,
+          25.296875,
+          24.359375,
+          24.35546875,
+          24.326171875,
+          24.09375,
+          24.126953125,
+          24.310546875,
+          24.029296875,
+          23.884765625,
+          23.88671875,
+          23.970703125,
+          23.9609375,
+          23.970703125,
+          23.94140625,
+          23.9765625,
+          23.982421875,
+          24.0,
+          23.93359375,
+          23.9609375,
+          23.9453125,
+          23.927734375,
+          23.962890625,
+          23.958984375,
+          23.8984375,
+          23.966796875,
+          24.03125,
+          23.9609375,
+          23.927734375,
+          23.970703125,
+          23.994140625,
+          23.9765625,
+          23.986328125,
+          24.046875,
+          23.943359375
+        ],
+        "initial_cost_sampled": 31.58984375,
+        "final_cost_sampled": 23.884765625,
+        "success": true,
+        "message": "Return from COBYLA because the trust region radius reaches its lower bound."
       },
       "authors_optimizer": {
         "source": "rasengan/solvers/optimizers/non_gradient.py (CobylaOptimizer), abstract_optimizer.py, solvers/qiskit/circuit/build_circuit.py (get_circuit_cost_func), model/lin_constr_bin_opt.py (obj_func)",
-        "optimizer": "scipy COBYLA, maxiter 50 (default), tol None",
-        "initial_parameters": "2 pi * uniform(0, 1) per parameter via np.random (no seed set)",
-        "objective_evaluation": "sampled: circuit run with the provider (default 1024 shots), cost = sum_samples p(x) * obj_func(x)",
-        "obj_func": "objective + obj_dir * penalty_lambda * sum_constraints (expr - rhs)^2 with penalty_lambda = 0x7FFF = 32767, evaluated on the measured bitstring (original + slack bits); i.e. the authors penalise A.x != b classically",
-        "deviation_here": "exact statevector expectation of the original distance objective only (no penalty), deterministic multistart COBYLA with seed 42, more iterations; the authors' penalised objective is reported at our optimum as a diagnostic, not used for optimisation"
+        "optimizer": "scipy COBYLA, maxiter 50 (default), tol None \u2014 used unchanged",
+        "initial_parameters": "2 pi * uniform(0, 1) per parameter via np.random \u2014 used unchanged except for the seed",
+        "objective_evaluation": "sampled: circuit run with 1024 shots, cost = sum_samples p(x) * obj_func(x) \u2014 used unchanged",
+        "obj_func": "objective + obj_dir * penalty_lambda * sum_constraints (expr - rhs)^2 with penalty_lambda = 0x7FFF = 32767, evaluated on the measured bitstring (original + slack bits) \u2014 used unchanged",
+        "reproducibility_differences": [
+          "numpy global RNG seeded with 42 before drawing the start (authors: unseeded)",
+          "cost sampler = qiskit_aer AerSimulator, ideal, seed_simulator 42 + evaluation index (authors: their provider / DDSIM, unseeded)",
+          "circuit = the verified pruned circuit rebuilt with the authors' RasenganCircuit, not transpiled",
+          "final evaluation = 5000 shots, Aer seed 42 (authors' solver returns the inference at the final parameters)"
+        ]
       },
       "exact_statevector_at_optimum": {
-        "max_probability_error_product_vs_circuit": 1.1102230246251565e-15,
-        "expectation_objective": 21.999999999999993,
-        "expectation_authors_penalised_objective": 21.999999999999993,
+        "max_probability_error_product_vs_circuit": 1.2212453270876722e-15,
+        "expectation_distance": 23.96629521265357,
+        "expectation_obj_func": 23.96629521265357,
         "probability_ancillas_not_00": 0.0,
-        "probability_valid": 0.9999999999999987,
-        "probability_optimal": 0.9999999999999882,
-        "probability_invalid": 7.438400021896445e-34,
-        "probability_slack_equality": 0.9999999999999987,
-        "support_size": 1,
+        "probability_valid": 0.9999999999999986,
+        "probability_optimal": 0.10103956267444364,
+        "probability_invalid": 4.1754389803199795e-35,
+        "probability_slack_equality": 0.9999999999999986,
+        "support_size": 6,
         "support_within_kept_sequence_reachable_set": true,
         "support_within_bfs_reachable_set": true,
-        "support_valid_assignments": 1,
+        "support_valid_assignments": 6,
         "optimum_in_kept_sequence_reachable_set": true,
-        "max_probability_error_aer_vs_statevector": 1.5543122344752192e-15
+        "max_probability_error_aer_vs_statevector": 9.992007221626409e-16
       },
       "parameter_binding_check": {
         "all_zero_returns_feasible_state": true,
@@ -1580,20 +616,20 @@
       "shots": 5000,
       "seed": 42,
       "simulator": "qiskit_aer AerSimulator, ideal (no noise), seed_simulator 42",
-      "max_abs_frequency_error_vs_exact": 1.176836406102666e-14,
+      "max_abs_frequency_error_vs_exact": 0.0021755999562699246,
       "all_frequencies_within_4_sigma_of_exact": true,
-      "distinct_bitstrings": 1,
+      "distinct_bitstrings": 3,
       "feasibility_rule": "original constraints of generate_problem.py (slack bits ignored)",
       "feasible_shots": 5000,
       "feasible_rate": 1.0,
       "invalid_shots": 0,
       "invalid_rate": 0.0,
-      "optimal_shots": 5000,
-      "optimal_rate": 1.0,
-      "mean_objective_all_shots": 22.0,
-      "mean_distance_valid_shots": 22.0,
+      "optimal_shots": 496,
+      "optimal_rate": 0.0992,
+      "mean_objective_all_shots": 23.9696,
+      "mean_distance_valid_shots": 23.9696,
       "mean_distance_valid_shots_note": null,
-      "distinct_valid_solutions": 1,
+      "distinct_valid_solutions": 3,
       "valid_solutions": [
         {
           "x": [
@@ -1603,14 +639,52 @@
             0
           ],
           "distance": 22,
-          "shots": 5000,
+          "shots": 496,
           "full_states": {
-            "1010": 5000
+            "1010": 496
           },
           "route": [
             "Depot",
             "D1",
             "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "distance": 24,
+          "shots": 4434,
+          "full_states": {
+            "1001": 4434
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "distance": 36,
+          "shots": 70,
+          "full_states": {
+            "1100": 70
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D2",
             "Depot"
           ]
         }
@@ -1633,20 +707,22 @@
         "D3",
         "Depot"
       ],
-      "best_route_shots": 5000,
+      "best_route_shots": 496,
       "classical_optimum": 22,
       "reachability_check": {
         "source": "rasengan/verification/rasengan_constraint_support.json",
-        "sampled_states": 1,
+        "sampled_states": 3,
         "all_sampled_states_in_kept_sequence_reachable_set": true,
         "all_sampled_states_bfs_reachable": true,
         "kept_sequence_reachable_states": 6,
         "kept_sequence_reachable_valid_assignments": 6,
-        "sampled_valid_assignments": 1,
+        "sampled_valid_assignments": 3,
         "optimum_reachable_by_kept_sequence": true
       },
       "counts": {
-        "1010": 5000
+        "1010": 496,
+        "1100": 70,
+        "1001": 4434
       }
     },
     "bitstring_order": "authors' measurement mapping x_i -> c_{n-1-i}: the LEFTMOST character is x_0 = x_1 (data qubits only; slack bits follow the original variables)"
@@ -1720,1607 +796,155 @@
     },
     "simulation": {
       "method": "Rasengan (original pruned sequence)",
+      "authors_objective": {
+        "source": "rasengan/model/lin_constr_bin_opt.py: obj_func = objective + obj_dir * penalty_lambda * sum_c (expr_c - rhs_c)^2",
+        "penalty_lambda": 32767,
+        "obj_dir": 1,
+        "n_expanded_equalities": 1,
+        "equals_distance_plus_penalty_on_all_states": true,
+        "equals_distance_on_equality_states": true,
+        "min_value_over_equality_states": 22.0
+      },
       "optimisation": {
-        "method": "multistart COBYLA (scipy) on the exact statevector expectation of the original distance objective f",
-        "objective": "sum_x |<x|psi(theta)>|^2 f(x), f = total travel distance of generate_problem.py; no penalty term",
+        "method": "authors' CobylaOptimizer: scipy COBYLA, maxiter 50, tol None, single random start; cost = 1024-shot sampled expectation of obj_func (get_circuit_cost_func)",
+        "objective": "obj_func = distance + 32767 * sum_c (A_c.x - b_c)^2 on the measured bits (lin_constr_bin_opt.py)",
         "n_parameters": 21,
-        "starts": 28,
-        "fixed_starts": 4,
-        "random_starts": 24,
-        "random_start_distribution": "uniform(0, 2 pi) per parameter, numpy default_rng(42)",
-        "cobyla": {
-          "maxiter": 3000,
-          "tol": 1e-09,
-          "rhobeg": 0.5
-        },
         "seed": 42,
-        "total_function_evaluations": 73124,
-        "best_start": "all_0.5",
         "initial_parameters": [
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5
+          2.353304971691044,
+          5.9735141613602165,
+          4.599253580133889,
+          3.761482191925223,
+          0.980294029274052,
+          0.9801424781769557,
+          0.3649500985631483,
+          5.442345232562516,
+          3.776917009710014,
+          4.448951217224888,
+          0.12933619211510794,
+          6.094123332392967,
+          5.230391369746984,
+          1.3341659803533248,
+          1.1424399624340646,
+          1.152364521581569,
+          1.9116103907867292,
+          3.297141901079666,
+          2.713990594641554,
+          1.8298466547148808,
+          3.844385118274953
         ],
         "optimized_parameters": [
-          -2.007941723976089e-09,
-          1.2247183108164144,
-          0.578076198445261,
-          1.5707963395003013,
-          1.0287651196199568,
-          0.49499481783181304,
-          8.406304914158012e-10,
-          0.020827560274298274,
-          1.5707971418618119,
-          1.4331314683417065,
-          1.5234806392468019,
-          1.2574931545491566,
-          1.570796329781811,
-          1.3125845396653522e-08,
-          0.09642475078299105,
-          1.3085105090076496,
-          1.5707971112983319,
-          0.17840562709641714,
-          0.22202781051985745,
-          0.6198197086790169,
-          1.5707963408334527
+          1.5665618386777522,
+          6.460954527628927,
+          4.778734610556343,
+          4.794008154628939,
+          0.45735593323776846,
+          2.0476974826596646,
+          -0.011550611901134569,
+          5.896271326445177,
+          4.634191706598226,
+          4.268429118631767,
+          0.5760990765021042,
+          6.545986904503878,
+          5.5240885892133225,
+          1.3500811251207139,
+          1.3299315099392879,
+          1.5757258053931957,
+          1.693117337836365,
+          3.770591881971959,
+          3.172186712435983,
+          3.336108313917635,
+          3.773579931492013
         ],
-        "initial_objective": 31.96886001268614,
-        "final_objective_expectation": 7.340322010391367e-13,
-        "best_run_evaluations": 3000,
-        "runs": [
-          {
-            "start": "all_pi_over_4",
-            "x0": [
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483,
-              0.7853981633974483
-            ],
-            "x": [
-              -0.0005221564231593438,
-              0.4078603197270779,
-              1.0692340512434961,
-              1.7783620321621585,
-              1.3298110572079782,
-              1.535691072481566,
-              -2.1261462045861517e-05,
-              0.15404816644464778,
-              1.2977642308879946,
-              1.570534067087157,
-              1.4304277237062073,
-              1.9580852875783692,
-              1.3144713450108572,
-              3.7820350801452266e-05,
-              1.8386691064543688,
-              1.568712139800518,
-              1.2977600613224451,
-              0.8789874889074288,
-              0.8551225334475527,
-              0.16134981465061113,
-              0.36120879366428166
-            ],
-            "fun": 0.0003328676553650575,
-            "f_at_start": 32.227661132812486,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "all_pi_over_2",
-            "x0": [
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966,
-              1.5707963267948966
-            ],
-            "x": [
-              2.1006095122101547,
-              1.561745637971335,
-              1.6865926189245168,
-              1.8926185715484742,
-              1.580454072957679,
-              1.5074782759787002,
-              1.570798090101269,
-              1.6236799011915803,
-              2.5746743366767584,
-              1.7762913305541297,
-              1.565042078022669,
-              1.2927850926529418,
-              2.249011953231999,
-              1.5702544901997433,
-              1.5708009362581867,
-              1.5975363828305054,
-              1.6092737993609745,
-              1.8468150684139115,
-              1.5739457903986076,
-              2.654071924045985,
-              2.7770380728751296
-            ],
-            "fun": 10.000015704550076,
-            "f_at_start": 28.0,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "all_0.5",
-            "x0": [
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5
-            ],
-            "x": [
-              -2.007941723976089e-09,
-              1.2247183108164144,
-              0.578076198445261,
-              1.5707963395003013,
-              1.0287651196199568,
-              0.49499481783181304,
-              8.406304914158012e-10,
-              0.020827560274298274,
-              1.5707971418618119,
-              1.4331314683417065,
-              1.5234806392468019,
-              1.2574931545491566,
-              1.570796329781811,
-              1.3125845396653522e-08,
-              0.09642475078299105,
-              1.3085105090076496,
-              1.5707971112983319,
-              0.17840562709641714,
-              0.22202781051985745,
-              0.6198197086790169,
-              1.5707963408334527
-            ],
-            "fun": 7.340322010391367e-13,
-            "f_at_start": 31.96886001268614,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "all_1.0",
-            "x0": [
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "x": [
-              1.46417618057285,
-              1.570796326148415,
-              1.0603559871434824,
-              1.0070314236346125,
-              1.5707963263047906,
-              1.0132084645028017,
-              -7.18849708057076e-11,
-              1.0327820592490895,
-              1.7220456867589793,
-              1.5707963269301788,
-              2.2185065412665086,
-              1.6430302784862658,
-              1.5707963276877346,
-              -3.187799262370447e-11,
-              1.5707963265635057,
-              2.1223994746209733,
-              0.23604179453253166,
-              1.0077418506029145,
-              1.2421159342036945,
-              0.5935224778432593,
-              -0.8777736339650499
-            ],
-            "fun": 2.4490629920302944e-17,
-            "f_at_start": 28.48597025344892,
-            "nfev": 843,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_1",
-            "x0": [
-              4.862909272689599,
-              2.757554564287996,
-              5.3947298351621535,
-              4.381692553882582,
-              0.5917337285168199,
-              6.13001602516006,
-              4.782381792256834,
-              4.938987693414485,
-              0.8049616944763924,
-              2.829858307545725,
-              2.3297926977893746,
-              5.823036161141988,
-              4.0455238622962515,
-              5.169563679814652,
-              2.7860535790666945,
-              1.42778299794038,
-              3.4845589853632135,
-              0.40097564589827117,
-              5.200160019627613,
-              3.96886447163218,
-              4.763205750057398
-            ],
-            "x": [
-              4.635814963297863,
-              2.5709540476691464,
-              4.712398045027225,
-              4.592614318527128,
-              1.5669422260625514,
-              6.907660766658904,
-              6.2831200549192445,
-              4.712397306116697,
-              1.0487263081102034,
-              2.669281584203422,
-              2.0363725929367025,
-              6.0937823068932255,
-              4.712203309998121,
-              6.2831858519803,
-              1.8911455214601685,
-              1.5707227147532186,
-              2.8001323600659993,
-              1.0356798420067723,
-              6.191925300985589,
-              4.171715126418466,
-              6.039547573070409
-            ],
-            "fun": 3.913650601402089e-06,
-            "f_at_start": 34.38631986521493,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_2",
-            "x0": [
-              2.2275523539672073,
-              6.0990755645863075,
-              5.611645507023389,
-              4.890727752164925,
-              1.2229510693839025,
-              2.93249455316981,
-              0.27522717759345167,
-              0.9694294696110178,
-              4.291723147097387,
-              4.679478635343389,
-              6.079042935383881,
-              2.047221102960163,
-              2.327666981860357,
-              2.950306174308947,
-              1.1904836595297312,
-              0.8163208934104896,
-              2.988942203015736,
-              1.4257134880181992,
-              4.208565449932414,
-              2.746706513663991,
-              5.2318714070794075
-            ],
-            "x": [
-              3.3746488120951,
-              4.718840661430202,
-              5.1308646324269915,
-              4.712415672384079,
-              1.5137006918102518,
-              3.2526843214347276,
-              1.6710651861573208e-05,
-              1.5598469739845617,
-              3.26601106922478,
-              4.7138694373554895,
-              6.871915787752893,
-              1.5707905630633325,
-              2.204073711840014,
-              3.1416144711436074,
-              1.8307914760305934,
-              1.5734882997971558,
-              2.7840785785686166,
-              1.2280387755610673,
-              4.201689369365166,
-              3.141574249781131,
-              4.888286709483783
-            ],
-            "fun": 2.4209965928126023e-05,
-            "f_at_start": 23.938509047287187,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_3",
-            "x0": [
-              4.399895400031146,
-              1.9626574915846753,
-              5.229242555882528,
-              5.056483586765725,
-              2.4345984579721547,
-              1.8116189062614585,
-              4.288245722791693,
-              0.8780907516558714,
-              1.2560602805762824,
-              0.046258505127010546,
-              4.944391686582878,
-              4.177381133604818,
-              4.430684746116719,
-              4.905465176605784,
-              2.8834528580954224,
-              3.573506325998968,
-              0.8783704446235094,
-              0.719613675271426,
-              4.1996996687972095,
-              2.959984760706576,
-              3.5514831993300016
-            ],
-            "x": [
-              4.680930917850249,
-              2.912532687481821,
-              4.712368067512461,
-              4.730598377470493,
-              1.8302919554255848,
-              1.8070373288109443,
-              4.712427334498036,
-              1.3853458358061277,
-              1.1450445624567627,
-              -0.19667425539211314,
-              4.95165061700134,
-              4.012040480274396,
-              4.70420015593178,
-              4.712384303823343,
-              1.5707378115961401,
-              4.6648004791910775,
-              0.12240024206154741,
-              1.7884755472554614,
-              4.282937877318123,
-              2.503084122340939,
-              3.1412396241952996
-            ],
-            "fun": 10.000036876200902,
-            "f_at_start": 34.71910862781014,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_4",
-            "x0": [
-              4.806629580925543,
-              3.988052822425423,
-              3.4782419565716007,
-              3.5136022160651956,
-              1.9097747902627993,
-              0.19363416535636802,
-              2.7439762834146078,
-              1.3482752634056046,
-              2.5668611718126377,
-              5.362089651060446,
-              1.4698851403582556,
-              0.3663269299490263,
-              1.7679871360296158,
-              1.844703985079269,
-              4.158944119911547,
-              3.499936235217341,
-              4.9253777097818086,
-              4.1740050759454945,
-              2.5534039568310773,
-              5.114640920678304,
-              1.049121797060959
-            ],
-            "x": [
-              5.633282637660874,
-              4.712388980357219,
-              3.907695503055395,
-              4.3534945265879985,
-              1.570796333615295,
-              0.9294416584229561,
-              3.141592653562427,
-              1.5707963260713487,
-              2.220698996178804,
-              6.010948500247871,
-              1.4095534911371324,
-              0.41496295617855483,
-              1.570796329470256,
-              3.1415926535067102,
-              4.094092161950109,
-              4.208031111377943,
-              4.71238898025042,
-              4.037681561971213,
-              2.651707903692185,
-              5.7868340469093,
-              1.1985966611755714
-            ],
-            "fun": 7.815921217270843e-17,
-            "f_at_start": 36.61929546205333,
-            "nfev": 2141,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_5",
-            "x0": [
-              0.14270416421026036,
-              0.5657873957684653,
-              4.538717658171404,
-              2.90206022683632,
-              1.0133004724866397,
-              3.148157169168554,
-              0.9570051658730078,
-              4.37510994977821,
-              2.803282555392716,
-              2.3940269695329697,
-              1.8944563284709595,
-              3.9601823284556494,
-              2.2733356785813523,
-              0.550720685222402,
-              0.7414529503640942,
-              6.043781272907868,
-              5.708780846241116,
-              4.3963895824884425,
-              1.6705102354628563,
-              6.089514774216757,
-              4.893036237750701
-            ],
-            "x": [
-              -9.822833951657891e-05,
-              0.9956998604790516,
-              5.60954386043242,
-              3.1371780558144606,
-              2.3764816219166125,
-              3.8275640941323306,
-              1.5707813026376038,
-              5.225986208701475,
-              2.8181660724017363,
-              1.5707539630412486,
-              1.5696457362947533,
-              3.693077982938677,
-              2.2043503816089323,
-              0.8091242530866526,
-              1.5707871435170135,
-              5.770114908790764,
-              5.684073159270111,
-              4.764340526782076,
-              1.6499181147458437,
-              6.325807518845836,
-              5.3426926114913975
-            ],
-            "fun": 10.00009884666553,
-            "f_at_start": 30.448816082303168,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_6",
-            "x0": [
-              4.504353903384995,
-              2.823421587882001,
-              1.7105441813891258,
-              0.6056422771477703,
-              5.6712181161893485,
-              2.8637268876433697,
-              1.2714865203928138,
-              1.9223821654976467,
-              3.639343885206614,
-              1.110696152473027,
-              5.382266283729374,
-              4.76591876506936,
-              4.52051907389092,
-              2.714920638849496,
-              3.9414976909654507,
-              3.6699957762259388,
-              4.083106618809832,
-              0.5305793178609056,
-              2.6125949599348877,
-              0.2614695657794596,
-              3.103835857358768
-            ],
-            "x": [
-              3.682593352407506,
-              2.539114213619907,
-              1.570783484037988,
-              1.322845979671488,
-              5.202493251592175,
-              3.6719143052986625,
-              1.570672673689147,
-              1.7461877314688068,
-              3.5717755564956586,
-              0.9892694290541126,
-              5.190698763438643,
-              4.705106523241097,
-              4.713191612454188,
-              2.6099951821425433,
-              4.712344594025902,
-              4.9501164594049065,
-              3.8297358783269777,
-              0.9164388412039502,
-              3.1697616617124864,
-              -0.07592101860388414,
-              3.0958731180545156
-            ],
-            "fun": 10.000345978357085,
-            "f_at_start": 32.41325104603151,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_7",
-            "x0": [
-              2.0725791227378023,
-              0.9080722600151934,
-              0.6497000075131015,
-              3.692279741750834,
-              1.0718672334191122,
-              5.812701135161332,
-              3.6509148155385467,
-              2.179447259357543,
-              3.7128315338608417,
-              0.14328094740061353,
-              6.022805164700273,
-              3.030401868601847,
-              4.918070479270873,
-              0.5198079199756344,
-              3.0577644739388714,
-              3.083202977058582,
-              5.89253740258313,
-              3.5922732983917576,
-              2.9750216478263147,
-              1.6774575637135132,
-              2.083309452418991
-            ],
-            "x": [
-              3.141592653803923,
-              0.6029842756385505,
-              1.3068046327370335,
-              4.431636275895834,
-              1.570796329680329,
-              5.5911537339145845,
-              3.1415926536625,
-              1.810280847985851,
-              4.712388980440105,
-              1.2040403733587464,
-              6.203884888895291,
-              2.938767742288951,
-              4.71238898074174,
-              2.550967522302029e-10,
-              2.524670694923208,
-              2.9941497853489056,
-              4.71238898042635,
-              4.0089717789786,
-              3.834675255078454,
-              1.2952284807821874,
-              3.4163092047291284
-            ],
-            "fun": 3.0153464814980076e-17,
-            "f_at_start": 30.552074594462425,
-            "nfev": 1141,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_8",
-            "x0": [
-              3.271481189063062,
-              2.7577620385414057,
-              0.13579270276168368,
-              5.1917452775391375,
-              5.63074419449434,
-              0.8812110153413933,
-              3.4811117567309955,
-              0.6822015014183531,
-              4.223809075484783,
-              1.767043978499777,
-              4.143274609517809,
-              4.567841878886031,
-              4.829554627617463,
-              0.6769563286117192,
-              5.755472166571081,
-              1.4464771650978903,
-              0.23507002327020368,
-              3.4862408833328793,
-              2.330573444069971,
-              5.213722722097901,
-              5.078393773780693
-            ],
-            "x": [
-              3.1415928158589677,
-              2.7096070280775795,
-              0.856277960190173,
-              4.712389660607927,
-              5.722866134897286,
-              1.3397204311103803,
-              3.1415926833849412,
-              1.2382547287926295,
-              4.458863261506066,
-              1.5707970289227131,
-              4.667000415220365,
-              4.712388645255159,
-              5.468727146830323,
-              3.872572070219655e-09,
-              5.3697748268749,
-              1.57079715703574,
-              1.3172705261889337,
-              3.101908422458574,
-              2.8244015761124244,
-              5.7881678934798675,
-              4.712389025260317
-            ],
-            "fun": 1.0666883069463346e-12,
-            "f_at_start": 22.060389192705593,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_9",
-            "x0": [
-              1.9926424317188867,
-              5.9872434783225374,
-              1.8278906861984423,
-              3.236199386746806,
-              1.6082760962052536,
-              5.881335206211572,
-              1.034261420878234,
-              0.28218174390221606,
-              2.733795454608123,
-              6.23527956327969,
-              5.602573498078935,
-              4.703642908688713,
-              5.597014290433853,
-              5.613690799298587,
-              3.2600832264874273,
-              1.9850407765744165,
-              4.850697170399738,
-              4.157340327065562,
-              2.3477607519733885,
-              0.5935515807823238,
-              4.692217513582554
-            ],
-            "x": [
-              3.141592661872672,
-              6.746123505907467,
-              2.7500919695726425,
-              3.748220912014016,
-              1.5707963604028905,
-              6.384959359235506,
-              1.5707963727277283,
-              1.3988821682217235e-08,
-              2.999969048285363,
-              6.687591904567533,
-              5.552525861675924,
-              3.907488787216869,
-              5.739302211773382,
-              4.712388916162313,
-              3.777431620418531,
-              3.141592609650056,
-              4.712388966306461,
-              4.004792572919743,
-              2.6101611730713588,
-              0.48392693692512095,
-              5.627396919450147
-            ],
-            "fun": 10.000000000000048,
-            "f_at_start": 35.66885294680489,
-            "nfev": 692,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_10",
-            "x0": [
-              1.6490880573613171,
-              5.88617062300646,
-              1.514062776338335,
-              0.7713108372675938,
-              5.222034930105975,
-              0.9631137660360846,
-              1.1263759998596485,
-              3.766033149060049,
-              5.49503536520695,
-              1.2342354054385403,
-              1.9498211420358793,
-              4.88457865736729,
-              6.106165521355119,
-              3.1462496638462345,
-              0.9041346737698559,
-              0.08756427816479942,
-              1.4429713933940016,
-              0.8282634219560965,
-              4.257855021327113,
-              0.7654962030188757,
-              3.181364786944006
-            ],
-            "x": [
-              3.1414910348893517,
-              5.173121702311329,
-              2.024095014213854,
-              1.648938630051026,
-              6.775157734355979,
-              1.5535000226882194,
-              0.00024068997720911065,
-              3.75141725582289,
-              4.712237666158863,
-              2.1510258686439863,
-              1.2732164805494393,
-              4.783440194779686,
-              5.784252051637812,
-              3.1416894113079548,
-              2.482577698252103,
-              -0.2384242975096487,
-              1.5708102068954726,
-              0.7419012110883999,
-              5.266621448378821,
-              0.07182050058057719,
-              4.077835597823619
-            ],
-            "fun": 8.133590859911663e-05,
-            "f_at_start": 34.887975128905616,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_11",
-            "x0": [
-              4.362179534958098,
-              3.6512633408147948,
-              1.2552274392427012,
-              5.05246340805114,
-              4.495035565453527,
-              4.643173435642874,
-              0.8234601389769032,
-              0.7775680808034326,
-              5.8280473919741045,
-              2.4980574658958647,
-              1.8909163984129185,
-              3.069864095075119,
-              4.164898682291304,
-              6.004358007876623,
-              1.7997947240423582,
-              5.81074273500916,
-              0.15619679102208317,
-              3.488412182122775,
-              3.983383106832131,
-              0.6653730113151975,
-              0.8817796942874793
-            ],
-            "x": [
-              4.638093228007513,
-              3.1415947636823547,
-              1.5707963207276028,
-              5.1951846489550455,
-              4.71238898342275,
-              5.196179840723411,
-              -1.3230950368866555e-09,
-              0.12134731997989649,
-              7.853981545366955,
-              3.1415947767958037,
-              2.0224722093281993,
-              4.552200480173576,
-              4.7123889735925735,
-              6.283185300968709,
-              1.5707963328318328,
-              6.404532654993748,
-              -0.07429579129313282,
-              4.287369533234892,
-              4.20660699409828,
-              0.33405442461908813,
-              0.8563795928477633
-            ],
-            "fun": 7.37197012902312e-12,
-            "f_at_start": 26.329326458845426,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_12",
-            "x0": [
-              2.6333729331567737,
-              6.071014153706076,
-              3.745045812936018,
-              5.86235779721581,
-              5.053948686648937,
-              2.9366452117382713,
-              4.930814173952917,
-              0.1120718190115456,
-              0.6857719568453221,
-              5.211453686385524,
-              5.006549421874275,
-              1.4617248917748535,
-              3.334923693149697,
-              3.8077097005406872,
-              5.45216464483282,
-              3.7894340296455282,
-              2.592263622220413,
-              2.351067683717059,
-              2.675896067693025,
-              4.096203441218613,
-              5.450604391542145
-            ],
-            "x": [
-              3.141592932983174,
-              6.427449042969589,
-              3.4073091797691406,
-              6.0629196655982875,
-              4.712397539624127,
-              1.8995838417644793,
-              6.283185310211227,
-              -0.39521286023185953,
-              1.5707962980899561,
-              4.673276632801132,
-              4.710887752111095,
-              1.314715743726697,
-              4.712380683265172,
-              3.141592634480944,
-              5.274162261828062,
-              3.2918681362804407,
-              1.5707960689195921,
-              3.3173542572261385,
-              3.1517141831156805,
-              3.423509070818482,
-              5.136917415230838
-            ],
-            "fun": 8.104483110091268e-11,
-            "f_at_start": 25.629291138880177,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_13",
-            "x0": [
-              2.8519182204364317,
-              1.5572219004737835,
-              1.4869934819488035,
-              4.687345964571777,
-              5.130652856646917,
-              0.6614816845075172,
-              0.41820163208344324,
-              3.7349368622074683,
-              0.9184335802143356,
-              5.1815179248324315,
-              1.9498902635081123,
-              0.9039740153598097,
-              5.7866281410793885,
-              1.0400664881624249,
-              1.7889490380046786,
-              0.9651814276567141,
-              0.7256454711473933,
-              0.1328769055211139,
-              0.34805962094608056,
-              1.0973047242083804,
-              0.335408574751919
-            ],
-            "x": [
-              2.927891109001555,
-              1.9292332109208798,
-              1.5334981360963866,
-              6.078319648289906,
-              4.712431107591195,
-              0.8549218297018789,
-              1.570750250155538,
-              4.234374823721483,
-              0.5838715953312723,
-              4.832745322740733,
-              3.257425466590209,
-              0.5077254362320514,
-              5.422415854126412,
-              1.5707185148759817,
-              1.5707847115051854,
-              0.9614359524953463,
-              0.9033455334830838,
-              0.07279864191769105,
-              0.29477553324266254,
-              1.1031064508560422,
-              0.6544666031608165
-            ],
-            "fun": 10.000138760148483,
-            "f_at_start": 32.47829257050428,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_14",
-            "x0": [
-              3.7142661398185255,
-              4.277055513170363,
-              2.4732531028253883,
-              1.9979969881830362,
-              3.1700318395446816,
-              5.497818196758015,
-              5.347817732125144,
-              0.2731618708674957,
-              1.1403881404533425,
-              1.487511895673266,
-              1.5669483522620882,
-              3.589160604411423,
-              2.615453957109232,
-              0.3094727626471198,
-              2.3474868653237397,
-              3.2908368319746417,
-              0.6388234064776177,
-              5.236774539307425,
-              0.32648603590717074,
-              5.8109528428787955,
-              0.6227462349230839
-            ],
-            "x": [
-              3.141596563439247,
-              4.0771744105197225,
-              3.4152898208839604,
-              2.2567439945571572,
-              4.417396924567867,
-              4.71248942855744,
-              6.28318469792146,
-              -0.25945776238902973,
-              1.5707948638845957,
-              2.133544494304841,
-              1.5708014848689968,
-              3.697131259108533,
-              4.21330046463299,
-              9.199692262345702e-08,
-              1.9213168134075493,
-              3.278664940149598,
-              1.5707988632782013,
-              5.2522379847741,
-              0.2626151404185475,
-              6.390978308044596,
-              0.23763501809215493
-            ],
-            "fun": 4.226891610271106e-09,
-            "f_at_start": 25.795403880327953,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_15",
-            "x0": [
-              5.300337741383731,
-              5.671536971405464,
-              6.154824107605587,
-              5.039277226912817,
-              4.897601831450891,
-              4.036841479843832,
-              4.8945784494317595,
-              0.8454164589500512,
-              3.368214807114813,
-              3.230957582596128,
-              5.388284695797348,
-              2.9078541740692128,
-              2.4195886638469317,
-              4.0184945488487225,
-              1.674238401423645,
-              0.8781908261137401,
-              3.0025914667810327,
-              2.6193931554747563,
-              1.4612800332226494,
-              2.3091448055303463,
-              2.3021116574098115
-            ],
-            "x": [
-              5.065531072064824,
-              4.715795014062006,
-              7.70541445575744,
-              5.876609821701278,
-              4.835010421520666,
-              4.82814150078877,
-              4.712332105353997,
-              0.9943986989658203,
-              3.4408343472495138,
-              3.299635449767549,
-              4.711399069078536,
-              2.81669284005686,
-              2.555018927899828,
-              4.613710012358674,
-              1.5708340262909548,
-              1.76042166954565,
-              4.709140234595689,
-              2.8289271667216465,
-              1.4412772456641116,
-              3.0950161635966293,
-              3.0101035577235904
-            ],
-            "fun": 10.000033352539596,
-            "f_at_start": 27.893688954805384,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_16",
-            "x0": [
-              2.0577153184833916,
-              2.384243130342663,
-              4.308652512664971,
-              1.865329903073574,
-              5.9618501837387115,
-              5.757584412625392,
-              3.0216493371644955,
-              2.0631542987332447,
-              3.3642360044126653,
-              5.331662795315566,
-              4.100327189858634,
-              5.054142914572407,
-              3.347192777783526,
-              3.976738748869251,
-              1.8105351212125531,
-              4.617469919774762,
-              1.2717455656331758,
-              4.365545394448257,
-              5.40805740371456,
-              0.8300266063697962,
-              3.860261758801797
-            ],
-            "x": [
-              1.999529689040768,
-              1.5931315160086752,
-              4.832660327044508,
-              1.5708749575769603,
-              5.931814443576409,
-              6.3594341151309015,
-              3.1415719875257326,
-              1.57027213215625,
-              3.5350858524608997,
-              5.236720257536081,
-              4.936819540295998,
-              4.712494621059492,
-              3.882068144321617,
-              3.141627427704417,
-              2.1762158969438765,
-              4.740433315268058,
-              1.5300885259113433,
-              5.479101111065797,
-              4.9730551089569675,
-              0.4840075038255719,
-              4.712283200720631
-            ],
-            "fun": 0.0001532447055075257,
-            "f_at_start": 27.077229851904896,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_17",
-            "x0": [
-              0.5975042080535743,
-              4.559805772745632,
-              0.530886551068252,
-              5.88068334239684,
-              0.8633594871034791,
-              6.024822272440683,
-              5.032103687930507,
-              3.7302140475999215,
-              4.917372275252948,
-              4.995853873818987,
-              5.944063341288109,
-              1.5920545659262673,
-              3.707556195836167,
-              0.5972117215958554,
-              3.8714832731795834,
-              1.0762550051234412,
-              3.5496893812857695,
-              3.5966869951587426,
-              2.9278710665754795,
-              3.283792292969233,
-              4.799872219900214
-            ],
-            "x": [
-              -1.299017996792969e-07,
-              2.700498478824482,
-              -0.09712316132109734,
-              4.71238565336388,
-              1.3600916761257091,
-              6.548575461016894,
-              6.283185308247864,
-              3.6799979530415867,
-              4.712389199533723,
-              4.758758635615581,
-              6.949137315955467,
-              1.5707903207852367,
-              4.554626233720942,
-              9.306318369296814e-09,
-              3.9749165080530653,
-              1.0881235967376972,
-              4.712388749272601,
-              3.8396175817058142,
-              2.9690877293002242,
-              3.141599309061051,
-              4.52236257676041
-            ],
-            "fun": 3.3573726251727655e-11,
-            "f_at_start": 32.8382449312972,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_18",
-            "x0": [
-              5.021802659629531,
-              3.092289852984724,
-              3.76735670205612,
-              5.8511298336012745,
-              0.7523083240461416,
-              0.7357834046819107,
-              0.5510919749449794,
-              4.13347692669954,
-              2.630193524989525,
-              4.865204944936919,
-              4.217471353817937,
-              2.0963078610483197,
-              5.6446034908436555,
-              4.791130782726426,
-              1.6998211658055136,
-              2.2882859350574565,
-              1.9756846636092646,
-              0.9903031948809494,
-              0.9285503150025457,
-              5.881862323529771,
-              2.7514322124818293
-            ],
-            "x": [
-              6.283185542166416,
-              3.0800974352578243,
-              4.1544243681373825,
-              5.84979781981805,
-              1.5707942309298524,
-              1.1351772993279083,
-              1.570846135084667,
-              5.019078518220691,
-              2.6614752657549245,
-              4.712388188996593,
-              3.94635052435987,
-              2.5116885698701163,
-              4.712391103166474,
-              4.395280188968895,
-              1.5707459080976698,
-              2.1718127249059274,
-              2.5783988667652324,
-              1.8707330375589326,
-              0.8794451125885417,
-              6.839940697377267,
-              3.1415880269257705
-            ],
-            "fun": 10.000000002017556,
-            "f_at_start": 35.632083084264615,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_19",
-            "x0": [
-              2.4084694784257046,
-              4.584750523620625,
-              3.474557902569223,
-              5.881941010766717,
-              4.902778881701774,
-              3.0119678020163945,
-              2.3647363139925726,
-              6.199188826668396,
-              4.509820568935845,
-              5.976532312003816,
-              0.7444228555856564,
-              5.344060716352921,
-              4.002853267481387,
-              0.766056497941855,
-              3.696134022237457,
-              4.310870600539877,
-              0.07730005521411498,
-              2.8545639426318377,
-              5.186138081301937,
-              1.8557954883848684,
-              2.8811425701920395
-            ],
-            "x": [
-              3.141592653561435,
-              5.579618246523304,
-              4.120956817740645,
-              5.182650862854698,
-              4.71238898054639,
-              3.2370870708925983,
-              3.1415926537123546,
-              6.256895473439457,
-              4.712388980587488,
-              5.9514258041854395,
-              1.916582330037853,
-              5.849189507185526,
-              4.712388980515383,
-              2.931164718001931e-10,
-              3.1918791861331393,
-              4.426092171422258,
-              1.5707963268096687,
-              2.4480387558283,
-              6.0995231429723,
-              1.6138203745885251,
-              3.597849769703959
-            ],
-            "fun": 4.408407316821384e-18,
-            "f_at_start": 30.584557536989195,
-            "nfev": 833,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_20",
-            "x0": [
-              2.779141624350951,
-              1.8970657497465226,
-              5.770740623401499,
-              4.909015204010347,
-              0.6948474791150989,
-              6.264553512873865,
-              5.52417667480236,
-              1.783849325371638,
-              5.258376292954457,
-              0.6686536390512026,
-              6.2775601628493565,
-              4.182620553118313,
-              4.0848559455889335,
-              0.5682558469573432,
-              5.6362270719966405,
-              0.1822092524498296,
-              1.5131673158407277,
-              0.898632944652274,
-              4.880576912045492,
-              1.2453538882449642,
-              5.721708728864845
-            ],
-            "x": [
-              3.1415926534901524,
-              1.7798103304527635,
-              5.246293426624795,
-              4.905110487236185,
-              1.5707963156491092,
-              5.9432410132280875,
-              6.283185307216445,
-              2.4200890120154277,
-              4.712388979889316,
-              1.0522411793371167,
-              5.297132029302615,
-              4.357314321916172,
-              4.712388974002134,
-              1.208718099808601e-10,
-              6.151414484799395,
-              0.142006569878354,
-              1.5707963268783334,
-              1.815701299638335,
-              6.3374931602792035,
-              0.11509818089338163,
-              5.491828968828991
-            ],
-            "fun": 1.0910589070519588e-16,
-            "f_at_start": 28.020502531698728,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_21",
-            "x0": [
-              4.123459985459348,
-              0.2272170112480643,
-              0.03411665401787301,
-              0.32457626518437366,
-              3.8071401734463834,
-              5.035858737963566,
-              1.4988715775522545,
-              5.336993161642665,
-              0.35959888547234703,
-              5.0326043167833205,
-              5.829510614926836,
-              4.851300148802596,
-              4.3864222525312675,
-              5.26518499756264,
-              0.2522780553782941,
-              1.2678343933216534,
-              0.7849186263320311,
-              3.170061704597341,
-              4.682155099000452,
-              3.9584811651915373,
-              5.347814420507793
-            ],
-            "x": [
-              3.141592539892371,
-              1.3544242158634232,
-              -0.22785317310207182,
-              1.0043094542635878,
-              4.71238897940928,
-              5.060541511126285,
-              3.14159265739233,
-              4.53934265664275,
-              2.17454522392518,
-              4.712388996298179,
-              5.888338320554754,
-              5.712517820567832,
-              4.712388981405155,
-              6.283185310593394,
-              1.876696693604668,
-              1.5707962824922643,
-              0.9670475416557835,
-              4.263109084485446,
-              4.38561288786913,
-              3.4132322382295417,
-              7.853981636485317
-            ],
-            "fun": 1.6762787001579476e-14,
-            "f_at_start": 35.46206971144572,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_22",
-            "x0": [
-              0.9752319935892384,
-              4.615760451191231,
-              1.2129154591035405,
-              1.701227408070294,
-              4.46046276345566,
-              6.158808302502524,
-              3.842441799774746,
-              0.3424355783899678,
-              3.8723834645316595,
-              0.2660963634394571,
-              5.555251343065829,
-              4.458411855237908,
-              1.0877943409055162,
-              0.5763000761543345,
-              1.1531732870800484,
-              6.157692375211552,
-              2.8812214911460146,
-              4.9265258942581704,
-              3.9986715444981034,
-              3.5965778934564954,
-              0.9118802837386718
-            ],
-            "x": [
-              1.1715513452037905,
-              4.7123889801152465,
-              1.7042363253521555,
-              1.2754083558942673,
-              4.712388984569345,
-              5.81383670494894,
-              3.141592653436547,
-              1.5707963261697706,
-              3.54083763459636,
-              1.8426418323094074,
-              6.150749213801885,
-              4.274708883190998,
-              1.5707963280486505,
-              -4.583261243868925e-11,
-              0.814543525442982,
-              5.900974531519389,
-              1.57079632739971,
-              4.550252015685535,
-              4.098199862243665,
-              3.2975501146110004,
-              0.7156518253692333
-            ],
-            "fun": 5.1212173480452436e-17,
-            "f_at_start": 27.54230571367406,
-            "nfev": 1446,
-            "success": true,
-            "message": "Return from COBYLA because the trust region radius reaches its lower bound."
-          },
-          {
-            "start": "random_23",
-            "x0": [
-              5.94404694682882,
-              1.8933916010432932,
-              3.631789277658801,
-              4.396821933359736,
-              4.079252221971168,
-              5.909928975014138,
-              0.9326696804782871,
-              3.1940744570743336,
-              2.5386229474976365,
-              2.979289994209198,
-              0.7490658089639664,
-              0.8425412825245379,
-              1.7472001835387407,
-              1.914515489380033,
-              2.688595185097585,
-              3.838947978410239,
-              3.9874923460707783,
-              2.587484174762907,
-              2.5684600269855746,
-              1.367400361365492,
-              3.6964371761254244
-            ],
-            "x": [
-              6.28812289703635,
-              1.6934520281863643,
-              4.318916352170827,
-              4.121666495723484,
-              4.668509420367613,
-              5.915606668709655,
-              1.5625733821065442,
-              3.1385407465523216,
-              3.5608536359649845,
-              2.712175126527233,
-              1.328760831217587,
-              0.5756861354209836,
-              1.695732431268927,
-              1.7517275142401103,
-              2.119774168518135,
-              3.1480977159217227,
-              4.710082857657675,
-              3.476925562583499,
-              3.0998333497806745,
-              1.9642569887067993,
-              3.2667800172485344
-            ],
-            "fun": 10.000379984115064,
-            "f_at_start": 26.169820679441486,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          },
-          {
-            "start": "random_24",
-            "x0": [
-              1.9920267957632953,
-              0.2265706209108624,
-              2.6288850099696752,
-              2.9790634577803106,
-              1.4174417949051994,
-              3.5968592743712713,
-              3.5548496920089176,
-              4.410809789960708,
-              4.071180383175957,
-              4.099357794651214,
-              1.9868321126630826,
-              4.94758256758192,
-              3.4503759225536963,
-              2.7106804652042205,
-              3.933352422359891,
-              2.2660768647443916,
-              3.2216356881275434,
-              4.628858357587108,
-              5.569433594103971,
-              5.787173049117158,
-              3.164418995722325
-            ],
-            "x": [
-              1.7423455834849584,
-              1.4147774603964507,
-              1.5709750795941868,
-              3.4406809269844154,
-              1.8050767422992302,
-              4.7123894161141635,
-              3.141590127785418,
-              4.712390931025231,
-              3.7531443819677346,
-              4.496643222624942,
-              1.570795513475596,
-              5.866540763327587,
-              4.381416424249971,
-              3.1415912805637105,
-              3.9202906902568477,
-              1.5707945090060265,
-              3.915493952062369,
-              4.82781573772659,
-              5.249254275515127,
-              5.606754948800111,
-              3.1477455042081304
-            ],
-            "fun": 1.8376269174806843e-08,
-            "f_at_start": 29.36584257407949,
-            "nfev": 3000,
-            "success": false,
-            "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
-          }
-        ]
+        "cobyla": {
+          "maxiter": 50,
+          "tol": null
+        },
+        "shots_per_cost_evaluation": 1024,
+        "function_evaluations": 50,
+        "cost_history_sampled": [
+          168574.4248046875,
+          262936.123046875,
+          98303.2099609375,
+          100222.3193359375,
+          91071.2353515625,
+          96383.0400390625,
+          89119.158203125,
+          159763.66796875,
+          260697.455078125,
+          310135.3427734375,
+          116188.8671875,
+          88479.103515625,
+          98590.607421875,
+          133758.0537109375,
+          202806.9267578125,
+          157372.3193359375,
+          104927.939453125,
+          248473.462890625,
+          93790.984375,
+          97182.599609375,
+          86495.482421875,
+          102238.638671875,
+          367345.4443359375,
+          60353.5556640625,
+          179414.62890625,
+          68095.7353515625,
+          48449.6142578125,
+          108895.369140625,
+          72416.998046875,
+          36642.841796875,
+          24933.267578125,
+          157088.9921875,
+          25093.2958984375,
+          167261.1484375,
+          14086.2548828125,
+          153564.28515625,
+          14853.0419921875,
+          65470.3779296875,
+          21509.6552734375,
+          83552.65234375,
+          16678.1171875,
+          36421.4541015625,
+          27365.359375,
+          50020.544921875,
+          28486.1494140625,
+          141472.005859375,
+          16005.9326171875,
+          162749.1630859375,
+          19525.7880859375,
+          159198.91796875
+        ],
+        "initial_cost_sampled": 168574.4248046875,
+        "final_cost_sampled": 14086.2548828125,
+        "success": false,
+        "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times."
       },
       "authors_optimizer": {
         "source": "rasengan/solvers/optimizers/non_gradient.py (CobylaOptimizer), abstract_optimizer.py, solvers/qiskit/circuit/build_circuit.py (get_circuit_cost_func), model/lin_constr_bin_opt.py (obj_func)",
-        "optimizer": "scipy COBYLA, maxiter 50 (default), tol None",
-        "initial_parameters": "2 pi * uniform(0, 1) per parameter via np.random (no seed set)",
-        "objective_evaluation": "sampled: circuit run with the provider (default 1024 shots), cost = sum_samples p(x) * obj_func(x)",
-        "obj_func": "objective + obj_dir * penalty_lambda * sum_constraints (expr - rhs)^2 with penalty_lambda = 0x7FFF = 32767, evaluated on the measured bitstring (original + slack bits); i.e. the authors penalise A.x != b classically",
-        "deviation_here": "exact statevector expectation of the original distance objective only (no penalty), deterministic multistart COBYLA with seed 42, more iterations; the authors' penalised objective is reported at our optimum as a diagnostic, not used for optimisation"
+        "optimizer": "scipy COBYLA, maxiter 50 (default), tol None \u2014 used unchanged",
+        "initial_parameters": "2 pi * uniform(0, 1) per parameter via np.random \u2014 used unchanged except for the seed",
+        "objective_evaluation": "sampled: circuit run with 1024 shots, cost = sum_samples p(x) * obj_func(x) \u2014 used unchanged",
+        "obj_func": "objective + obj_dir * penalty_lambda * sum_constraints (expr - rhs)^2 with penalty_lambda = 0x7FFF = 32767, evaluated on the measured bitstring (original + slack bits) \u2014 used unchanged",
+        "reproducibility_differences": [
+          "numpy global RNG seeded with 42 before drawing the start (authors: unseeded)",
+          "cost sampler = qiskit_aer AerSimulator, ideal, seed_simulator 42 + evaluation index (authors: their provider / DDSIM, unseeded)",
+          "circuit = the verified pruned circuit rebuilt with the authors' RasenganCircuit, not transpiled",
+          "final evaluation = 5000 shots, Aer seed 42 (authors' solver returns the inference at the final parameters)"
+        ]
       },
       "exact_statevector_at_optimum": {
-        "max_probability_error_product_vs_circuit": 4.107825191113079e-15,
-        "expectation_objective": 7.34032201039131e-13,
-        "expectation_authors_penalised_objective": 1605582.9999999166,
+        "max_probability_error_product_vs_circuit": 3.6637359812630166e-15,
+        "expectation_distance": 38.5066287162326,
+        "expectation_obj_func": 16940.54392221213,
         "probability_ancillas_not_00": 0.0,
-        "probability_valid": 1.5372296731294192e-16,
-        "probability_optimal": 1.5372296731198863e-16,
-        "probability_invalid": 0.9999999999999927,
-        "probability_slack_equality": 9.531080593321685e-28,
-        "support_size": 3,
+        "probability_valid": 0.9737389401916354,
+        "probability_optimal": 0.00964759019347598,
+        "probability_invalid": 0.026261059808356906,
+        "probability_slack_equality": 0.83191652238587,
+        "support_size": 70,
         "support_within_kept_sequence_reachable_set": true,
         "support_within_bfs_reachable_set": true,
-        "support_valid_assignments": 0,
+        "support_valid_assignments": 9,
         "optimum_in_kept_sequence_reachable_set": true,
         "max_probability_error_aer_vs_statevector": 3.552713678800501e-15
       },
@@ -3480,26 +1104,223 @@
       "shots": 5000,
       "seed": 42,
       "simulator": "qiskit_aer AerSimulator, ideal (no noise), seed_simulator 42",
-      "max_abs_frequency_error_vs_exact": 0.014670670173031697,
+      "max_abs_frequency_error_vs_exact": 0.009478023598683383,
       "all_frequencies_within_4_sigma_of_exact": true,
-      "distinct_bitstrings": 3,
+      "distinct_bitstrings": 35,
       "feasibility_rule": "original constraints of generate_problem.py (slack bits ignored)",
-      "feasible_shots": 0,
-      "feasible_rate": 0.0,
-      "invalid_shots": 5000,
-      "invalid_rate": 1.0,
-      "optimal_shots": 0,
-      "optimal_rate": 0.0,
-      "mean_objective_all_shots": 0.0,
-      "mean_distance_valid_shots": null,
-      "mean_distance_valid_shots_note": "undefined: no feasible shots",
-      "distinct_valid_solutions": 0,
-      "valid_solutions": [],
+      "feasible_shots": 4881,
+      "feasible_rate": 0.9762,
+      "invalid_shots": 119,
+      "invalid_rate": 0.0238,
+      "optimal_shots": 46,
+      "optimal_rate": 0.0092,
+      "mean_objective_all_shots": 38.5856,
+      "mean_distance_valid_shots": 39.19770538824012,
+      "mean_distance_valid_shots_note": null,
+      "distinct_valid_solutions": 9,
+      "valid_solutions": [
+        {
+          "x": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "distance": 22,
+          "shots": 46,
+          "full_states": {
+            "10101101": 4,
+            "10101011": 42
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "distance": 28,
+          "shots": 34,
+          "full_states": {
+            "00110100": 2,
+            "00110001": 7,
+            "00111000": 22,
+            "00110010": 3
+          },
+          "route": [
+            "Depot",
+            "D3",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "distance": 28,
+          "shots": 11,
+          "full_states": {
+            "10111001": 8,
+            "10110011": 2,
+            "10111010": 1
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D4",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "distance": 36,
+          "shots": 490,
+          "full_states": {
+            "01011000": 325,
+            "01010100": 13,
+            "01010010": 55,
+            "01010001": 97
+          },
+          "route": [
+            "Depot",
+            "D2",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "distance": 36,
+          "shots": 147,
+          "full_states": {
+            "11010110": 1,
+            "11010101": 7,
+            "11011001": 104,
+            "11011010": 21,
+            "11011100": 3,
+            "11010011": 11
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D2",
+            "D4",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "distance": 40,
+          "shots": 2535,
+          "full_states": {
+            "01100001": 1,
+            "01100100": 3,
+            "01100010": 19,
+            "01101000": 2512
+          },
+          "route": [
+            "Depot",
+            "D2",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "distance": 40,
+          "shots": 1609,
+          "full_states": {
+            "11101100": 186,
+            "11101010": 1408,
+            "11101001": 15
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D2",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "distance": 40,
+          "shots": 6,
+          "full_states": {
+            "01110000": 6
+          },
+          "route": [
+            "Depot",
+            "D2",
+            "D4",
+            "D3",
+            "Depot"
+          ]
+        },
+        {
+          "x": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "distance": 40,
+          "shots": 3,
+          "full_states": {
+            "11110001": 3
+          },
+          "route": [
+            "Depot",
+            "D1",
+            "D2",
+            "D4",
+            "D3",
+            "Depot"
+          ]
+        }
+      ],
       "invalid_states": {
-        "00001011": {
+        "11001011": {
           "x_original": [
-            0,
-            0,
+            1,
+            1,
             0,
             0
           ],
@@ -3509,31 +1330,99 @@
             1,
             1
           ],
-          "shots": 404,
+          "shots": 2,
           "slack_equality_holds": false,
-          "weighted_sum": 0
+          "weighted_sum": 3
         },
-        "00001110": {
+        "00101001": {
           "x_original": [
             0,
             0,
-            0,
+            1,
             0
           ],
           "slack": [
             1,
-            1,
-            1,
-            0
+            0,
+            0,
+            1
           ],
-          "shots": 1822,
+          "shots": 62,
           "slack_equality_holds": false,
-          "weighted_sum": 0
+          "weighted_sum": 3
         },
-        "00001101": {
+        "00011001": {
           "x_original": [
             0,
             0,
+            0,
+            1
+          ],
+          "slack": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "shots": 18,
+          "slack_equality_holds": false,
+          "weighted_sum": 2
+        },
+        "00101010": {
+          "x_original": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "slack": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "shots": 30,
+          "slack_equality_holds": false,
+          "weighted_sum": 3
+        },
+        "00010101": {
+          "x_original": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "slack": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "shots": 4,
+          "slack_equality_holds": false,
+          "weighted_sum": 2
+        },
+        "00010011": {
+          "x_original": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "slack": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "shots": 2,
+          "slack_equality_holds": false,
+          "weighted_sum": 2
+        },
+        "11001101": {
+          "x_original": [
+            1,
+            1,
             0,
             0
           ],
@@ -3543,47 +1432,317 @@
             0,
             1
           ],
-          "shots": 2774,
+          "shots": 1,
           "slack_equality_holds": false,
-          "weighted_sum": 0
+          "weighted_sum": 3
         }
       },
-      "best_distance": null,
-      "best_x": null,
-      "best_route": [],
-      "best_route_names": [],
-      "best_route_shots": 0,
+      "best_distance": 22,
+      "best_x": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "best_route": [
+        1,
+        3
+      ],
+      "best_route_names": [
+        "Depot",
+        "D1",
+        "D3",
+        "Depot"
+      ],
+      "best_route_shots": 46,
       "classical_optimum": 22,
       "reachability_check": {
         "source": "rasengan/verification/rasengan_constraint_support.json",
-        "sampled_states": 3,
+        "sampled_states": 35,
         "all_sampled_states_in_kept_sequence_reachable_set": true,
         "all_sampled_states_bfs_reachable": true,
         "kept_sequence_reachable_states": 70,
         "kept_sequence_reachable_valid_assignments": 9,
-        "sampled_valid_assignments": 0,
+        "sampled_valid_assignments": 9,
         "optimum_reachable_by_kept_sequence": true
       },
       "counts": {
-        "00001011": 404,
-        "00001110": 1822,
-        "00001101": 2774
+        "11110001": 3,
+        "01100001": 1,
+        "11001011": 2,
+        "10101101": 4,
+        "01011000": 325,
+        "00110100": 2,
+        "10111001": 8,
+        "01010100": 13,
+        "00101001": 62,
+        "11010110": 1,
+        "01100100": 3,
+        "00011001": 18,
+        "11010101": 7,
+        "11011001": 104,
+        "01010010": 55,
+        "00110001": 7,
+        "11101100": 186,
+        "11011010": 21,
+        "11101010": 1408,
+        "00111000": 22,
+        "00101010": 30,
+        "01010001": 97,
+        "00010101": 4,
+        "01100010": 19,
+        "00110010": 3,
+        "01101000": 2512,
+        "01110000": 6,
+        "00010011": 2,
+        "10110011": 2,
+        "11011100": 3,
+        "11101001": 15,
+        "10101011": 42,
+        "10111010": 1,
+        "11010011": 11,
+        "11001101": 1
       },
       "slack_equality": {
         "constraint": "A.x = b on the 8 data qubits (4 original + 4 unary slack), as expanded by the authors' model",
-        "shots_slack_equality": 0,
-        "rate_slack_equality": 0.0,
-        "shots_original_inequality": 0,
-        "rate_original_inequality": 0.0,
-        "shots_both": 0,
-        "shots_inequality_only": 0,
+        "shots_slack_equality": 4189,
+        "rate_slack_equality": 0.8378,
+        "shots_original_inequality": 4881,
+        "rate_original_inequality": 0.9762,
+        "shots_both": 4189,
+        "shots_inequality_only": 692,
         "shots_equality_only": 0,
-        "shots_neither": 5000,
-        "valid_states_with_incorrect_slack": {},
+        "shots_neither": 119,
+        "valid_states_with_incorrect_slack": {
+          "11110001": {
+            "x_original": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "slack": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "shots": 3,
+            "distance": 40
+          },
+          "10101101": {
+            "x_original": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "slack": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "shots": 4,
+            "distance": 22
+          },
+          "01011000": {
+            "x_original": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "shots": 325,
+            "distance": 36
+          },
+          "01010100": {
+            "x_original": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "shots": 13,
+            "distance": 36
+          },
+          "11010110": {
+            "x_original": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "shots": 1,
+            "distance": 36
+          },
+          "11010101": {
+            "x_original": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "shots": 7,
+            "distance": 36
+          },
+          "11011001": {
+            "x_original": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "shots": 104,
+            "distance": 36
+          },
+          "01010010": {
+            "x_original": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "shots": 55,
+            "distance": 36
+          },
+          "11011010": {
+            "x_original": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "shots": 21,
+            "distance": 36
+          },
+          "01010001": {
+            "x_original": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "shots": 97,
+            "distance": 36
+          },
+          "01110000": {
+            "x_original": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "slack": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shots": 6,
+            "distance": 40
+          },
+          "11011100": {
+            "x_original": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "shots": 3,
+            "distance": 36
+          },
+          "10101011": {
+            "x_original": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "slack": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "shots": 42,
+            "distance": 22
+          },
+          "11010011": {
+            "x_original": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "slack": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "shots": 11,
+            "distance": 36
+          }
+        },
         "note": "the original inequality is judged on x1..x4 only; the expanded equality additionally fixes the slack bits"
       }
     },
     "bitstring_order": "authors' measurement mapping x_i -> c_{n-1-i}: the LEFTMOST character is x_0 = x_1 (data qubits only; slack bits follow the original variables)"
   },
-  "_note": "original repeated-and-pruned Rasengan circuits (RasenganSolver pruning), NOT the one-pass p = 1 adaptation; main metrics: feasible-shot rate and mean distance of valid shots"
+  "_note": "original repeated-and-pruned Rasengan circuits (RasenganSolver pruning), NOT the one-pass p = 1 adaptation; optimised with the authors' own settings (penalised obj_func, COBYLA 50 iterations, one random start, 1024-shot cost), seeded for reproducibility; main metrics: feasible-shot rate and mean distance of valid shots"
 }

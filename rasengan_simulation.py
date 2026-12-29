@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rasengan ideal simulation for E1, E2 and E3 — ORIGINAL repeated-and-pruned circuits.
+"""Rasengan ideal simulation for E1, E2 and E3 — ORIGINAL repeated-and-pruned circuits, AUTHORS' SETTINGS.
 
 Runs the circuits constructed and verified in `rasengan_circuit.py` (authors' RasenganCircuit
 on the pruned operator list: E1 V9 V1 V2 V3 V4, E2 V2 V3 V1 V2, E3 V1..V7 x 3; X gates on the
@@ -7,23 +7,30 @@ feasible state, one driver_component with its own parameter per operator, no cos
 measure x_i -> c_{n-1-i}) on the ideal Aer simulator.  These are NOT the one-pass p = 1
 circuits of our adaptation.
 
-Pipeline (same protocol as choco_q_simulation.py)
+Optimisation = the authors' own procedure (nothing changed except seeding):
+    objective  obj_func(x) = distance(x) + obj_dir * 32767 * sum_c (A_c.x - b_c)^2
+               (rasengan/model/lin_constr_bin_opt.py: generate_obj_function; penalty_lambda = 0x7FFF)
+    cost       1024-shot sampled expectation of obj_func over the measured bitstrings
+               (solvers/qiskit/circuit/build_circuit.py: get_circuit_cost_func; provider default shots)
+    optimiser  scipy COBYLA, maxiter 50, tol None, one start 2*pi*uniform(0,1) per parameter
+               (solvers/optimizers/non_gradient.py: CobylaOptimizer; abstract_optimizer._initialize_params)
+Reproducibility differences (unavoidable, documented in the JSON): numpy's global RNG is seeded
+with 42 before the start is drawn (authors: unseeded); the cost sampler is qiskit_aer
+AerSimulator (ideal) seeded 42 + evaluation index (authors: their provider / DDSIM, unseeded);
+the circuit is the verified pruned circuit without transpilation.
+
+Pipeline
     1. rebuild the verified circuits; check depth / gate counts / operator sequence against
        rasengan/verification/rasengan_circuit_verification.json
-    2. optimise the K independent operator parameters on the EXACT statevector expectation
-       of the ORIGINAL distance objective f (generate_problem.py objective; no penalty).
-       Deterministic multistart COBYLA (fixed starts + seeded random starts, seed 42); the
-       exact state is the ordered product of the transition operators, which rasengan_circuit.py
-       verified to equal the circuit state vector (re-checked here at the optimum).
-       The authors' own optimiser (COBYLA, 50 iterations, unseeded random start, sampled
-       expectation of objective + 32767 * sum (A.x - b)^2) is documented in the JSON and the
-       value of their penalised objective at our optimum is recorded as a diagnostic.
+    2. check the authors' obj_func = distance + penalty on every basis state; optimise with the
+       authors' settings above
     3. sample 5000 shots on AerSimulator (ideal, seed 42) at the optimised parameters
     4. evaluate every shot with the ORIGINAL constraints of generate_problem.py; for E3 the
        original inequality and the expanded slack equality A.x = b are checked separately
-    5. verification: parameter binding (every parameter moves only its own operator), Aer
-       vs exact probabilities within sampling uncertainty, sampled states inside the verified
-       reachable set of the kept sequence, E1 optimum unreachable, E3 invalid / slack states
+    5. verification: parameter binding (every parameter moves only its own operator), exact
+       product state vs circuit vs Aer state vector, Aer frequencies within sampling
+       uncertainty, sampled states inside the verified reachable set of the kept sequence,
+       E1 optimum unreachable, E3 invalid / slack states
     6. two main performance metrics only: feasible-shot rate and mean distance of valid shots
 
 Outputs: rasengan/simulation/rasengan_results.json
@@ -67,9 +74,9 @@ SHOTS = 5000
 SEED = 42
 OUT_DIR = Path("rasengan/simulation")
 RESULTS = OUT_DIR / "rasengan_results.json"
-N_RANDOM_STARTS = 24
-COBYLA_MAXITER = 3000
-COBYLA_TOL = 1e-9
+AUTHORS_MAXITER = 50        # CobylaOptimizer default max_iter
+AUTHORS_TOL = None          # CobylaOptimizer default tol
+AUTHORS_COST_SHOTS = 1024   # provider default shots used by get_circuit_cost_func
 METHOD_LABEL = "Rasengan (original pruned sequence)"
 C_R = "#8e44ad"     # Rasengan colour (distinct from the three existing series)
 
@@ -157,45 +164,67 @@ class ExactState:
         return np.abs(self.amplitudes(thetas)) ** 2
 
 
-def optimise(ex: ExactState, f_all: np.ndarray, K: int) -> dict:
-    """Deterministic multistart COBYLA on the exact expectation <f>; period 2*pi per parameter."""
-    rng = np.random.default_rng(SEED)
-    starts = [("all_pi_over_4", np.full(K, np.pi / 4)), ("all_pi_over_2", np.full(K, np.pi / 2)),
-              ("all_0.5", np.full(K, 0.5)), ("all_1.0", np.full(K, 1.0))]
-    starts += [(f"random_{i + 1}", rng.uniform(0.0, 2 * np.pi, K)) for i in range(N_RANDOM_STARTS)]
-    cost = lambda t: float(ex.probs(t) @ f_all)
-    runs, best = [], None
-    for label, x0 in starts:
-        before = ex.n_eval
-        res = minimize(cost, x0, method="COBYLA", tol=COBYLA_TOL, options={"maxiter": COBYLA_MAXITER, "rhobeg": 0.5})
-        run = {"start": label, "x0": [float(v) for v in x0], "x": [float(v) for v in res.x], "fun": float(res.fun),
-               "f_at_start": cost(x0), "nfev": int(ex.n_eval - before - 1), "success": bool(res.success),
-               "message": str(res.message)}
-        runs.append(run)
-        if best is None or run["fun"] < best["fun"] - 1e-12:
-            best = run
-    return {"method": "multistart COBYLA (scipy) on the exact statevector expectation of the original distance objective f",
-            "objective": "sum_x |<x|psi(theta)>|^2 f(x), f = total travel distance of generate_problem.py; no penalty term",
-            "n_parameters": K, "starts": len(starts), "fixed_starts": 4, "random_starts": N_RANDOM_STARTS,
-            "random_start_distribution": "uniform(0, 2 pi) per parameter, numpy default_rng(42)",
-            "cobyla": {"maxiter": COBYLA_MAXITER, "tol": COBYLA_TOL, "rhobeg": 0.5},
-            "seed": SEED, "total_function_evaluations": int(ex.n_eval),
-            "best_start": best["start"], "initial_parameters": best["x0"], "optimized_parameters": best["x"],
-            "initial_objective": best["f_at_start"], "final_objective_expectation": best["fun"],
-            "best_run_evaluations": best["nfev"], "runs": runs}
+def penalised_objective(md: dict, bitmat, f_all) -> tuple[np.ndarray, dict]:
+    """The authors' obj_func on every basis state, checked against distance + 32767 * sum (A.x - b)^2."""
+    model, A = md["model"], md["A"]
+    obj = authors_objective_table(md, bitmat)
+    viol = bitmat @ A[:, :-1].T - A[:, -1]
+    expected = f_all + model.obj_dir * model.penalty_lambda * (viol ** 2).sum(axis=1)
+    eq = np.all(viol == 0, axis=1)
+    info = {"source": "rasengan/model/lin_constr_bin_opt.py: obj_func = objective + obj_dir * penalty_lambda * sum_c (expr_c - rhs_c)^2",
+            "penalty_lambda": int(model.penalty_lambda), "obj_dir": int(model.obj_dir),
+            "n_expanded_equalities": int(len(A)),
+            "equals_distance_plus_penalty_on_all_states": bool(np.allclose(obj, expected)),
+            "equals_distance_on_equality_states": bool(np.allclose(obj[eq], f_all[eq])),
+            "min_value_over_equality_states": float(obj[eq].min())}
+    assert info["equals_distance_plus_penalty_on_all_states"], "authors' obj_func is not distance + penalty"
+    return obj, info
+
+
+def optimise(qc, params, name_to_block, md, obj_all: np.ndarray, K: int) -> dict:
+    """The authors' CobylaOptimizer procedure: one start 2*pi*uniform(0,1), scipy COBYLA maxiter 50,
+    tol None, cost = 1024-shot sampled expectation of obj_func.  Seeded for reproducibility."""
+    n = md["n"]
+    n_eval = 0
+    history = []
+
+    def sampled_cost(thetas):                       # get_circuit_cost_func with a seeded ideal sampler
+        nonlocal n_eval
+        counts = AerSimulator(seed_simulator=SEED + n_eval).run(
+            bind(qc, params, name_to_block, thetas), shots=AUTHORS_COST_SHOTS).result().get_counts()
+        n_eval += 1
+        c = sum(cnt * obj_all[sum(v << k for k, v in enumerate(decode(b, n)))] for b, cnt in counts.items()) / AUTHORS_COST_SHOTS
+        history.append(float(c))
+        return float(c)
+
+    np.random.seed(SEED)
+    x0 = 2 * np.pi * np.random.uniform(0, 1, K)      # abstract_optimizer._initialize_params
+    res = minimize(sampled_cost, x0, method="COBYLA", tol=AUTHORS_TOL, options={"maxiter": AUTHORS_MAXITER})  # non_gradient.py
+    return {"method": "authors' CobylaOptimizer: scipy COBYLA, maxiter 50, tol None, single random start; cost = "
+                      f"{AUTHORS_COST_SHOTS}-shot sampled expectation of obj_func (get_circuit_cost_func)",
+            "objective": "obj_func = distance + 32767 * sum_c (A_c.x - b_c)^2 on the measured bits (lin_constr_bin_opt.py)",
+            "n_parameters": K, "seed": SEED,
+            "initial_parameters": [float(v) for v in x0], "optimized_parameters": [float(v) for v in res.x],
+            "cobyla": {"maxiter": AUTHORS_MAXITER, "tol": AUTHORS_TOL}, "shots_per_cost_evaluation": AUTHORS_COST_SHOTS,
+            "function_evaluations": n_eval, "cost_history_sampled": history,
+            "initial_cost_sampled": history[0], "final_cost_sampled": float(res.fun),
+            "success": bool(res.success), "message": str(res.message)}
 
 
 AUTHORS_OPTIMIZER = {
     "source": "rasengan/solvers/optimizers/non_gradient.py (CobylaOptimizer), abstract_optimizer.py, "
               "solvers/qiskit/circuit/build_circuit.py (get_circuit_cost_func), model/lin_constr_bin_opt.py (obj_func)",
-    "optimizer": "scipy COBYLA, maxiter 50 (default), tol None",
-    "initial_parameters": "2 pi * uniform(0, 1) per parameter via np.random (no seed set)",
-    "objective_evaluation": "sampled: circuit run with the provider (default 1024 shots), cost = sum_samples p(x) * obj_func(x)",
+    "optimizer": "scipy COBYLA, maxiter 50 (default), tol None — used unchanged",
+    "initial_parameters": "2 pi * uniform(0, 1) per parameter via np.random — used unchanged except for the seed",
+    "objective_evaluation": "sampled: circuit run with 1024 shots, cost = sum_samples p(x) * obj_func(x) — used unchanged",
     "obj_func": "objective + obj_dir * penalty_lambda * sum_constraints (expr - rhs)^2 with penalty_lambda = 0x7FFF = 32767, "
-                "evaluated on the measured bitstring (original + slack bits); i.e. the authors penalise A.x != b classically",
-    "deviation_here": "exact statevector expectation of the original distance objective only (no penalty), deterministic "
-                      "multistart COBYLA with seed 42, more iterations; the authors' penalised objective is reported at "
-                      "our optimum as a diagnostic, not used for optimisation",
+                "evaluated on the measured bitstring (original + slack bits) — used unchanged",
+    "reproducibility_differences": [
+        "numpy global RNG seeded with 42 before drawing the start (authors: unseeded)",
+        "cost sampler = qiskit_aer AerSimulator, ideal, seed_simulator 42 + evaluation index (authors: their provider / DDSIM, unseeded)",
+        "circuit = the verified pruned circuit rebuilt with the authors' RasenganCircuit, not transpiled",
+        "final evaluation = 5000 shots, Aer seed 42 (authors' solver returns the inference at the final parameters)",
+    ],
 }
 
 
@@ -248,7 +277,8 @@ def simulate(name, md, qc, sp, params, name_to_block, bitmat, f_all, valid, eq, 
     classical_opt = problem.brute_force()["optimal_distance"]
     optimal_states = valid & np.isclose(f_all, f_all[valid].min())
     ex = ExactState(md, bitmat)
-    opt = optimise(ex, f_all, len(sp["blocks"]))
+    obj_all, obj_info = penalised_objective(md, bitmat, f_all)
+    opt = optimise(qc, params, name_to_block, md, obj_all, len(sp["blocks"]))
     thetas = np.array(opt["optimized_parameters"])
 
     # exact state at the optimum: product formula vs circuit state vector
@@ -260,11 +290,11 @@ def simulate(name, md, qc, sp, params, name_to_block, bitmat, f_all, valid, eq, 
     support = np.flatnonzero(probs > 1e-12)
     in_seq = np.zeros(dim, bool)
     in_seq[list(seq_support)] = True
-    authors_obj = authors_objective_table(md, bitmat)
+    authors_obj = obj_all
     exact = {
         "max_probability_error_product_vs_circuit": float(np.abs(probs_exact - probs).max()),
-        "expectation_objective": float(probs @ f_all),
-        "expectation_authors_penalised_objective": float(probs @ authors_obj),
+        "expectation_distance": float(probs @ f_all),
+        "expectation_obj_func": float(probs @ authors_obj),
         "probability_ancillas_not_00": anc_leak,
         "probability_valid": float(probs[valid].sum()), "probability_optimal": float(probs[optimal_states].sum()),
         "probability_invalid": float(probs[~valid].sum()), "probability_slack_equality": float(probs[eq].sum()),
@@ -332,6 +362,7 @@ def simulate(name, md, qc, sp, params, name_to_block, bitmat, f_all, valid, eq, 
     within = np.all(np.abs(freq - probs) <= 4 * sigma + 1.0 / SHOTS)
     r = {
         "method": METHOD_LABEL,
+        "authors_objective": obj_info,
         "optimisation": opt,
         "authors_optimizer": AUTHORS_OPTIMIZER,
         "exact_statevector_at_optimum": exact,
@@ -417,10 +448,10 @@ def fig_experiment(name: str, rec: dict, out: Path) -> Path:
     cap = (f"{rec['circuit']['basis_vectors']} basis vectors → {rec['circuit']['driver_operators']} driver operators "
            f"({' '.join('V%d' % v for v in rec['circuit']['operator_vector_numbers'])})  ·  classical optimum {s['classical_optimum']} km"
            + (f"  ·  best measured valid {s['best_distance']} km" if s["best_distance"] is not None else "")
-           + "\nfeasibility = original constraints of generate_problem.py"
-           + ("  (E3: slack bits ignored; expanded equality reported separately in the JSON)" if name == "E3" else ""))
+           + "\nauthors' optimisation settings (penalised obj_func, COBYLA 50 it., 1024-shot cost)  ·  feasibility = original constraints of generate_problem.py"
+           + ("\nE3: feasibility judged on x1..x4 (slack bits ignored); the expanded slack equality is reported separately in the JSON" if name == "E3" else ""))
     fig.text(0.5, 0.01, cap, ha="center", va="bottom", fontsize=8.5, color=C_TEXT2, linespacing=1.6)
-    fig.tight_layout(rect=(0, 0.09, 1, 0.95), w_pad=3)
+    fig.tight_layout(rect=(0, 0.12 if name == "E3" else 0.09, 1, 0.95), w_pad=3)
     path = out / f"{name}_rasengan_ideal.png"
     fig.savefig(path, dpi=300, facecolor="white")
     plt.close(fig)
@@ -456,10 +487,11 @@ def fig_all(results: dict, out: Path) -> Path:
     handles = [Patch(color=C_R, label=METHOD_LABEL), Line2D([], [], color=C_TEXT, ls="--", lw=1.4, label="classical optimum (brute force)")]
     fig.legend(handles=handles, frameon=False, fontsize=FS_TICK, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.93))
     ops = ",  ".join(f"{n} {results[n]['circuit']['driver_operators']} operators" for n in names)
-    fig.text(0.5, 0.01, f"original repeated-and-pruned Rasengan circuits ({ops}); not the one-pass p = 1 adaptation  ·  "
+    fig.text(0.5, 0.01, f"original repeated-and-pruned Rasengan circuits ({ops}); not the one-pass p = 1 adaptation\n"
+                        "authors' optimisation settings (penalised obj_func, COBYLA 50 iterations, one random start, 1024-shot cost)  ·  "
                         "feasibility = original constraints of generate_problem.py",
-             ha="center", va="bottom", fontsize=8.5, color=C_TEXT2)
-    fig.tight_layout(rect=(0, 0.06, 1, 0.9), w_pad=3)
+             ha="center", va="bottom", fontsize=8.5, color=C_TEXT2, linespacing=1.6)
+    fig.tight_layout(rect=(0, 0.08, 1, 0.9), w_pad=3)
     path = out / "rasengan_ideal_results_all.png"
     fig.savefig(path, dpi=300, facecolor="white")
     plt.close(fig)
@@ -509,14 +541,19 @@ def main() -> None:
 
         r = simulate(name, md, qc, sp, params, name_to_block, bitmat, f_all, valid, eq, seq_support, bfs_reach)
         o, ex, bc = r["optimisation"], r["exact_statevector_at_optimum"], r["parameter_binding_check"]
-        print(f"Optimisation: {o['n_parameters']} parameters, {o['starts']} starts, {o['total_function_evaluations']} exact evaluations; "
-              f"best start {o['best_start']}: <f> {o['initial_objective']:.3f} -> {o['final_objective_expectation']:.4f}")
+        ao = r["authors_objective"]
+        print(f"Authors' obj_func = distance + {ao['penalty_lambda']} * sum (A.x - b)^2 over {ao['n_expanded_equalities']} equalities on all "
+              f"basis states: {ao['equals_distance_plus_penalty_on_all_states']}")
+        print(f"Optimisation (authors' settings): {o['n_parameters']} parameters, COBYLA maxiter {AUTHORS_MAXITER}, "
+              f"{o['function_evaluations']} sampled cost evaluations x {AUTHORS_COST_SHOTS} shots; cost {o['initial_cost_sampled']:.2f} -> "
+              f"{o['final_cost_sampled']:.2f}")
+        print(f"    theta0 = {np.round(o['initial_parameters'], 4).tolist()}")
         print(f"    theta* = {np.round(o['optimized_parameters'], 4).tolist()}")
-        print(f"    exact at optimum: P(valid) {ex['probability_valid']:.4f}, P(optimal) {ex['probability_optimal']:.4f}, "
-              f"P(invalid) {ex['probability_invalid']:.4f}, support {ex['support_size']} (within kept-sequence set: "
-              f"{ex['support_within_kept_sequence_reachable_set']}), product-vs-circuit err {ex['max_probability_error_product_vs_circuit']:.1e}, "
-              f"Aer-vs-statevector err {ex['max_probability_error_aer_vs_statevector']:.1e}, authors' penalised objective "
-              f"{ex['expectation_authors_penalised_objective']:.1f}")
+        print(f"    exact at theta*: P(valid) {ex['probability_valid']:.4f}, P(optimal) {ex['probability_optimal']:.4f}, "
+              f"P(invalid) {ex['probability_invalid']:.4f}, <distance> {ex['expectation_distance']:.3f}, <obj_func> {ex['expectation_obj_func']:.1f}, "
+              f"support {ex['support_size']} (within kept-sequence set: {ex['support_within_kept_sequence_reachable_set']}), "
+              f"product-vs-circuit err {ex['max_probability_error_product_vs_circuit']:.1e}, Aer-vs-statevector err "
+              f"{ex['max_probability_error_aer_vs_statevector']:.1e}")
         print(f"    parameter binding: all-zero -> feasible state {bc['all_zero_returns_feasible_state']}; each parameter moves only "
               f"its operator: {bc['ok']}")
         print(f"Ideal simulation ({SHOTS} shots, Aer seed {SEED}): max |freq - prob| {r['max_abs_frequency_error_vs_exact']:.4f}, "
@@ -552,7 +589,8 @@ def main() -> None:
         }
     results = {k: results[k] for k in ("E1", "E2", "E3") if k in results}
     results["_note"] = ("original repeated-and-pruned Rasengan circuits (RasenganSolver pruning), NOT the one-pass p = 1 "
-                        "adaptation; main metrics: feasible-shot rate and mean distance of valid shots")
+                        "adaptation; optimised with the authors' own settings (penalised obj_func, COBYLA 50 iterations, one random "
+                        "start, 1024-shot cost), seeded for reproducibility; main metrics: feasible-shot rate and mean distance of valid shots")
     print("Figures")
     for n in results:
         if n.startswith("E"):
@@ -561,7 +599,7 @@ def main() -> None:
         print(f"    {fig_all({k: results[k] for k in ('E1', 'E2', 'E3')}, OUT_DIR)}")
     RESULTS.write_text(json.dumps(results, indent=2, default=lambda o: o.tolist() if hasattr(o, "tolist") else list(o)))
     print(f"Saved results     : {RESULTS}\n")
-    print(f"{METHOD_LABEL} — {SHOTS} shots, seed {SEED}, original-constraint feasibility")
+    print(f"{METHOD_LABEL}, authors' optimisation settings — {SHOTS} shots, seed {SEED}, original-constraint feasibility")
     hdr = f"{'Exp':<4} {'Ops':>4} {'Feasible':>9} {'Rate %':>7} {'Mean valid km':>14} {'Best km':>8} {'Opt km':>7} {'Optimal shots':>13}"
     print(hdr)
     print("-" * len(hdr))
