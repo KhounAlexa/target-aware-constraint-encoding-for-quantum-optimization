@@ -570,7 +570,7 @@ def _legend(fig, y=0.93, extra=()):
 def fig_overview(results: dict, backends: list[str]) -> Path:
     """Feasible-shot rate and mean valid distance, all experiments, averaged view per backend is NOT used; each backend is a row."""
     fig, axes = plt.subplots(len(backends), 2, figsize=(13, 3.9 * len(backends)), facecolor="white")
-    fig.suptitle(f"E1 · E2 · E3 on IBM Heron fake backends  —  noisy results with ideal-optimised parameters ({SHOTS} shots)",
+    fig.suptitle(f"E1 · E2 · E3 on IBM Heron fake backends  —  noisy results ({SHOTS} shots)",
                  fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.995)
     groups = [f"{n}\n{PROBLEMS[n].constraint_type}" for n in EXPS]
     for row, k in enumerate(backends):
