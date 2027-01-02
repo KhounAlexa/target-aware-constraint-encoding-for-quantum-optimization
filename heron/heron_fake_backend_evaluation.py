@@ -29,6 +29,7 @@ Outputs (heron/):
     results/heron_results.json      everything (per method x experiment x backend, plus ideal reference)
     results/heron_results.csv       flat table of the main metrics
     figures/heron_overview.png
+    ../findings/comparison/heron_overview_with_ideal.png   (heron_overview.png + a row with the ideal statevector results)
     figures/{Backend}_circuit_resources_all.png, {Backend}_results_all.png   (same layout as the ideal
                                     findings/comparison/circuit_resources_all.png and ideal_results_all.png)
     HERON_FINDINGS.md               short findings report (written by write_report())
@@ -567,29 +568,50 @@ def _legend(fig, y=0.93, extra=()):
     fig.legend(handles=handles, frameon=False, fontsize=FS_TICK, loc="upper center", ncol=len(handles), bbox_to_anchor=(0.5, y))
 
 
-def fig_overview(results: dict, backends: list[str]) -> Path:
-    """Feasible-shot rate and mean valid distance, all experiments, averaged view per backend is NOT used; each backend is a row."""
-    fig, axes = plt.subplots(len(backends), 2, figsize=(13, 3.9 * len(backends)), facecolor="white")
-    fig.suptitle(f"E1 · E2 · E3 on IBM Heron fake backends  —  noisy results ({SHOTS} shots)",
-                 fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.995)
+def _overview(results: dict, rows: list, title: str, path: Path) -> Path:
+    """One row per entry of `rows` = (row label, getter(experiment, method) -> result block with feasible_rate and
+    mean_distance_valid_shots); left: feasible-shot rate, right: mean valid distance with the classical optimum."""
+    fig, axes = plt.subplots(len(rows), 2, figsize=(13, 3.9 * len(rows)), facecolor="white")
+    fig.suptitle(title, fontsize=FS_TITLE + 1, fontweight="bold", color=C_TEXT, y=0.995)
     groups = [f"{n}\n{PROBLEMS[n].constraint_type}" for n in EXPS]
-    for row, k in enumerate(backends):
+    top = 0.94 if len(rows) <= 3 else 0.955
+    for row, (label, get) in enumerate(rows):
         a, b = axes[row]
-        fr = [(l, c, [100 * results["runs"][f"{n}|{l}"]["noisy"][k]["results"]["feasible_rate"] for n in EXPS]) for l, c in SERIES]
+        fr = [(l, c, [100 * get(n, l)["feasible_rate"] for n in EXPS]) for l, c in SERIES]
         _grouped(a, groups, fr, _pct, ylim_top=118)
         a.set_yticks(range(0, 101, 20))
-        _bar_axes(a, f"{BACKEND_LABEL[k]} — feasible-shot rate (%)   ↑", "%")
-        mv = [(l, c, [results["runs"][f"{n}|{l}"]["noisy"][k]["results"]["mean_distance_valid_shots"] for n in EXPS]) for l, c in SERIES]
+        _bar_axes(a, f"{label} — feasible-shot rate (%)   ↑", "%")
+        mv = [(l, c, [get(n, l)["mean_distance_valid_shots"] for n in EXPS]) for l, c in SERIES]
         _grouped(b, groups, mv, lambda v: f"{v:.1f}")
         for i, n in enumerate(EXPS):
             b.hlines(results["runs"][f"{n}|{DP}"]["ideal"]["classical_optimum"], i - 0.42, i + 0.42, colors=C_TEXT, linestyles="--", lw=1.2, zorder=3)
-        _bar_axes(b, f"{BACKEND_LABEL[k]} — mean distance of valid shots (km)   ↓", "km")
-    _legend(fig, 0.965, extra=[Line2D([], [], color=C_TEXT, ls="--", lw=1.2, label="classical optimum")])
-    fig.tight_layout(rect=(0, 0.01, 1, 0.94), h_pad=2.5, w_pad=2.5)
-    path = FIG_DIR / "heron_overview.png"
+        _bar_axes(b, f"{label} — mean distance of valid shots (km)   ↓", "km")
+    _legend(fig, top + 0.025, extra=[Line2D([], [], color=C_TEXT, ls="--", lw=1.2, label="classical optimum")])
+    fig.tight_layout(rect=(0, 0.01, 1, top), h_pad=2.5, w_pad=2.5)
     fig.savefig(path, dpi=300, facecolor="white")
     plt.close(fig)
     return path
+
+
+def _noisy_rows(results: dict, backends: list[str]) -> list:
+    return [(BACKEND_LABEL[k], lambda n, l, k=k: results["runs"][f"{n}|{l}"]["noisy"][k]["results"]) for k in backends]
+
+
+def fig_overview(results: dict, backends: list[str]) -> Path:
+    """Feasible-shot rate and mean valid distance, all experiments; each backend is a row."""
+    return _overview(results, _noisy_rows(results, backends),
+                     f"E1 · E2 · E3 on IBM Heron fake backends  —  noisy results ({SHOTS} shots)", FIG_DIR / "heron_overview.png")
+
+
+COMPARISON_DIR = ROOT / "findings" / "comparison"
+
+
+def fig_overview_with_ideal(results: dict, backends: list[str]) -> Path:
+    """heron_overview.png plus a fourth row with the ideal statevector results of the previous (noise-free) experiments,
+    written next to the other comparison figures in findings/comparison/."""
+    rows = _noisy_rows(results, backends) + [("Ideal statevector (no noise)", lambda n, l: results["runs"][f"{n}|{l}"]["ideal"])]
+    return _overview(results, rows, f"E1 · E2 · E3  —  noisy results on IBM Heron fake backends and ideal statevector results ({SHOTS} shots)",
+                     COMPARISON_DIR / "heron_overview_with_ideal.png")
 
 
 def fig_resources_all_backend(results: dict, k: str) -> Path:
@@ -953,6 +975,7 @@ def main() -> None:
     write_csv(results)
     if all(f"{n}|{l}" in results["runs"] for n in EXPS for l, _ in SERIES):
         print(fig_overview(results, args.backends))
+        print(fig_overview_with_ideal(results, args.backends))
         for k in args.backends:
             print(fig_resources_all_backend(results, k))
             print(fig_results_all_backend(results, k))

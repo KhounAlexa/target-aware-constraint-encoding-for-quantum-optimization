@@ -1,0 +1,73 @@
+experiment,method,circuit,backend,family,qubits_declared,qubits_active,physical_qubits,phys_data,phys_slack,phys_ancilla,phys_routing_only,logical_depth,all_to_all_depth,compiled_depth,multi_qubit_gates_logical,all_to_all_cz,native_cz,extra_cz_vs_all_to_all,swaps,noisy_results,feasible_shots,feasible_rate_pct,mean_valid_distance_km,optimal_shots
+E2,Direct Penalty QAOA,p = 1,ideal,ideal,4,4,,,,,,9,45,,6,12,,,,ideal statevector,3663,73.26,31.04,589
+E2,Direct Penalty QAOA,p = 1,FakeTorino,Heron,4,4,4,4,0,0,0,9,45,67,6,12,18,6,2,yes,3399,67.98,31.0,557
+E2,Direct Penalty QAOA,p = 1,FakeFez,Heron,4,4,4,4,0,0,0,9,45,66,6,12,18,6,2,yes,3490,69.8,31.03,607
+E2,Direct Penalty QAOA,p = 1,FakeMarrakesh,Heron,4,4,4,4,0,0,0,9,45,69,6,12,18,6,2,yes,3514,70.28,30.7,610
+E2,Direct Penalty QAOA,p = 1,FakeMiami,Nighthawk,4,4,5,4,0,0,1,9,45,68,6,12,18,6,2,yes,3474,69.48,30.92,564
+E2,Direct Penalty QAOA,p = 1,FakeNighthawk,Nighthawk,4,4,5,4,0,0,1,9,45,67,6,12,18,6,2,not run (properties not representative),,,,
+E2,XY-QAOA,p = 1,ideal,ideal,4,4,,,,,,28,144,,27,47,,,,ideal statevector,5000,100.0,25.37,2891
+E2,XY-QAOA,p = 1,FakeTorino,Heron,4,4,4,4,0,0,0,28,144,215,27,47,66,19,7,yes,4019,80.38,25.96,2156
+E2,XY-QAOA,p = 1,FakeFez,Heron,4,4,4,4,0,0,0,28,144,216,27,47,66,19,7,yes,4248,84.96,25.81,2321
+E2,XY-QAOA,p = 1,FakeMarrakesh,Heron,4,4,4,4,0,0,0,28,144,218,27,47,66,19,7,yes,4402,88.04,25.65,2452
+E2,XY-QAOA,p = 1,FakeMiami,Nighthawk,4,4,6,4,0,0,2,28,144,201,27,47,63,16,6,yes,4324,86.48,25.61,2402
+E2,XY-QAOA,p = 1,FakeNighthawk,Nighthawk,4,4,6,4,0,0,2,28,144,201,27,47,63,16,6,not run (properties not representative),,,,
+E2,Rasengan,original pruned circuit,ideal,ideal,6,4,,,,,,42,42,,16,8,,,,ideal statevector,5000,100.0,23.97,496
+E2,Rasengan,original pruned circuit,FakeTorino,Heron,6,4,4,4,0,0,0,42,42,42,16,8,8,0,0,yes,4679,93.58,23.99,454
+E2,Rasengan,original pruned circuit,FakeFez,Heron,6,4,4,4,0,0,0,42,42,39,16,8,8,0,0,yes,4784,95.68,24.0,472
+E2,Rasengan,original pruned circuit,FakeMarrakesh,Heron,6,4,4,4,0,0,0,42,42,42,16,8,8,0,0,yes,4817,96.34,23.99,458
+E2,Rasengan,original pruned circuit,FakeMiami,Nighthawk,6,4,4,4,0,0,0,42,42,42,16,8,8,0,0,yes,4734,94.68,23.99,454
+E2,Rasengan,original pruned circuit,FakeNighthawk,Nighthawk,6,4,4,4,0,0,0,42,42,42,16,8,8,0,0,not run (properties not representative),,,,
+E2,Choco-Q,p = 1,ideal,ideal,6,4,,,,,,47,60,,24,18,,,,ideal statevector,5000,100.0,23.83,684
+E2,Choco-Q,p = 1,FakeTorino,Heron,6,4,4,4,0,0,0,47,60,95,24,18,27,9,3,yes,4440,88.8,24.05,576
+E2,Choco-Q,p = 1,FakeFez,Heron,6,4,4,4,0,0,0,47,60,92,24,18,27,9,3,yes,4584,91.68,23.89,642
+E2,Choco-Q,p = 1,FakeMarrakesh,Heron,6,4,4,4,0,0,0,47,60,92,24,18,27,9,3,yes,4650,93.0,23.89,639
+E2,Choco-Q,p = 1,FakeMiami,Nighthawk,6,4,4,4,0,0,0,47,60,82,24,18,27,9,3,yes,4552,91.04,23.9,629
+E2,Choco-Q,p = 1,FakeNighthawk,Nighthawk,6,4,4,4,0,0,0,47,60,81,24,18,27,9,3,not run (properties not representative),,,,
+E3,Direct Penalty QAOA,p = 1,ideal,ideal,4,4,,,,,,35,105,,28,32,,,,ideal statevector,3511,70.22,33.86,443
+E3,Direct Penalty QAOA,p = 1,FakeTorino,Heron,4,4,4,4,0,0,0,35,105,159,28,32,45,13,7,yes,3456,69.12,34.1,420
+E3,Direct Penalty QAOA,p = 1,FakeFez,Heron,4,4,4,4,0,0,0,35,105,157,28,32,45,13,7,yes,3403,68.06,34.03,406
+E3,Direct Penalty QAOA,p = 1,FakeMarrakesh,Heron,4,4,4,4,0,0,0,35,105,156,28,32,45,13,7,yes,3474,69.48,34.07,429
+E3,Direct Penalty QAOA,p = 1,FakeMiami,Nighthawk,4,4,4,4,0,0,0,35,105,142,28,32,45,13,5,yes,3451,69.02,34.23,377
+E3,Direct Penalty QAOA,p = 1,FakeNighthawk,Nighthawk,4,4,4,4,0,0,0,35,105,140,28,32,45,13,5,not run (properties not representative),,,,
+E3,XY-QAOA,p = 1,ideal,ideal,4,4,,,,,,54,206,,49,66,,,,ideal statevector,3973,79.46,25.26,2886
+E3,XY-QAOA,p = 1,FakeTorino,Heron,4,4,4,4,0,0,0,54,206,317,49,66,93,27,13,yes,3567,71.34,27.48,1952
+E3,XY-QAOA,p = 1,FakeFez,Heron,4,4,4,4,0,0,0,54,206,317,49,66,95,29,13,yes,3617,72.34,27.3,2092
+E3,XY-QAOA,p = 1,FakeMarrakesh,Heron,4,4,4,4,0,0,0,54,206,323,49,66,95,29,13,yes,3706,74.12,26.81,2254
+E3,XY-QAOA,p = 1,FakeMiami,Nighthawk,4,4,5,4,0,0,1,54,206,292,49,66,93,27,11,yes,3675,73.5,26.42,2354
+E3,XY-QAOA,p = 1,FakeNighthawk,Nighthawk,4,4,5,4,0,0,1,54,206,292,49,66,93,27,11,not run (properties not representative),,,,
+E3,Rasengan,original pruned circuit,ideal,ideal,10,8,,,,,,211,214,,84,42,,,,ideal statevector,4881,97.62,39.2,46
+E3,Rasengan,original pruned circuit,FakeTorino,Heron,10,8,8,4,4,0,0,211,214,293,84,42,96,54,18,yes,4493,89.86,38.43,200
+E3,Rasengan,original pruned circuit,FakeFez,Heron,10,8,8,4,4,0,0,211,214,249,84,42,80,38,16,yes,4579,91.58,38.9,111
+E3,Rasengan,original pruned circuit,FakeMarrakesh,Heron,10,8,8,4,4,0,0,211,214,258,84,42,80,38,16,yes,4686,93.72,38.84,122
+E3,Rasengan,original pruned circuit,FakeMiami,Nighthawk,10,8,8,4,4,0,0,211,214,224,84,42,54,12,6,yes,4636,92.72,38.96,93
+E3,Rasengan,original pruned circuit,FakeNighthawk,Nighthawk,10,8,8,4,4,0,0,211,214,228,84,42,54,12,6,not run (properties not representative),,,,
+E3,Choco-Q,p = 1,ideal,ideal,10,8,,,,,,191,244,,114,82,,,,ideal statevector,5000,100.0,28.0,0
+E3,Choco-Q,p = 1,FakeTorino,Heron,10,8,8,4,4,0,0,191,244,391,114,82,122,40,18,yes,3989,79.78,29.79,49
+E3,Choco-Q,p = 1,FakeFez,Heron,10,8,8,4,4,0,0,191,244,391,114,82,122,40,18,yes,4193,83.86,29.56,26
+E3,Choco-Q,p = 1,FakeMarrakesh,Heron,10,8,8,4,4,0,0,191,244,390,114,82,122,40,18,yes,4443,88.86,29.06,25
+E3,Choco-Q,p = 1,FakeMiami,Nighthawk,10,8,8,4,4,0,0,191,244,342,114,82,125,43,15,yes,4430,88.6,29.05,16
+E3,Choco-Q,p = 1,FakeNighthawk,Nighthawk,10,8,8,4,4,0,0,191,244,345,114,82,125,43,15,not run (properties not representative),,,,
+E1,Direct Penalty QAOA,p = 1,ideal,ideal,16,16,,,,,,33,196,,84,168,,,,ideal statevector,115,2.3,49.93,27
+E1,Direct Penalty QAOA,p = 1,FakeTorino,Heron,16,16,16,16,0,0,0,33,196,614,84,168,401,233,89,yes,41,0.82,50.59,3
+E1,Direct Penalty QAOA,p = 1,FakeFez,Heron,16,16,16,16,0,0,0,33,196,533,84,168,401,233,91,yes,46,0.92,50.48,5
+E1,Direct Penalty QAOA,p = 1,FakeMarrakesh,Heron,16,16,16,16,0,0,0,33,196,532,84,168,401,233,91,yes,57,1.14,50.0,8
+E1,Direct Penalty QAOA,p = 1,FakeMiami,Nighthawk,16,16,16,16,0,0,0,33,196,474,84,168,291,123,45,yes,68,1.36,50.03,12
+E1,Direct Penalty QAOA,p = 1,FakeNighthawk,Nighthawk,16,16,16,16,0,0,0,33,196,474,84,168,291,123,45,not run (properties not representative),,,,
+E1,XY-QAOA,p = 1,ideal,ideal,16,16,,,,,,28,128,,96,144,,,,ideal statevector,81,1.62,47.73,16
+E1,XY-QAOA,p = 1,FakeTorino,Heron,16,16,17,16,0,0,1,28,128,494,96,144,407,263,93,yes,30,0.6,48.67,6
+E1,XY-QAOA,p = 1,FakeFez,Heron,16,16,16,16,0,0,0,28,128,506,96,144,394,250,90,yes,40,0.8,51.05,7
+E1,XY-QAOA,p = 1,FakeMarrakesh,Heron,16,16,16,16,0,0,0,28,128,504,96,144,394,250,90,yes,31,0.62,49.35,8
+E1,XY-QAOA,p = 1,FakeMiami,Nighthawk,16,16,16,16,0,0,0,28,128,445,96,144,277,133,47,yes,33,0.66,48.12,6
+E1,XY-QAOA,p = 1,FakeNighthawk,Nighthawk,16,16,16,16,0,0,0,28,128,445,96,144,277,133,47,not run (properties not representative),,,,
+E1,Rasengan,original pruned circuit,ideal,ideal,18,13,,,,,,122,882,,70,265,,,,ideal statevector,5000,100.0,42.06,0
+E1,Rasengan,original pruned circuit,FakeTorino,Heron,18,13,20,16,0,1,3,122,882,1651,70,265,620,355,145,yes,285,5.7,48.48,0
+E1,Rasengan,original pruned circuit,FakeFez,Heron,18,13,17,16,0,1,0,122,882,1648,70,265,580,315,131,yes,1090,21.8,46.15,0
+E1,Rasengan,original pruned circuit,FakeMarrakesh,Heron,18,13,17,16,0,1,0,122,882,1631,70,265,580,315,131,yes,846,16.92,46.16,0
+E1,Rasengan,original pruned circuit,FakeMiami,Nighthawk,18,13,19,16,0,1,2,122,882,1226,70,265,506,241,93,yes,1587,31.74,45.08,0
+E1,Rasengan,original pruned circuit,FakeNighthawk,Nighthawk,18,13,19,16,0,1,2,122,882,1235,70,265,506,241,93,not run (properties not representative),,,,
+E1,Choco-Q,p = 1,ideal,ideal,18,17,,,,,,244,1610,,198,549,,,,ideal statevector,5000,100.0,52.0,0
+E1,Choco-Q,p = 1,FakeTorino,Heron,18,17,21,16,0,1,4,244,1610,3188,198,549,1390,841,338,yes,41,0.82,53.17,1
+E1,Choco-Q,p = 1,FakeFez,Heron,18,17,17,16,0,1,0,244,1610,3089,198,549,1413,864,343,yes,99,1.98,52.53,1
+E1,Choco-Q,p = 1,FakeMarrakesh,Heron,18,17,17,16,0,1,0,244,1610,3111,198,549,1413,864,343,yes,169,3.38,52.0,7
+E1,Choco-Q,p = 1,FakeMiami,Nighthawk,18,17,18,16,0,1,1,244,1610,2687,198,549,1080,531,222,yes,357,7.14,52.19,4
+E1,Choco-Q,p = 1,FakeNighthawk,Nighthawk,18,17,18,16,0,1,1,244,1610,2670,198,549,1080,531,222,not run (properties not representative),,,,
